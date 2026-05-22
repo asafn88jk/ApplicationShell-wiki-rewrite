@@ -1,0 +1,23 @@
+{
+  "id": "00000000-0000-4000-8000-000000000101",
+  "functionPackId": "00000000-0000-4000-8000-000000000100",
+  "versionNumber": 1,
+  "status": "published",
+  "compiledJarHash": "sha256:abc123",
+  "sourceFiles": [
+    {
+      "path": "src/main/java/functions/ClaimsFunctions.java",
+      "documentId": "function-pack:claims:ClaimsFunctions.java"
+    }
+  ],
+  "exportedFunctions": [
+    {
+      "sqlName": "LDB_CLAIM_YEAR",
+      "className": "functions.ClaimsFunctions",
+      "methodName": "claimYear",
+      "returnSqlType": "INTEGER",
+      "argSqlTypes": ["DATE"],
+      "deterministic": true
+    }
+  ]
+}

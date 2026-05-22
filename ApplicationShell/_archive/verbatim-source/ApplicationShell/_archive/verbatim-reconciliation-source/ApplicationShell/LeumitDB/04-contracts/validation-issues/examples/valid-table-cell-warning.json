@@ -1,0 +1,13 @@
+{
+  "severity": "warning",
+  "code": "leumitdb.validation.staleMetadata",
+  "message": "Imported column metadata is stale after the last refresh.",
+  "source": "product-rule",
+  "target": {
+    "kind": "tableCell",
+    "activityId": "metadataCatalog.activity",
+    "tableId": "imported-columns",
+    "rowId": "BILLING.CLAIMS.CLAIM_ID",
+    "columnId": "status"
+  }
+}

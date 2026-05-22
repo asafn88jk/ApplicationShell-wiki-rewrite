@@ -1,0 +1,17 @@
+{
+  "requestId": "provider-request:vdb:001",
+  "status": "succeeded",
+  "messages": [
+    {
+      "severity": "info",
+      "text": "Attempted direct save."
+    }
+  ],
+  "directMutations": [
+    {
+      "resource": "virtualDatabase",
+      "id": "vdb:claims-v1",
+      "op": "replace"
+    }
+  ]
+}

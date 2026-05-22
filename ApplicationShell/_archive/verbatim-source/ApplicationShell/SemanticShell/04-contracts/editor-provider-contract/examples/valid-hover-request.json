@@ -1,0 +1,10 @@
+{
+  "documentId": "sql-1",
+  "documentVersion": 7,
+  "requestId": "hover-sql-1-v7-0001",
+  "profileId": "sql-calcite",
+  "providerId": "semantic-shell.calcite.hover",
+  "offset": 14,
+  "text": "select * from claims",
+  "context": { "dialectId": "calcite", "virtualCatalogId": "claims" }
+}

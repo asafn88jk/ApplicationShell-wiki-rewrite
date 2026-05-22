@@ -1,0 +1,13 @@
+cases:
+  - name: valid metadata provider request passes schema
+    schema: ../schemas/provider-request.schema.json
+    example: ../examples/valid-provider-request-metadata.json
+    expect: valid
+  - name: valid virtual database provider result passes schema
+    schema: ../schemas/provider-result.schema.json
+    example: ../examples/valid-provider-result-virtual-database.json
+    expect: valid
+  - name: provider direct save result is rejected
+    schema: ../schemas/provider-result.schema.json
+    example: ../examples/invalid-provider-result-direct-save.json
+    expect: invalid

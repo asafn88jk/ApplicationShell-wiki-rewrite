@@ -1,0 +1,19 @@
+{
+  "status": "rejected",
+  "message": "Command rejected.",
+  "issues": [
+    {
+      "id": "issue.invalid-command-args",
+      "severity": "error",
+      "level": "blocker",
+      "source": "command",
+      "code": "COMMAND_ARGS_INVALID",
+      "message": "Required field `targetId` is missing.",
+      "target": {
+        "type": "command",
+        "commandId": "commands.example.apply",
+        "path": "$.targetId"
+      }
+    }
+  ]
+}

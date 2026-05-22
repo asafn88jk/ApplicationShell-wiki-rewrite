@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-surface-binding-manifest.schema.json",
+  "title": "leumitdb-surface-binding-manifest",
+  "description": "LeumitDB node-to-editor-surface binding manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractId",
+    "version",
+    "bindings"
+  ],
+  "properties": {
+    "contractId": {
+      "const": "leumitdb.surface-bindings"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "$ref": "#/$defs/binding"
+      }
+    }
+  },
+  "$defs": {
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "nodeKind",
+        "surfaceKind",
+        "modelKind",
+        "selection",
+        "commands"
+      ],
+      "properties": {
+        "bindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "savedState.form",
+            "metadataSet.objectsTable",
+            "schema.graph",
+            "schema.fieldsTable",
+            "l1Object.fieldsTable",
+            "l1Object.previewSql",
+            "vdbSchemaNamespace.objectsTable",
+            "vdbSchemaNamespace.fieldsTable",
+            "vdbSchemaNamespace.graph",
+            "l2Object.fieldsTable",
+            "l2Object.graph",
+            "l2Object.sql",
+            "l2Object.preview",
+            "l3SavedQuery.sql",
+            "l3SavedQuery.preview"
+          ]
+        },
+        "nodeKind": {
+          "enum": [
+            "connectionProfile",
+            "metadataSet",
+            "schemaNamespace",
+            "importedTable",
+            "importedView",
+            "virtualDatabase",
+            "schema",
+            "sqlObject",
+            "serverInstance",
+            "savedState",
+            "vdbSchemaNamespace",
+            "l1Object",
+            "l2Object",
+            "l3SavedQuery"
+          ]
+        },
+        "surfaceKind": {
+          "enum": [
+            "form-details",
+            "graph",
+            "table",
+            "code"
+          ]
+        },
+        "modelKind": {
+          "enum": [
+            "ConnectionProfileFormModel",
+            "L0MetadataSetGraphModel",
+            "SchemaNamespaceFormModel",
+            "ImportedTableDetailsModel",
+            "ImportedViewDetailsModel",
+            "VirtualDatabaseFormModel",
+            "SchemaObjectTableModel",
+            "SqlObjectCodeModel",
+            "VirtualDatabaseRelationshipGraphModel",
+            "FieldMappingTableModel",
+            "ServerInstanceFormModel",
+            "SavedStateFormModel",
+            "L0MetadataObjectTableModel",
+            "L0RelationshipTableModel",
+            "CalciteSchemaGraphModel",
+            "CalciteSchemaFieldTableModel",
+            "L1FieldMappingTableModel",
+            "L1PreviewSqlModel",
+            "L2L3ObjectTableModel",
+            "L2L3NamespaceFieldTableModel",
+            "L2L3NamespaceGraphModel",
+            "L2ObjectFieldTableModel",
+            "L2ObjectGraphModel",
+            "L2ObjectSqlModel",
+            "PreviewResultTableModel",
+            "L3SavedQuerySqlModel"
+          ]
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primarySelectionKind",
+            "secondaryTargetKinds",
+            "clearsSecondaryOnPrimaryChange"
+          ],
+          "properties": {
+            "primarySelectionKind": {
+              "enum": [
+                "connectionProfile",
+                "metadataSet",
+                "schemaNamespace",
+                "importedTable",
+                "importedView",
+                "virtualDatabase",
+                "schema",
+                "sqlObject",
+                "serverInstance",
+                "savedState",
+                "vdbSchemaNamespace",
+                "l1Object",
+                "l2Object",
+                "l3SavedQuery"
+              ]
+            },
+            "secondaryTargetKinds": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "formField",
+                  "metadataObject",
+                  "schemaNamespace",
+                  "relationship",
+                  "column",
+                  "keyTuple",
+                  "l0Relationship",
+                  "blockingIssue",
+                  "dependency",
+                  "tableRow",
+                  "tableCell",
+                  "codeRange",
+                  "graphNode",
+                  "graphEdge",
+                  "graphHandle"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "clearsSecondaryOnPrimaryChange": {
+              "const": true
+            }
+          }
+        },
+        "commands": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contextMenu",
+            "commandBar"
+          ],
+          "properties": {
+            "contextMenu": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "createConnectionProfile",
+                  "updateConnectionProfile",
+                  "deleteConnectionProfile",
+                  "testConnectionProfile",
+                  "connectConnectionProfile",
+                  "disconnectConnectionProfile",
+                  "createMetadataSet",
+                  "updateMetadataSet",
+                  "deleteMetadataSet",
+                  "addInputSqlName",
+                  "removeInputSqlName",
+                  "importMetadata",
+                  "refreshMetadata",
+                  "createSchemaNamespace",
+                  "updateSchemaNamespace",
+                  "deleteSchemaNamespace",
+                  "assignToSchemaNamespace",
+                  "createL0Relationship",
+                  "updateL0Relationship",
+                  "deleteL0Relationship",
+                  "validateMetadataSet",
+                  "createVirtualDatabase",
+                  "updateVirtualDatabase",
+                  "deleteVirtualDatabase",
+                  "createSchema",
+                  "updateSchema",
+                  "deleteSchema",
+                  "addFromGlobalMetadataSet",
+                  "createSqlObject",
+                  "saveSqlObject",
+                  "deleteSqlObject",
+                  "createRelationship",
+                  "updateRelationship",
+                  "deleteRelationship",
+                  "saveFieldMappings",
+                  "validateVirtualDatabase",
+                  "compileVirtualDatabase",
+                  "publishVirtualDatabase",
+                  "previewProposal",
+                  "applyProposal",
+                  "discardProposal",
+                  "startHandoff",
+                  "cancelHandoff",
+                  "saveState",
+                  "restoreState",
+                  "startAvaticaServer",
+                  "stopAvaticaServer",
+                  "activateCompiledSchema",
+                  "deleteSavedState",
+                  "createL1Mapping",
+                  "saveL1Mapping",
+                  "deleteL1Mapping",
+                  "discoverL1FieldRanges",
+                  "previewVirtualDatabaseObject200",
+                  "createL2Object",
+                  "saveL2Object",
+                  "deleteL2Object",
+                  "createL3SavedQuery",
+                  "saveL3SavedQuery",
+                  "deleteL3SavedQuery"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "commandBar": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "createConnectionProfile",
+                  "updateConnectionProfile",
+                  "deleteConnectionProfile",
+                  "testConnectionProfile",
+                  "connectConnectionProfile",
+                  "disconnectConnectionProfile",
+                  "createMetadataSet",
+                  "updateMetadataSet",
+                  "deleteMetadataSet",
+                  "addInputSqlName",
+                  "removeInputSqlName",
+                  "importMetadata",
+                  "refreshMetadata",
+                  "createSchemaNamespace",
+                  "updateSchemaNamespace",
+                  "deleteSchemaNamespace",
+                  "assignToSchemaNamespace",
+                  "createL0Relationship",
+                  "updateL0Relationship",
+                  "deleteL0Relationship",
+                  "validateMetadataSet",
+                  "createVirtualDatabase",
+                  "updateVirtualDatabase",
+                  "deleteVirtualDatabase",
+                  "createSchema",
+                  "updateSchema",
+                  "deleteSchema",
+                  "addFromGlobalMetadataSet",
+                  "createSqlObject",
+                  "saveSqlObject",
+                  "deleteSqlObject",
+                  "createRelationship",
+                  "updateRelationship",
+                  "deleteRelationship",
+                  "saveFieldMappings",
+                  "validateVirtualDatabase",
+                  "compileVirtualDatabase",
+                  "publishVirtualDatabase",
+                  "previewProposal",
+                  "applyProposal",
+                  "discardProposal",
+                  "startHandoff",
+                  "cancelHandoff",
+                  "saveState",
+                  "restoreState",
+                  "startAvaticaServer",
+                  "stopAvaticaServer",
+                  "activateCompiledSchema",
+                  "deleteSavedState",
+                  "createL1Mapping",
+                  "saveL1Mapping",
+                  "deleteL1Mapping",
+                  "discoverL1FieldRanges",
+                  "previewVirtualDatabaseObject200",
+                  "createL2Object",
+                  "saveL2Object",
+                  "deleteL2Object",
+                  "createL3SavedQuery",
+                  "saveL3SavedQuery",
+                  "deleteL3SavedQuery"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "modelInputs": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "primarySelection",
+              "backendSurfaceModel",
+              "validationIssues",
+              "secondarySelection",
+              "layoutState",
+              "activeRuntimeConnection",
+              "compiledModelContext"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "modelOutputs": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "commandRequest",
+              "surfacePatch",
+              "secondarySelection",
+              "validationFocus",
+              "dirtyState"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "surfaceSetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9]*(?:[.-][A-Za-z0-9]+)*$"
+        },
+        "variantId": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9]*(?:[.-][A-Za-z0-9]+)*$"
+        },
+        "variantLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defaultVariant": {
+          "type": "boolean"
+        },
+        "clearsSecondaryOnVariantChange": {
+          "const": true
+        }
+      }
+    }
+  }
+}

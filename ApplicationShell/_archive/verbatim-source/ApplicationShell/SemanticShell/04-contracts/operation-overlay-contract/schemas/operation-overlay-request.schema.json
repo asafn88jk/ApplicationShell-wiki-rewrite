@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation-overlay-contract/schemas/operation-overlay-request.schema.json",
+  "title": "OperationOverlayRequest",
+  "type": "object",
+  "required": [
+    "mode",
+    "title",
+    "closePolicy"
+  ],
+  "properties": {
+    "mode": {
+      "const": "blocking-operation"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Operation dialog title."
+    },
+    "description": {
+      "type": "string"
+    },
+    "closePolicy": {
+      "type": "string",
+      "enum": [
+        "blocked-while-running",
+        "allow-background"
+      ]
+    },
+    "initialProgress": {
+      "$ref": "operation-progress.schema.json"
+    },
+    "initialLog": {
+      "type": "string"
+    },
+    "allowedElements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "description",
+          "progress",
+          "output-log",
+          "error-message",
+          "actions"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "operation-dialog-action.schema.json"
+      }
+    },
+    "successAutoClose": {
+      "type": "object",
+      "required": [
+        "delayMs"
+      ],
+      "properties": {
+        "delayMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

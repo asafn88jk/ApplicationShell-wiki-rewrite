@@ -1,0 +1,20 @@
+{
+  "id": "contracts.leumitdb.avatica-runtime",
+  "kind": "json-schema-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane E - Avatica Runtime Contracts",
+  "sourceFiles": [
+    "contracts/avatica-runtime/schemas/avatica-url-parts.schema.json",
+    "contracts/avatica-runtime/examples/valid/profile-routed-url.json",
+    "contracts/avatica-runtime/examples/invalid/ibmi-credentials-in-url.json"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "Avatica URLs MUST be routed by virtualDatabaseId and connectionProfileName.",
+    "Avatica URLs MUST declare serialization=protobuf and authentication=BASIC.",
+    "IBM i credentials MUST NOT appear in Avatica URLs or client properties.",
+    "Avatica runtime MUST NOT author DDL and MUST expose only active virtual database snapshots.",
+    "node tools/contract-kernel/validate-contract-packs.mjs validates this pack manifest, listed source files, evidence file, generated target roots, and JSON schema examples when kind includes json-schema."
+  ],
+  "evidenceFile": "docs/reports/contracts/avatica-runtime-evidence.md"
+}

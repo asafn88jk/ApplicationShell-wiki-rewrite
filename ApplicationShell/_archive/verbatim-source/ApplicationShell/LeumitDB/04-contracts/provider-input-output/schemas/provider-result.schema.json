@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-provider-result.schema.json",
+  "title": "leumitdb-provider-result",
+  "description": "Provider result that can only return proposed changes, messages, or typed errors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "status",
+    "messages"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "rejected"
+      ]
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "severity",
+          "text"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetPath": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "proposedChangeGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "outputKind",
+        "payload"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        },
+        "outputKind": {
+          "enum": [
+            "connectionProfileProposal",
+            "metadataCatalogProposal",
+            "virtualDatabaseProposal"
+          ]
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "proposalKind",
+            "changes"
+          ],
+          "properties": {
+            "proposalKind": {
+              "enum": [
+                "connectionProfileUpdate",
+                "metadataCatalogUpdate",
+                "virtualDatabaseUpdate"
+              ]
+            },
+            "changes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "op",
+                  "path",
+                  "summary"
+                ],
+                "properties": {
+                  "op": {
+                    "enum": [
+                      "add",
+                      "replace",
+                      "remove"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {}
+                }
+              }
+            },
+            "reviewSurfaceBindingId": {
+              "enum": [
+                "connectionProfile.form",
+                "metadataSet.graph",
+                "schemaNamespace.form",
+                "importedTable.form",
+                "importedView.form",
+                "virtualDatabase.form",
+                "schema.table",
+                "sqlObject.code",
+                "schema.graph",
+                "schema.fieldsTable",
+                "serverInstance.form",
+                "savedState.form"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "operationLogRef": {
+      "type": "string"
+    }
+  },
+  "not": {
+    "required": [
+      "directMutations"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/commands/command-request.schema.json",
+  "title": "LeumitDBCommandRequestEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "commandId",
+    "source"
+  ],
+  "properties": {
+    "commandId": {
+      "$ref": "./command-id.schema.json"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UI or backend source dispatching the command."
+    },
+    "primarySelection": {
+      "$ref": "./selection-ref.schema.json"
+    },
+    "secondarySelection": {},
+    "payload": {
+      "description": "Command-specific payload. Exact DTO fields are tracked in open-gaps.md until backend DTOs are finalized."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "preview",
+        "apply"
+      ],
+      "description": "SemanticShell command kind when the caller declares it."
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "commandId": {
+            "enum": [
+              "importMetadata",
+              "refreshMetadata"
+            ]
+          }
+        },
+        "required": [
+          "commandId"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "description": "Payload may identify the metadata set/object; backend must use the active runtime connection, not embedded credentials."
+          }
+        }
+      }
+    }
+  ]
+}

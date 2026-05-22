@@ -1,0 +1,150 @@
+openapi: 3.1.0
+info:
+  title: SemanticShell User Management API
+  version: 0.1.0
+  description: First-class shell user-management endpoints for principal lookup, admin user operations, password reset, and tab descriptors.
+servers:
+  - url: /api/semantic-shell
+paths:
+  /users/me:
+    get:
+      operationId: shellGetCurrentPrincipal
+      summary: Return current shell principal for chrome affordances.
+      responses:
+        '200':
+          description: Current principal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellCurrentPrincipalView' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+  /users:
+    get:
+      operationId: shellListUsers
+      summary: List shell users for the Users DataTable.
+      responses:
+        '200':
+          description: Shell user rows.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellUserListResponse' }
+        '403': { $ref: '#/components/responses/AdminRequired' }
+    post:
+      operationId: shellCreateUser
+      summary: Create a shell user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShellCreateUserRequest' }
+      responses:
+        '201':
+          description: Created shell user.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellUserView' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/AdminRequired' }
+        '409': { $ref: '#/components/responses/DuplicateUsername' }
+  /users/{userId}:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: { type: string }
+    patch:
+      operationId: shellUpdateUser
+      summary: Update enabled/admin flags for a shell user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShellUpdateUserRequest' }
+      responses:
+        '200':
+          description: Updated shell user.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellUserView' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/AdminRequired' }
+        '404': { $ref: '#/components/responses/UserNotFound' }
+        '409': { $ref: '#/components/responses/LastAdmin' }
+    delete:
+      operationId: shellDeleteUser
+      summary: Delete a shell user when policy allows it.
+      responses:
+        '200':
+          description: Delete operation summary.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellUserOperationSummary' }
+        '403': { $ref: '#/components/responses/AdminRequired' }
+        '404': { $ref: '#/components/responses/UserNotFound' }
+        '409': { $ref: '#/components/responses/SelfDeleteBlocked' }
+  /users/{userId}/password:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: { type: string }
+    post:
+      operationId: shellResetUserPassword
+      summary: Reset a shell user password.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ShellResetPasswordRequest' }
+      responses:
+        '200':
+          description: Password reset operation summary.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellUserOperationSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/AdminRequired' }
+        '404': { $ref: '#/components/responses/UserNotFound' }
+  /users/tabs:
+    get:
+      operationId: shellListUserManagementTabs
+      summary: List shell and product-contributed user-management tabs.
+      responses:
+        '200':
+          description: Visible tab descriptors.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ShellUserManagementTabDescriptorList' }
+        '403': { $ref: '#/components/responses/AdminRequired' }
+components:
+  schemas:
+    ShellCurrentPrincipalView: { $ref: ../schemas/ShellCurrentPrincipalView.schema.json }
+    ShellUserView: { $ref: ../schemas/ShellUserView.schema.json }
+    ShellCreateUserRequest: { $ref: ../schemas/ShellCreateUserRequest.schema.json }
+    ShellUpdateUserRequest: { $ref: ../schemas/ShellUpdateUserRequest.schema.json }
+    ShellResetPasswordRequest: { $ref: ../schemas/ShellResetPasswordRequest.schema.json }
+    ShellUserListResponse: { $ref: ../schemas/ShellUserListResponse.schema.json }
+    ShellUserOperationSummary: { $ref: ../schemas/ShellUserOperationSummary.schema.json }
+    ShellUserManagementTabDescriptorList: { $ref: ../schemas/ShellUserManagementTabDescriptorList.schema.json }
+    ShellUserErrorResponse: { $ref: ../schemas/ShellUserErrorResponse.schema.json }
+  responses:
+    Unauthenticated:
+      description: Current request has no authenticated principal.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }
+    AdminRequired:
+      description: Current principal lacks shell user-management permission.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }
+    BadRequest:
+      description: Invalid request body.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }
+    DuplicateUsername:
+      description: Username already exists.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }
+    UserNotFound:
+      description: User no longer exists.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }
+    LastAdmin:
+      description: At least one administrator must remain.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }
+    SelfDeleteBlocked:
+      description: Current principal cannot delete itself.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ShellUserErrorResponse' } } }

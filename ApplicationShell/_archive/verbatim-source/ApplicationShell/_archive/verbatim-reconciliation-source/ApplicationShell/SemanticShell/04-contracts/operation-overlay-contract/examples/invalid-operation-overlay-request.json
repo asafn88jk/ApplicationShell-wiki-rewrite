@@ -1,0 +1,7 @@
+{
+  "mode": "background-operation",
+  "closePolicy": "close-anytime",
+  "allowedElements": [
+    "custom-react"
+  ]
+}

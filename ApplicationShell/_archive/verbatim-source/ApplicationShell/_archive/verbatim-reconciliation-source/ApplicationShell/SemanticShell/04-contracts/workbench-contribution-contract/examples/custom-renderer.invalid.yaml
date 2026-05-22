@@ -1,0 +1,26 @@
+manifestVersion: semantic-shell.workbench-contribution.v1
+id: renderer-contribution
+label: Renderer Contribution
+activities:
+  - id: main
+    label: Main
+    rootNodeKinds: [map]
+nodeClasses:
+  - kind: map
+    label: Map
+    editorSurface:
+      surfaceKind: graph
+      bindingId: map-graph
+    commandIds: [map.load]
+surfaceBindings: []
+commands:
+  - id: map.load
+    label: Load map
+    intent: read
+renderAdapters:
+  - id: floating-editor
+    surfaceKind: graph
+    adapterKind: shell-region
+    targetKind: entity
+    componentRef: ../outside-shell
+    createsRegion: floating-pane

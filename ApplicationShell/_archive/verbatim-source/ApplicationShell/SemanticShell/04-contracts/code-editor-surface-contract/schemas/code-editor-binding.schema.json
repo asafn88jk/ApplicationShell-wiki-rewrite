@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/code-editor-binding.schema.json",
+  "title": "SemanticShellCodeEditorBinding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "bindingId",
+    "surfaceKind",
+    "hostOwner",
+    "languageId",
+    "documentIdPath",
+    "textPath",
+    "commandIds"
+  ],
+  "properties": {
+    "contractVersion": { "const": "semantic-shell.code-editor-binding.v1" },
+    "bindingId": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(?:[.-][A-Za-z0-9]+)*$" },
+    "surfaceKind": { "const": "code" },
+    "hostOwner": { "const": "shell" },
+    "languageId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$" },
+    "documentIdPath": { "type": "string", "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$" },
+    "textPath": { "type": "string", "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$" },
+    "readOnlyPath": { "type": "string", "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$" },
+    "completionProviderId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$" },
+    "issueProviderId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$" },
+    "commandIds": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*(?:[.:_-][A-Za-z0-9]+)*$" },
+      "uniqueItems": true
+    },
+    "secondarySelectionTargets": {
+      "type": "array",
+      "items": { "enum": ["codeRange", "blockingIssue", "symbol"] },
+      "uniqueItems": true
+    }
+  }
+}

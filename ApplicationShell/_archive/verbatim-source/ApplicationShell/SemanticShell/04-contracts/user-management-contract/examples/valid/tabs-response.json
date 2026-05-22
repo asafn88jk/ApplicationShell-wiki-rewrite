@@ -1,0 +1,11 @@
+{
+  "tabs": [
+    {
+      "id": "shell.userManagement.users",
+      "label": "Users",
+      "owner": "shell",
+      "kind": "users",
+      "visible": true
+    }
+  ]
+}

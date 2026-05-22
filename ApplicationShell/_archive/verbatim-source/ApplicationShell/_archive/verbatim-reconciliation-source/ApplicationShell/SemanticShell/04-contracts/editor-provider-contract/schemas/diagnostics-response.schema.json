@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/editor-provider/diagnostics-response.schema.json",
+  "title": "EditorDiagnosticsResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["documentVersion", "requestId", "providerId", "diagnostics"],
+  "properties": {
+    "documentVersion": { "type": "integer", "minimum": 0 },
+    "requestId": { "type": "string", "minLength": 1 },
+    "providerId": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string" },
+    "stale": { "type": "boolean" },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "diagnostic.schema.json" }
+    }
+  }
+}

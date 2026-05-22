@@ -1,0 +1,10 @@
+{
+  "id": "bad binding",
+  "owner": "plugin",
+  "target": {
+    "kind": "new-region",
+    "region": "floating-pane"
+  },
+  "primitive": "raw-component",
+  "commandId": ""
+}

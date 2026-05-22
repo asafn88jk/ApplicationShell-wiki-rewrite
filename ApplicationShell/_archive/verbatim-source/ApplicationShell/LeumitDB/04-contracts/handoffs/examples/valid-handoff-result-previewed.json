@@ -1,0 +1,10 @@
+{
+  "handoffOperationId": "handoff-op:001",
+  "handoffId": "leumitdb.propose-virtual-database-change",
+  "commandId": "previewProposal",
+  "status": "succeeded",
+  "changedResources": [
+    "surfaceModel"
+  ],
+  "message": "Proposal preview is ready for review."
+}

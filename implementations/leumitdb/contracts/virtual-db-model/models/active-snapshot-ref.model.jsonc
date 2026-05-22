@@ -1,0 +1,22 @@
+{
+  "id": "model.ibmi.active-snapshot-ref",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "activeSnapshotRefId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md"
+  ],
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["activeSnapshotRefId", "virtualDatabaseId", "virtualDatabaseSnapshotId", "activatedAt"],
+    "properties": {
+      "activeSnapshotRefId": { "type": "string", "pattern": "^active_[a-z0-9_]+$" },
+      "virtualDatabaseId": { "type": "string", "pattern": "^vdb_[a-z0-9_]+$" },
+      "virtualDatabaseSnapshotId": { "type": "string", "pattern": "^snap_[a-z0-9_]+$" },
+      "activatedAt": { "type": "string", "format": "date-time" }
+    },
+    "forbiddenProperties": ["lifecycleState", "workflowState", "diagnostics", "operations", "healthFacts"]
+  }
+}

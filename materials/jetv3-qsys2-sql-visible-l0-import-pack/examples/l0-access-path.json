@@ -1,0 +1,42 @@
+{
+  "id": "LIB.CUSTOMER::ap::CUSTOMER_CITY_STATUS_IDX",
+  "baseRelationId": "LIB.CUSTOMER",
+  "providerName": {
+    "schema": "LIB",
+    "name": "CUSTOMER_CITY_STATUS_IDX"
+  },
+  "providerKind": "SQL_INDEX",
+  "unique": false,
+  "keyTuple": [
+    {
+      "position": 1,
+      "column": "COUNTRY",
+      "order": "ASC"
+    },
+    {
+      "position": 2,
+      "column": "CITY",
+      "order": "ASC"
+    },
+    {
+      "position": 3,
+      "column": "CUSTOMER_ID",
+      "order": "ASC"
+    }
+  ],
+  "usablePrefixes": [
+    [
+      "COUNTRY"
+    ],
+    [
+      "COUNTRY",
+      "CITY"
+    ],
+    [
+      "COUNTRY",
+      "CITY",
+      "CUSTOMER_ID"
+    ]
+  ],
+  "selectSubstitutionAllowed": false
+}

@@ -1,0 +1,514 @@
+{
+  "contractId": "leumitdb.node-classes",
+  "version": "1.0.0",
+  "activities": [
+    {
+      "activityId": "connections.activity",
+      "label": "Connections",
+      "rootNodeKinds": [
+        "connectionProfile"
+      ]
+    },
+    {
+      "activityId": "metadataCatalog.activity",
+      "label": "Metadata Catalog",
+      "rootNodeKinds": [
+        "metadataSet"
+      ]
+    },
+    {
+      "activityId": "virtualDatabases.activity",
+      "label": "Virtual Databases",
+      "rootNodeKinds": [
+        "virtualDatabase"
+      ]
+    },
+    {
+      "activityId": "management.activity",
+      "label": "Management",
+      "rootNodeKinds": [
+        "serverInstance",
+        "savedState"
+      ]
+    }
+  ],
+  "nodeClasses": [
+    {
+      "kind": "connectionProfile",
+      "label": "Connection Profile",
+      "activityId": "connections.activity",
+      "commandIds": [
+        "updateConnectionProfile",
+        "testConnectionProfile",
+        "connectConnectionProfile",
+        "disconnectConnectionProfile",
+        "deleteConnectionProfile"
+      ],
+      "treeRole": "domain-object",
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      },
+      "propertyInputKinds": [
+        "connectionSecretReference"
+      ],
+      "editorSurfaceSet": {
+        "surfaceSetId": "connectionProfile.editorSet",
+        "defaultBindingId": "connectionProfile.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "connectionProfile.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "metadataSet",
+      "label": "Metadata Set",
+      "activityId": "metadataCatalog.activity",
+      "commandIds": [
+        "updateMetadataSet",
+        "addInputSqlName",
+        "removeInputSqlName",
+        "importMetadata",
+        "refreshMetadata",
+        "createSchemaNamespace",
+        "validateMetadataSet",
+        "deleteMetadataSet"
+      ],
+      "childKinds": [
+        "schemaNamespace",
+        "importedTable",
+        "importedView"
+      ],
+      "treeRole": "domain-container",
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      },
+      "propertyInputKinds": [
+        "inputSqlName",
+        "metadataSetDescription"
+      ],
+      "editorSurfaceSet": {
+        "surfaceSetId": "metadataSet.editorSet",
+        "defaultBindingId": "metadataSet.graph",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "graph",
+            "label": "Graph",
+            "bindingId": "metadataSet.graph",
+            "surfaceKind": "graph"
+          },
+          {
+            "variantId": "objects",
+            "label": "Objects",
+            "bindingId": "metadataSet.objectsTable",
+            "surfaceKind": "table"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "schemaNamespace",
+      "label": "Schema Namespace",
+      "activityId": "metadataCatalog.activity",
+      "commandIds": [
+        "updateSchemaNamespace",
+        "deleteSchemaNamespace"
+      ],
+      "childKinds": [
+        "importedTable",
+        "importedView"
+      ],
+      "treeRole": "domain-container",
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      },
+      "propertyInputKinds": [
+        "schemaNamespaceMembership"
+      ],
+      "editorSurfaceSet": {
+        "surfaceSetId": "schemaNamespace.editorSet",
+        "defaultBindingId": "schemaNamespace.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "schemaNamespace.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "importedTable",
+      "label": "Imported Table",
+      "activityId": "metadataCatalog.activity",
+      "commandIds": [
+        "refreshMetadata",
+        "assignToSchemaNamespace",
+        "createL0Relationship"
+      ],
+      "treeRole": "domain-object",
+      "editorSurfaceSet": {
+        "surfaceSetId": "importedTable.editorSet",
+        "defaultBindingId": "importedTable.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "importedTable.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "importedView",
+      "label": "Imported View",
+      "activityId": "metadataCatalog.activity",
+      "commandIds": [
+        "refreshMetadata",
+        "assignToSchemaNamespace"
+      ],
+      "treeRole": "domain-object",
+      "editorSurfaceSet": {
+        "surfaceSetId": "importedView.editorSet",
+        "defaultBindingId": "importedView.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "importedView.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "virtualDatabase",
+      "label": "Virtual Database",
+      "activityId": "virtualDatabases.activity",
+      "commandIds": [
+        "updateVirtualDatabase",
+        "validateVirtualDatabase",
+        "compileVirtualDatabase",
+        "publishVirtualDatabase",
+        "saveState",
+        "deleteVirtualDatabase"
+      ],
+      "childKinds": [
+        "l1Object",
+        "vdbSchemaNamespace"
+      ],
+      "treeRole": "domain-container",
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      },
+      "editorSurfaceSet": {
+        "surfaceSetId": "virtualDatabase.editorSet",
+        "defaultBindingId": "virtualDatabase.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "virtualDatabase.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "functionPack",
+      "label": "Function Pack",
+      "activityId": "functionPacks.activity",
+      "commandIds": [
+        "createFunctionPack",
+        "compileFunctionPack",
+        "publishFunctionPack",
+        "retireFunctionPack"
+      ],
+      "childKinds": [
+        "functionSourceFile"
+      ],
+      "treeRole": "domain-container",
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": false
+      },
+      "editorSurfaceSet": {
+        "surfaceSetId": "functionPack.editorSet",
+        "defaultBindingId": "functionPack.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "functionPack.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "functionSourceFile",
+      "label": "Function Source File",
+      "activityId": "functionPacks.activity",
+      "commandIds": [
+        "saveFunctionSource",
+        "compileFunctionPack"
+      ],
+      "treeRole": "domain-object",
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      },
+      "editorSurfaceSet": {
+        "surfaceSetId": "functionSource.editorSet",
+        "defaultBindingId": "functionSource.code",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Java",
+            "bindingId": "functionSource.code",
+            "surfaceKind": "code"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "serverInstance",
+      "label": "Server Instance",
+      "activityId": "management.activity",
+      "commandIds": [
+        "startAvaticaServer",
+        "stopAvaticaServer",
+        "activateCompiledSchema"
+      ],
+      "treeRole": "runtime-object",
+      "editorSurfaceSet": {
+        "surfaceSetId": "serverInstance.editorSet",
+        "defaultBindingId": "serverInstance.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "serverInstance.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "savedState",
+      "label": "Saved State",
+      "activityId": "management.activity",
+      "commandIds": [
+        "restoreState",
+        "deleteSavedState"
+      ],
+      "treeRole": "recovery-point",
+      "editorSurfaceSet": {
+        "surfaceSetId": "savedState.editorSet",
+        "defaultBindingId": "savedState.form",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "default",
+            "label": "Form",
+            "bindingId": "savedState.form",
+            "surfaceKind": "form-details"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "l1Object",
+      "label": "L1 Object",
+      "activityId": "virtualDatabases.activity",
+      "commandIds": [
+        "saveL1Mapping",
+        "deleteL1Mapping",
+        "discoverL1FieldRanges",
+        "previewVirtualDatabaseObject200"
+      ],
+      "treeRole": "domain-object",
+      "editorSurfaceSet": {
+        "surfaceSetId": "l1Object.editorSet",
+        "defaultBindingId": "l1Object.fieldsTable",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "fields",
+            "label": "Fields",
+            "bindingId": "l1Object.fieldsTable",
+            "surfaceKind": "table"
+          },
+          {
+            "variantId": "previewSql",
+            "label": "Preview SQL",
+            "bindingId": "l1Object.previewSql",
+            "surfaceKind": "code"
+          }
+        ]
+      },
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      }
+    },
+    {
+      "kind": "vdbSchemaNamespace",
+      "label": "VDB Schema Namespace",
+      "activityId": "virtualDatabases.activity",
+      "commandIds": [
+        "updateSchemaNamespace",
+        "deleteSchemaNamespace",
+        "createL2Object",
+        "createL3SavedQuery",
+        "compileVirtualDatabase",
+        "publishVirtualDatabase"
+      ],
+      "treeRole": "domain-container",
+      "editorSurfaceSet": {
+        "surfaceSetId": "vdbSchemaNamespace.editorSet",
+        "defaultBindingId": "vdbSchemaNamespace.objectsTable",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "objects",
+            "label": "Objects",
+            "bindingId": "vdbSchemaNamespace.objectsTable",
+            "surfaceKind": "table"
+          },
+          {
+            "variantId": "fields",
+            "label": "Fields",
+            "bindingId": "vdbSchemaNamespace.fieldsTable",
+            "surfaceKind": "table"
+          },
+          {
+            "variantId": "graph",
+            "label": "Graph",
+            "bindingId": "vdbSchemaNamespace.graph",
+            "surfaceKind": "graph"
+          }
+        ]
+      },
+      "childKinds": [
+        "l2Object",
+        "l3SavedQuery"
+      ],
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      }
+    },
+    {
+      "kind": "l2Object",
+      "label": "L2 Object",
+      "activityId": "virtualDatabases.activity",
+      "commandIds": [
+        "saveL2Object",
+        "deleteL2Object",
+        "previewVirtualDatabaseObject200",
+        "compileVirtualDatabase"
+      ],
+      "treeRole": "domain-object",
+      "editorSurfaceSet": {
+        "surfaceSetId": "l2Object.editorSet",
+        "defaultBindingId": "l2Object.fieldsTable",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "fields",
+            "label": "Fields",
+            "bindingId": "l2Object.fieldsTable",
+            "surfaceKind": "table"
+          },
+          {
+            "variantId": "graph",
+            "label": "Graph",
+            "bindingId": "l2Object.graph",
+            "surfaceKind": "graph"
+          },
+          {
+            "variantId": "sql",
+            "label": "SQL",
+            "bindingId": "l2Object.sql",
+            "surfaceKind": "code"
+          },
+          {
+            "variantId": "preview",
+            "label": "Preview",
+            "bindingId": "l2Object.preview",
+            "surfaceKind": "table"
+          }
+        ]
+      },
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      }
+    },
+    {
+      "kind": "l3SavedQuery",
+      "label": "L3 Saved Query",
+      "activityId": "virtualDatabases.activity",
+      "commandIds": [
+        "saveL3SavedQuery",
+        "deleteL3SavedQuery",
+        "previewVirtualDatabaseObject200",
+        "compileVirtualDatabase"
+      ],
+      "treeRole": "domain-object",
+      "editorSurfaceSet": {
+        "surfaceSetId": "l3SavedQuery.editorSet",
+        "defaultBindingId": "l3SavedQuery.sql",
+        "clearsSecondaryOnVariantChange": true,
+        "variants": [
+          {
+            "variantId": "sql",
+            "label": "SQL",
+            "bindingId": "l3SavedQuery.sql",
+            "surfaceKind": "code"
+          },
+          {
+            "variantId": "preview",
+            "label": "Preview",
+            "bindingId": "l3SavedQuery.preview",
+            "surfaceKind": "table"
+          }
+        ]
+      },
+      "crud": {
+        "canCreate": true,
+        "canRename": true,
+        "canDelete": true
+      }
+    }
+  ]
+}

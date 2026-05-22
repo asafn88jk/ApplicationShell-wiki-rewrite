@@ -1,0 +1,116 @@
+{
+  "pack": "jetv3-vdb-calcite-implementation-pack",
+  "created_utc": "2026-05-19T14:58:35Z",
+  "files": [
+    {
+      "path": "00_pack_index.md",
+      "sha256": "9e859d65722e1af9cc2aea91e88045f78583f440ccd181e6d734c262389c16c6",
+      "bytes": 3485
+    },
+    {
+      "path": "01_final_architecture_decisions.md",
+      "sha256": "c81470d61eab0d616b8f1d6491c2a428452d2d085f700b7b17934e208808828d",
+      "bytes": 2224
+    },
+    {
+      "path": "02_end_to_end_authoring_user_flows.md",
+      "sha256": "02854442fd062da6e4501ee82ba5f8dd752ce9ecba3a0c127a37af0aed759ea5",
+      "bytes": 3920
+    },
+    {
+      "path": "03_ui_activity_model.md",
+      "sha256": "2b9fd19b8af85294279883141b4394e65d46879301f973e25244071c661028d0",
+      "bytes": 1753
+    },
+    {
+      "path": "04_identity_permissions_visibility.md",
+      "sha256": "ecc4198c663df250e36ec8edb71f866f4ff2870e871335c807e4424b28e4defd",
+      "bytes": 1801
+    },
+    {
+      "path": "05_ibmi_connection_profiles.md",
+      "sha256": "fdbbedd03dd2ae88d1596efc43ab2f813d4c0cb6d13b7d715726e3174b329790",
+      "bytes": 1743
+    },
+    {
+      "path": "06_l0_catalog_authoring_lifecycle.md",
+      "sha256": "e23aab7e5a163e759720f668235b2b5b91da1a858c2a0be6657a076de43254f6",
+      "bytes": 1700
+    },
+    {
+      "path": "07_vdb_authoring_lifecycle.md",
+      "sha256": "61ed902f38f352c7131e0588c73ed2a4fd49e1bd41c7e1e936586ecc42b511be",
+      "bytes": 1809
+    },
+    {
+      "path": "08_function_pack_lifecycle.md",
+      "sha256": "ae9a29ce165ef45edba7df660dbf5573f1b82ac726b39f4722b2f7d5205d12ec",
+      "bytes": 1950
+    },
+    {
+      "path": "09_calcite_runtime_architecture.md",
+      "sha256": "86742511901a6f749c261d7726dd836fbeb5c9883481ca2ad21e8c46761e325a",
+      "bytes": 1617
+    },
+    {
+      "path": "10_avatica_runtime_management.md",
+      "sha256": "3ea78b3fa1fa96b246f98a8bc44ca04ab11b1a35bfea6770e22aa1d9f6231780",
+      "bytes": 1555
+    },
+    {
+      "path": "11_sql_ddl_contracts_l0_l1_l2_l3.md",
+      "sha256": "4d40a79131db4a41ad28e4f3d1246424998316b166fc0b3eee28be535bf1b59c",
+      "bytes": 2023
+    },
+    {
+      "path": "12_validation_and_apply_pipeline.md",
+      "sha256": "7701bc61a25ce9c4e3cce803f8638b2af04196ba7b229220b49f9d2289084e19",
+      "bytes": 2078
+    },
+    {
+      "path": "13_frontend_state_runtime_management.md",
+      "sha256": "a47f0091d98221b1d4a6be1fb5547ebb843a8b8c82cb7acdb80b5f1ddc06d431",
+      "bytes": 1448
+    },
+    {
+      "path": "14_codemirror_authoring_surfaces.md",
+      "sha256": "d41aa46609a0ed1483dffdce480f68af5e0797b4fec65480391bdb82dbd2fd04",
+      "bytes": 1756
+    },
+    {
+      "path": "15_backend_models_and_services.md",
+      "sha256": "776f0c1fd17f51243770864607f80db346b4045b571e0103506d649c65a395f4",
+      "bytes": 1380
+    },
+    {
+      "path": "16_backend_code_templates.md",
+      "sha256": "908488fe177ec932e7a12f87246e9dce04546bbb497298b22178cd4cb195573a",
+      "bytes": 4892
+    },
+    {
+      "path": "17_frontend_code_templates.md",
+      "sha256": "4af47675c9832a568b1028230ba423c836d178a8bbed5da7e36985c637137c09",
+      "bytes": 4007
+    },
+    {
+      "path": "18_test_execution_and_diagnostics.md",
+      "sha256": "b3c70f6ce2b5cb71560f836db7a1ea66a85c2820fa1dabf2238a1d3036746895",
+      "bytes": 1150
+    },
+    {
+      "path": "19_security_and_admin_boundaries.md",
+      "sha256": "f88af270f3ee4153ac28bc969ee01bef53591e0169edda989dcc320eab5fd80b",
+      "bytes": 1496
+    },
+    {
+      "path": "20_acceptance_tests_and_trace_matrix.md",
+      "sha256": "116e59efffa919755fe7cc77be8e9df097f306524e63de5b6eb531f04880fcc6",
+      "bytes": 2751
+    },
+    {
+      "path": "21_source_reference.md",
+      "sha256": "6854fe50568eacdc6b16082d9f71f92c3dedc5d9a78601ab683832150c04f1e7",
+      "bytes": 2423
+    }
+  ]
+}

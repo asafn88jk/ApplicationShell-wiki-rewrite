@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applicationshell.local/schemas/semantic-shell/client-command-adapter.schema.json",
+  "title": "ClientCommandAdapter",
+  "type": "object",
+  "required": ["adapterId", "commandId", "requestModelId", "resultModelId", "correlationRequired"],
+  "additionalProperties": false,
+  "properties": {
+    "adapterId": { "type": "string", "minLength": 1 },
+    "commandId": { "type": "string", "minLength": 1 },
+    "requestModelId": { "type": "string", "minLength": 1 },
+    "resultModelId": { "type": "string", "minLength": 1 },
+    "correlationRequired": { "type": "boolean", "const": true },
+    "abortSupported": { "type": "boolean", "default": true },
+    "errorCodes": {
+      "type": "array",
+      "items": { "enum": ["transport.unavailable", "request.cancelled", "validation.rejected", "backend.diagnostic"] },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+cases:
+  - name: valid node class manifest accepts all LeumitDB node kinds
+    schema: ../schemas/node-class-manifest.schema.json
+    example: ../examples/valid-node-class-manifest.json
+    expect: valid
+  - name: connections activity tree accepts connection profiles
+    schema: ../schemas/activity-tree-node.schema.json
+    example: ../examples/valid-connections-activity.json
+    expect: valid
+  - name: metadata catalog activity tree accepts one-level namespace containers
+    schema: ../schemas/activity-tree-node.schema.json
+    example: ../examples/valid-metadata-catalog-activity.json
+    expect: valid
+  - name: virtual database activity tree accepts schema sql relationship and mapping items
+    schema: ../schemas/activity-tree-node.schema.json
+    example: ../examples/valid-virtual-databases-activity.json
+    expect: valid
+  - name: management activity tree accepts server and saved-state items
+    schema: ../schemas/activity-tree-node.schema.json
+    example: ../examples/valid-management-activity.json
+    expect: valid
+  - name: settings nodes are rejected
+    schema: ../schemas/activity-tree-node.schema.json
+    example: ../examples/invalid-settings-node.json
+    expect: invalid
+  - name: metadata input SQL names are rejected as tree nodes
+    schema: ../schemas/activity-tree-node.schema.json
+    example: ../examples/invalid-metadata-input-tree-node.json
+    expect: invalid

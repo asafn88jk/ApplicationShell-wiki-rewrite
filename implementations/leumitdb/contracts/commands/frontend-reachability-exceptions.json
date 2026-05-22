@@ -1,0 +1,167 @@
+{
+  "$schema": "./schemas/frontend-reachability-exceptions.schema.json",
+  "exceptions": [
+    {
+      "commandId": "commands.ibmi.vdb.open",
+      "sources": [
+        "treeContextMenu",
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.vdb.rename",
+      "sources": [
+        "treeContextMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.vdb.validateWorkingState",
+      "sources": [
+        "editorToolbar",
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.vdb.activateSnapshot",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.schema.open",
+      "sources": [
+        "treeContextMenu",
+        "graphContextMenu",
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.schema.create",
+      "sources": [
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.schema.rename",
+      "sources": [
+        "treeContextMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.schema.setColor",
+      "sources": [
+        "editorToolbar"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.schema.delete",
+      "sources": [
+        "treeContextMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.schema.validate",
+      "sources": [
+        "editorToolbar",
+        "graphToolbar"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.sqlObject.open",
+      "sources": [
+        "treeContextMenu",
+        "graphContextMenu",
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.column.open",
+      "sources": [
+        "graphContextMenu",
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.column.updateMapping",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.column.validate",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.column.suggestMapping",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.column.suggestFunction",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.sourceField.open",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.metadata.validateSnapshot",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    },
+    {
+      "commandId": "commands.ibmi.metadata.openSnapshot",
+      "sources": [
+        "commandMenu"
+      ],
+      "disabledReason": "Command is inactive until the corresponding shell contribution is implemented.",
+      "reason": "Inventory-declared visible command is not yet contributed by the LeumitDB frontend; this exception must be removed when the surface is implemented."
+    }
+  ]
+}

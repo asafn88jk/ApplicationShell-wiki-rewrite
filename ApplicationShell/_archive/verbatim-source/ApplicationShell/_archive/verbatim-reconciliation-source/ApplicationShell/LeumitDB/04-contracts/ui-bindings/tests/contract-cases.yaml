@@ -1,0 +1,11 @@
+cases:
+  - name: valid UI binding registry passes schema
+    schema: ../schemas/ui-binding-manifest.schema.json
+    example: ../examples/valid-ui-bindings.json
+    expect: valid
+  - name: missing context menu command is rejected by alignment check
+    example: ../examples/invalid-missing-context-menu-command.json
+    expect: invalid-by-command-alignment-check
+  - name: secondary content bound to wrong surface is rejected
+    example: ../examples/invalid-secondary-binding-target.json
+    expect: invalid-by-secondary-selection-check

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "command-validation-contract/schemas/command-result.schema.json",
+  "title": "CommandResult",
+  "type": "object",
+  "required": [
+    "status"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "previewed",
+        "applied",
+        "rejected"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "$ref": "validation-issue.schema.json"
+      }
+    },
+    "changed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "focus": {
+      "description": "Optional product-neutral focus target. Exact target shape is owned by consuming surface contracts."
+    },
+    "panel": {
+      "description": "Optional panel result model. Exact shape is owned by panel/surface contracts."
+    },
+    "toast": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operationOverlay": {
+      "$ref": "../../operation-overlay-contract/schemas/operation-overlay-request.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

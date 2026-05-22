@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-handoff-result.schema.json",
+  "title": "leumitdb-handoff-result",
+  "description": "LeumitDB handoff command result for preview/apply/discard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handoffOperationId",
+    "handoffId",
+    "commandId",
+    "status"
+  ],
+  "properties": {
+    "handoffOperationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoffId": {
+      "enum": [
+        "leumitdb.propose-from-evidence",
+        "leumitdb.propose-virtual-database-change",
+        "leumitdb.propose-metadata-catalog-change"
+      ]
+    },
+    "commandId": {
+      "enum": [
+        "startHandoff",
+        "cancelHandoff",
+        "previewProposal",
+        "applyProposal",
+        "discardProposal"
+      ]
+    },
+    "status": {
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "proposal": {
+      "$ref": "handoff-proposal.schema.json"
+    },
+    "changedResources": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "connectionProfiles",
+          "metadataSets",
+          "metadataSetGraph",
+          "virtualDatabases",
+          "virtualDatabaseTree",
+          "surfaceModel",
+          "savedStates"
+        ]
+      }
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

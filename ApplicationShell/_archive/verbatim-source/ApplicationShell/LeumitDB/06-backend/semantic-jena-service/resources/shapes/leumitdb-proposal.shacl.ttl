@@ -1,0 +1,30 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lmodel: <https://appshell.local/leumitdb/model#> .
+@prefix lrule: <https://appshell.local/leumitdb/rule#> .
+
+lrule:ProposalShape
+    a sh:NodeShape ;
+    sh:targetClass lmodel:ProposedChangeGroup ;
+    sh:property [
+        sh:path lmodel:proposalId ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Proposed change group id is required." ;
+        lrule:issueCode "leumitdb.validation.proposal.idRequired" ;
+        lrule:targetKind "panelRow" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:panelId "handoffProposal.panel"
+    ] ;
+    sh:property [
+        sh:path lmodel:change ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Proposed change group must contain at least one proposed change." ;
+        lrule:issueCode "leumitdb.validation.proposal.changeRequired" ;
+        lrule:targetKind "panelRow" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:panelId "handoffProposal.panel"
+    ] .

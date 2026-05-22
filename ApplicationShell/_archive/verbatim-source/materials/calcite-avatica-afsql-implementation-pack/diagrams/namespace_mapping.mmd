@@ -1,0 +1,19 @@
+flowchart TB
+    N[Native IBM i identity] --> L[Library]
+    N --> F[File]
+    N --> M[Member]
+    N --> R[Record Format]
+    N --> S[System Names / Long SQL Names]
+
+    L --> RAW[SQL Schema RAW_<LIB>]
+    F --> T[SQL Table <FILE_OR_LONG_NAME>]
+    M --> META[Metadata / optional hidden _JET_MEMBER]
+    R --> META
+    S --> ID[Identifier Policy]
+
+    A[L1 Area] --> L1[SQL Schema L1_<AREA>]
+    P[L1 Projection] --> PT[SQL Table <PROJECTION>]
+
+    C[Virtual Context] --> CAT[JDBC/Calcite Catalog]
+    CAT --> RAW
+    CAT --> L1

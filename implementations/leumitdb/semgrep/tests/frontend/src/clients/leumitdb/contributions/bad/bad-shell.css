@@ -1,0 +1,5 @@
+/* ruleid: leumitdb.no-product-shell-region-css */
+.shell-panel { display: block; }
+
+/* ruleid: leumitdb.no-product-card-workbench-surface */
+.profileCard { border: 1px solid red; }

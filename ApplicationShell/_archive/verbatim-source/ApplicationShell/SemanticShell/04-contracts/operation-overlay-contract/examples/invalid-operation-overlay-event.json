@@ -1,0 +1,9 @@
+{
+  "type": "operation.log",
+  "operationId": "operation-001",
+  "entry": {
+    "id": "log-001",
+    "message": "Phase finished",
+    "level": "debug"
+  }
+}

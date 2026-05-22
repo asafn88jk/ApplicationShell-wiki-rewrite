@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/ibmi-connection-profiles/ConnectionProfileView.schema.json",
+  "title": "ConnectionProfileView",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "ownerUserId",
+    "ownerUsername",
+    "name",
+    "host",
+    "defaultSchema",
+    "tlsEnabled",
+    "ibmiUsername",
+    "passwordSet",
+    "activeRuntimeConnection"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ownerUserId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ownerUsername": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display attribute; not used as persisted reference."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name unique within owner; not the persisted id."
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSchema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tlsEnabled": {
+      "type": "boolean"
+    },
+    "ibmiUsername": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passwordSet": {
+      "type": "boolean"
+    },
+    "activeRuntimeConnection": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellUserOperationSummary.schema.json",
+  "title": "ShellUserOperationSummary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operationId", "action", "status", "message", "timestamp"],
+  "properties": {
+    "operationId": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["SUCCEEDED", "FAILED", "RUNNING"] },
+    "message": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

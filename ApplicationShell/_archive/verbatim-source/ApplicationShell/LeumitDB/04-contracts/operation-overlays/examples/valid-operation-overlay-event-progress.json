@@ -1,0 +1,9 @@
+{
+  "type": "operation.progress",
+  "operationId": "operation-import-001",
+  "progress": {
+    "value": 4,
+    "max": 12,
+    "label": "4 / 12 refreshed; latest BILLING.CLAIMS"
+  }
+}

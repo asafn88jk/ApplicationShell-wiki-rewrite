@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/l0-relationships/l0-relationship-collection.schema.json",
+  "title": "LeumitDbL0RelationshipCollection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["relationships"],
+  "properties": {
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "./l0-relationship.schema.json" }
+    }
+  }
+}

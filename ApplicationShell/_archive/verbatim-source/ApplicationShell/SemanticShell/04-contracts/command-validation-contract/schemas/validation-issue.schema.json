@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "command-validation-contract/schemas/validation-issue.schema.json",
+  "title": "ValidationIssue",
+  "type": "object",
+  "required": [
+    "severity",
+    "code",
+    "message"
+  ],
+  "properties": {
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable validation issue code."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable issue message."
+    },
+    "target": {
+      "description": "Optional product-neutral target. Exact target shape is owned by consuming surface contracts."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,96 @@
+{
+  "id": "model.ibmi.health-fact",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": {
+    "field": "healthFactId"
+  },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md"
+  ],
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "healthFactId",
+      "checkedAt",
+      "sidecar",
+      "avatica",
+      "calciteSchemaLoad",
+      "lastValidationResult"
+    ],
+    "properties": {
+      "healthFactId": {
+        "type": "string",
+        "pattern": "^health_[a-z0-9_]+$"
+      },
+      "checkedAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "sidecar": {
+        "$ref": "#/$defs/ComponentHealth"
+      },
+      "avatica": {
+        "$ref": "#/$defs/ComponentHealth"
+      },
+      "calciteSchemaLoad": {
+        "$ref": "#/$defs/ComponentHealth"
+      },
+      "lastMetadataSnapshotId": {
+        "type": "string",
+        "pattern": "^l0_[a-z0-9_]+$"
+      },
+      "activePackageId": {
+        "type": "string",
+        "pattern": "^package\\.[a-z0-9_.-]+$"
+      },
+      "lastValidationResult": {
+        "type": "string",
+        "enum": [
+          "notRun",
+          "valid",
+          "invalid",
+          "error"
+        ]
+      }
+    },
+    "forbiddenProperties": [
+      "virtualDatabaseTreeNode",
+      "runtimeTreeChildren",
+      "jobs"
+    ],
+    "$defs": {
+      "ComponentHealth": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "starting",
+              "available",
+              "degraded",
+              "unavailable"
+            ]
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "diagnosticFactId": {
+            "type": "string",
+            "pattern": "^diagfact_[a-z0-9_]+$"
+          }
+        }
+      }
+    }
+  }
+}

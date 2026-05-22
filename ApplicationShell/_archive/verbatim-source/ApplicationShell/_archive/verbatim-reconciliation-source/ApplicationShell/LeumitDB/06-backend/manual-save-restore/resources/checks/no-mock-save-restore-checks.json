@@ -1,0 +1,23 @@
+{
+  "checkPackId": "manual-save-restore-no-mock-checks-v1",
+  "checks": [
+    {
+      "id": "saved-state-round-trip-temp-db",
+      "type": "backend-integration",
+      "requires": ["real persistence repositories", "transaction manager", "saved-state-v1 fixture"],
+      "asserts": ["save writes a snapshot", "restore replaces included authoring entities atomically", "failed restore rolls back all included entities"]
+    },
+    {
+      "id": "saved-state-secret-exclusion",
+      "type": "fixture-and-runtime-scan",
+      "requires": ["saved-state snapshot", "operation logs", "manifest"],
+      "asserts": ["no IBM i password plaintext is present", "no Avatica password value is present", "connection profiles restore credentials only by keep-existing policy"]
+    },
+    {
+      "id": "restore-conflict-policy",
+      "type": "backend-integration",
+      "requires": ["real persistence repositories", "conflicting current user fixture"],
+      "asserts": ["restore rejects snapshots that would remove current enabled admin access", "restore reports conflicts as validation issues"]
+    }
+  ]
+}

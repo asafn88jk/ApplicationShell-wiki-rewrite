@@ -1,0 +1,36 @@
+{
+  "id": "model.ibmi.validation-issue",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "validationIssueId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/l0-sql-visible-type-contract.md"
+  ],
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["validationIssueId", "code", "severity", "message", "targetPath"],
+    "properties": {
+      "validationIssueId": { "type": "string", "pattern": "^issue_[a-z0-9_]+$" },
+      "code": {
+        "type": "string",
+        "enum": [
+          "ibmi.connection.forbidden_profile_field",
+          "ibmi.import_scope.empty_whitelist",
+          "ibmi.metadata.persisted_sample_forbidden",
+          "ibmi.schema.name_collision",
+          "ibmi.schema.invalid_identifier",
+          "ibmi.type.derivation_failed"
+        ]
+      },
+      "severity": { "type": "string", "enum": ["warning", "error"] },
+      "message": { "type": "string", "minLength": 1 },
+      "targetPath": { "type": "string", "minLength": 1 },
+      "relatedContractId": { "type": "string" },
+      "diagnosticFactId": { "type": "string", "pattern": "^diagfact_[a-z0-9_]+$" }
+    },
+    "forbiddenProperties": ["exception", "stackTrace", "treeNodeId"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellUserManagementTabDescriptor.schema.json",
+  "title": "ShellUserManagementTabDescriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "label", "owner", "kind", "visible"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "label": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "enum": ["shell", "client", "plugin"] },
+    "kind": { "type": "string", "enum": ["users", "access-matrix", "audit", "policy", "custom-model"] },
+    "visible": { "type": "boolean" },
+    "disabledReason": { "type": "string" }
+  }
+}

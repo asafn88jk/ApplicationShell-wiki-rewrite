@@ -1,0 +1,30 @@
+{
+  "mode": "blocking-operation",
+  "title": "Apply command",
+  "description": "Applying the requested command.",
+  "closePolicy": "blocked-while-running",
+  "initialProgress": {
+    "value": 0,
+    "max": 100,
+    "label": "Starting"
+  },
+  "initialLog": "Starting operation.",
+  "allowedElements": [
+    "description",
+    "progress",
+    "output-log",
+    "actions"
+  ],
+  "actions": [
+    {
+      "id": "view-log",
+      "label": "View log",
+      "variant": "secondary",
+      "enabledWhen": "terminal",
+      "commandId": "shell.panel.show-log"
+    }
+  ],
+  "successAutoClose": {
+    "delayMs": 1500
+  }
+}

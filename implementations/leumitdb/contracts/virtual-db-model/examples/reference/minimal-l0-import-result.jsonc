@@ -1,0 +1,101 @@
+{
+  "importResultId": "l0_demo",
+  "request": {
+    "importScopeId": "scope_demo",
+    "connectionProfileId": "conn_demo",
+    "requestedAt": "2026-05-15T16:00:00Z"
+  },
+  "importedAt": "2026-05-15T16:01:00Z",
+  "relations": [
+    {
+      "relationId": "rel_customer_base",
+      "name": { "libraryName": "APP@LIB", "objectName": "CUST#" },
+      "kind": "BASE",
+      "columns": [
+        {
+          "columnId": "col_cust_id",
+          "name": "CUST@ID",
+          "ordinal": 1,
+          "nullable": false,
+          "sourceSqlTypeName": "DECIMAL",
+          "jdbcType": 3,
+          "calciteTypeName": "DECIMAL",
+          "precision": 9,
+          "scale": 0,
+          "largeObject": false
+        },
+        {
+          "columnId": "col_cust_name",
+          "name": "NAME#",
+          "ordinal": 2,
+          "nullable": true,
+          "sourceSqlTypeName": "CHAR",
+          "jdbcType": 1,
+          "calciteTypeName": "CHAR",
+          "length": 30,
+          "largeObject": false
+        }
+      ]
+    },
+    {
+      "relationId": "rel_customer_view",
+      "name": { "libraryName": "APP@LIB", "objectName": "CUST@VIEW" },
+      "kind": "DERIVED",
+      "columns": [
+        {
+          "columnId": "col_view_id",
+          "name": "CUST@ID",
+          "ordinal": 1,
+          "nullable": false,
+          "sourceSqlTypeName": "DECIMAL",
+          "jdbcType": 3,
+          "calciteTypeName": "DECIMAL",
+          "precision": 9,
+          "scale": 0,
+          "largeObject": false
+        }
+      ]
+    }
+  ],
+  "accessPaths": [
+    {
+      "accessPathId": "ap_customer_id_name",
+      "baseRelationId": "rel_customer_base",
+      "keyTuple": [
+        { "columnId": "col_cust_id", "ordinal": 1, "direction": "ASC" },
+        { "columnId": "col_cust_name", "ordinal": 2, "direction": "ASC" }
+      ],
+      "usablePrefixes": [
+        ["col_cust_id"],
+        ["col_cust_id", "col_cust_name"]
+      ],
+      "unique": true
+    }
+  ],
+  "dependencies": [
+    {
+      "dependencyId": "dep_customer_view_base",
+      "fromRelationId": "rel_customer_view",
+      "toRelationId": "rel_customer_base",
+      "dependencyKind": "VIEW_DEPENDS_ON"
+    }
+  ],
+  "constraints": [
+    {
+      "constraintId": "con_customer_pk",
+      "relationId": "rel_customer_base",
+      "name": "PK_CUST#",
+      "kind": "PRIMARY_KEY",
+      "columnIds": ["col_cust_id"]
+    }
+  ],
+  "diagnostics": [
+    {
+      "diagnosticId": "diag_import_note",
+      "severity": "info",
+      "code": "ibmi.import.sql_visible_relation",
+      "targetRelationId": "rel_customer_base",
+      "message": "Imported SQL-visible relation, columns, access paths, dependencies, and formal constraints."
+    }
+  ]
+}

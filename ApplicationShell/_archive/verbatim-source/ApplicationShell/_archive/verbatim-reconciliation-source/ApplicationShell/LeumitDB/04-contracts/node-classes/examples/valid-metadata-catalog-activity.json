@@ -1,0 +1,39 @@
+{
+  "activityId": "metadataCatalog.activity",
+  "node": {
+    "id": "metadataSet:claims",
+    "kind": "metadataSet",
+    "label": "Claims Metadata",
+    "surfaceBindingId": "metadataSet.graph",
+    "properties": {
+      "inputSqlNames": [
+        "CLAIMS.CLAIM_HEADER",
+        "CLAIMS.CLAIM_LINE"
+      ]
+    },
+    "children": [
+      {
+        "id": "schemaNamespace:claims:core",
+        "kind": "schemaNamespace",
+        "label": "Core",
+        "surfaceBindingId": "schemaNamespace.form",
+        "children": [
+          {
+            "id": "importedTable:claims.claim_header",
+            "kind": "importedTable",
+            "label": "CLAIM_HEADER",
+            "surfaceBindingId": "importedTable.form",
+            "children": []
+          },
+          {
+            "id": "importedView:claims.open_claims",
+            "kind": "importedView",
+            "label": "OPEN_CLAIMS",
+            "surfaceBindingId": "importedView.form",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

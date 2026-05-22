@@ -1,0 +1,92 @@
+{
+  "contextId": "ctx-demo",
+  "namingMode": "system",
+  "defaultSchema": "ASAFN881",
+  "libraryList": [
+    "ASAFN881",
+    "QGPL"
+  ],
+  "version": "context-0001",
+  "schemas": [
+    {
+      "name": "ASAFN881",
+      "kind": "library",
+      "label": "ASAFN881"
+    }
+  ],
+  "relations": [
+    {
+      "name": "CUSTOMERS",
+      "schema": "ASAFN881",
+      "kind": "physical-file",
+      "sqlName": "CUSTOMERS",
+      "systemName": "CUSTPF",
+      "sourceRef": "l0:ASAFN881/CUSTPF",
+      "warnings": []
+    },
+    {
+      "name": "CUSTOMER_ORDERS",
+      "schema": "ASAFN881",
+      "kind": "l1-projection",
+      "sourceRef": "l1:customer-orders",
+      "warnings": [
+        "projection"
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "relation": "CUSTOMERS",
+      "schema": "ASAFN881",
+      "name": "CUSTOMER_ID",
+      "systemName": "CUSID",
+      "type": "INTEGER",
+      "nullable": false,
+      "key": true,
+      "sourceRef": "l0:ASAFN881/CUSTPF/CUSID"
+    },
+    {
+      "relation": "CUSTOMERS",
+      "schema": "ASAFN881",
+      "name": "NAME_HE",
+      "systemName": "CUSNMH",
+      "type": "VARCHAR(80)",
+      "nullable": true,
+      "ccsid": 424,
+      "sourceRef": "l0:ASAFN881/CUSTPF/CUSNMH"
+    }
+  ],
+  "functions": [
+    {
+      "name": "TRIM",
+      "signature": "TRIM(string)",
+      "kind": "builtin"
+    },
+    {
+      "name": "DATE_PARTS",
+      "signature": "DATE_PARTS(year, month, day)",
+      "kind": "jet-transform"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ASAFN881.CUSTOMERS.CUSTOMER_ID",
+      "to": "ASAFN881.ORDERS.CUSTOMER_ID",
+      "kind": "likely-join",
+      "sourceRef": "relationship:customers-orders"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "CCSID_424",
+      "message": "Hebrew CCSID; render with bidi-aware policy."
+    }
+  ],
+  "semanticLabels": [
+    {
+      "label": "Customer",
+      "entityRef": "entity:Customer",
+      "appliesTo": "ASAFN881.CUSTOMERS"
+    }
+  ]
+}

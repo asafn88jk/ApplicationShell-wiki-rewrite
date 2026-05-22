@@ -1,0 +1,526 @@
+{
+  "nodes": [
+    {
+      "id": "1111111111111111",
+      "type": "file",
+      "x": 0,
+      "y": 0,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/README.md",
+      "color": "5"
+    },
+    {
+      "id": "2222222222222222",
+      "type": "file",
+      "x": 400,
+      "y": 0,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/spec-system.md",
+      "color": "5"
+    },
+    {
+      "id": "3333333333333333",
+      "type": "file",
+      "x": 0,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/current-jetv3-baseline.md",
+      "color": "6"
+    },
+    {
+      "id": "4444444444444444",
+      "type": "file",
+      "x": 400,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/contribution-model.md",
+      "color": "6"
+    },
+    {
+      "id": "5555555555555555",
+      "type": "file",
+      "x": 800,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/runtime-registries.md",
+      "color": "6"
+    },
+    {
+      "id": "6666666666666666",
+      "type": "file",
+      "x": 1200,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/state-management.md",
+      "color": "6"
+    },
+    {
+      "id": "7777777777777777",
+      "type": "file",
+      "x": 1200,
+      "y": 460,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/event-bus.md",
+      "color": "6"
+    },
+    {
+      "id": "8888888888888888",
+      "type": "file",
+      "x": 1200,
+      "y": 680,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/dependencies.md",
+      "color": "6"
+    },
+    {
+      "id": "9999999999999999",
+      "type": "file",
+      "x": 1600,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/workbench-runtime.md",
+      "color": "1"
+    },
+    {
+      "id": "aaaaaaaaaaaaaaaa",
+      "type": "file",
+      "x": 1600,
+      "y": 460,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/shell-components.md",
+      "color": "1"
+    },
+    {
+      "id": "bbbbbbbbbbbbbbbb",
+      "type": "file",
+      "x": 1600,
+      "y": 680,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/ui-primitives.md",
+      "color": "1"
+    },
+    {
+      "id": "cccccccccccccccc",
+      "type": "file",
+      "x": 400,
+      "y": 520,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/02-flows/shell-interaction-flow.md",
+      "color": "3"
+    },
+    {
+      "id": "dddddddddddddddd",
+      "type": "file",
+      "x": 2000,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/explorer-centered-model.md",
+      "color": "1"
+    },
+    {
+      "id": "eeeeeeeeeeeeeeee",
+      "type": "file",
+      "x": 2000,
+      "y": 460,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/pane-rules.md",
+      "color": "1"
+    },
+    {
+      "id": "ffffffffffffffff",
+      "type": "file",
+      "x": 2000,
+      "y": 680,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/04-contracts/node-class-contract.md",
+      "color": "2"
+    },
+    {
+      "id": "abababababababab",
+      "type": "file",
+      "x": 2400,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/06-backend/command-runtime.md",
+      "color": "4"
+    },
+    {
+      "id": "bcbcbcbcbcbcbcbc",
+      "type": "file",
+      "x": 2400,
+      "y": 460,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/06-backend/backend-validation.md",
+      "color": "4"
+    },
+    {
+      "id": "cdcdcdcdcdcdcdcd",
+      "type": "file",
+      "x": 2400,
+      "y": 680,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/04-contracts/command-contract.md",
+      "color": "2"
+    },
+    {
+      "id": "dededededededede",
+      "type": "file",
+      "x": 2400,
+      "y": 900,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/04-contracts/validation-issues.md",
+      "color": "2"
+    },
+    {
+      "id": "abababab00000000",
+      "type": "file",
+      "x": 800,
+      "y": 900,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/03-architecture/spa-navigation.md",
+      "color": "6"
+    },
+    {
+      "id": "1010101010101010",
+      "type": "file",
+      "x": 2800,
+      "y": 240,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/editor-surfaces.md",
+      "color": "1"
+    },
+    {
+      "id": "1111111100000000",
+      "type": "file",
+      "x": 2800,
+      "y": 440,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/graph-editor-surface.md",
+      "color": "1"
+    },
+    {
+      "id": "1212121212121212",
+      "type": "file",
+      "x": 2800,
+      "y": 640,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/code-editor-surface.md",
+      "color": "1"
+    },
+    {
+      "id": "1313131313131313",
+      "type": "file",
+      "x": 2800,
+      "y": 840,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/table-editor-surface.md",
+      "color": "1"
+    },
+    {
+      "id": "1414141414141414",
+      "type": "file",
+      "x": 2800,
+      "y": 1040,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/form-details-editor-surface.md",
+      "color": "1"
+    },
+    {
+      "id": "2020202020202020",
+      "type": "file",
+      "x": 2000,
+      "y": 900,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/theme-system.md",
+      "color": "1"
+    },
+    {
+      "id": "2121212121212121",
+      "type": "file",
+      "x": 2000,
+      "y": 1100,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/settings-modal.md",
+      "color": "1"
+    },
+    {
+      "id": "2222222200000000",
+      "type": "file",
+      "x": 2000,
+      "y": 1300,
+      "width": 340,
+      "height": 160,
+      "file": "ApplicationShell/05-frontend/shadcn-primitives.md",
+      "color": "1"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e111111111111111",
+      "fromNode": "1111111111111111",
+      "fromSide": "right",
+      "toNode": "2222222222222222",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "rules"
+    },
+    {
+      "id": "e222222222222222",
+      "fromNode": "2222222222222222",
+      "fromSide": "bottom",
+      "toNode": "3333333333333333",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "start from"
+    },
+    {
+      "id": "e333333333333333",
+      "fromNode": "3333333333333333",
+      "fromSide": "right",
+      "toNode": "4444444444444444",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "extract"
+    },
+    {
+      "id": "e444444444444444",
+      "fromNode": "4444444444444444",
+      "fromSide": "right",
+      "toNode": "5555555555555555",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e555555555555555",
+      "fromNode": "5555555555555555",
+      "fromSide": "right",
+      "toNode": "6666666666666666",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e666666666666666",
+      "fromNode": "5555555555555555",
+      "fromSide": "right",
+      "toNode": "7777777777777777",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e777777777777777",
+      "fromNode": "3333333333333333",
+      "fromSide": "bottom",
+      "toNode": "8888888888888888",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "packages"
+    },
+    {
+      "id": "e888888888888888",
+      "fromNode": "5555555555555555",
+      "fromSide": "right",
+      "toNode": "9999999999999999",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "frontend"
+    },
+    {
+      "id": "e999999999999999",
+      "fromNode": "9999999999999999",
+      "fromSide": "bottom",
+      "toNode": "aaaaaaaaaaaaaaaa",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "renders"
+    },
+    {
+      "id": "eaaaaaaaaaaaaaaa",
+      "fromNode": "aaaaaaaaaaaaaaaa",
+      "fromSide": "bottom",
+      "toNode": "bbbbbbbbbbbbbbbb",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "uses"
+    },
+    {
+      "id": "ebbbbbbbbbbbbbbb",
+      "fromNode": "4444444444444444",
+      "fromSide": "bottom",
+      "toNode": "cccccccccccccccc",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "flow"
+    },
+    {
+      "id": "eccccccccccccccc",
+      "fromNode": "aaaaaaaaaaaaaaaa",
+      "fromSide": "right",
+      "toNode": "dddddddddddddddd",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "model"
+    },
+    {
+      "id": "eddddddddddddddd",
+      "fromNode": "dddddddddddddddd",
+      "fromSide": "bottom",
+      "toNode": "eeeeeeeeeeeeeeee",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "rules"
+    },
+    {
+      "id": "eeeeeeeeeeeeeee1",
+      "fromNode": "dddddddddddddddd",
+      "fromSide": "bottom",
+      "toNode": "ffffffffffffffff",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "node class"
+    },
+    {
+      "id": "efefefefefefefef",
+      "fromNode": "ffffffffffffffff",
+      "fromSide": "right",
+      "toNode": "cdcdcdcdcdcdcdcd",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "commands"
+    },
+    {
+      "id": "f0f0f0f0f0f0f0f0",
+      "fromNode": "cdcdcdcdcdcdcdcd",
+      "fromSide": "right",
+      "toNode": "abababababababab",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "runs"
+    },
+    {
+      "id": "f1f1f1f1f1f1f1f1",
+      "fromNode": "abababababababab",
+      "fromSide": "right",
+      "toNode": "bcbcbcbcbcbcbcbc",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "validates"
+    },
+    {
+      "id": "f2f2f2f2f2f2f2f2",
+      "fromNode": "bcbcbcbcbcbcbcbc",
+      "fromSide": "right",
+      "toNode": "dededededededede",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "issues"
+    },
+    {
+      "id": "efefefef00000000",
+      "fromNode": "6666666666666666",
+      "fromSide": "bottom",
+      "toNode": "abababab00000000",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "SPA nav"
+    },
+    {
+      "id": "1515151515151515",
+      "fromNode": "dddddddddddddddd",
+      "fromSide": "right",
+      "toNode": "1010101010101010",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "selects"
+    },
+    {
+      "id": "1616161616161616",
+      "fromNode": "1010101010101010",
+      "fromSide": "right",
+      "toNode": "1111111100000000",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "type"
+    },
+    {
+      "id": "1717171717171717",
+      "fromNode": "1010101010101010",
+      "fromSide": "right",
+      "toNode": "1212121212121212",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "type"
+    },
+    {
+      "id": "1818181818181818",
+      "fromNode": "1010101010101010",
+      "fromSide": "right",
+      "toNode": "1313131313131313",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "type"
+    },
+    {
+      "id": "1919191919191919",
+      "fromNode": "1010101010101010",
+      "fromSide": "right",
+      "toNode": "1414141414141414",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "type"
+    },
+    {
+      "id": "2323232323232323",
+      "fromNode": "bbbbbbbbbbbbbbbb",
+      "fromSide": "right",
+      "toNode": "2222222200000000",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "wrapped"
+    },
+    {
+      "id": "2424242424242424",
+      "fromNode": "aaaaaaaaaaaaaaaa",
+      "fromSide": "right",
+      "toNode": "2121212121212121",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "overlay"
+    },
+    {
+      "id": "2525252525252525",
+      "fromNode": "2121212121212121",
+      "fromSide": "right",
+      "toNode": "2020202020202020",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "theme"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/command-contracts/command-contract-registry.schema.json",
+  "title": "LeumitDBCommandContractRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "commands"
+  ],
+  "properties": {
+    "contract": {
+      "type": "string",
+      "const": "leumitdb-command-contracts"
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "./command-contract.schema.json"
+      }
+    }
+  }
+}

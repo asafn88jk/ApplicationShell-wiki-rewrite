@@ -1,0 +1,1277 @@
+contract: leumitdb-command-contracts
+commands:
+- id: login
+  purpose: Authenticate and manage LeumitDB users.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: LoginRequest(username, password) from the access boundary; optional selection is ignored.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - users
+  - me
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: logout
+  purpose: Authenticate and manage LeumitDB users.
+  payloadKind: none
+  inputSummary: Request DTO: EmptyCommandRequest; no payload object is accepted.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - users
+  - me
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createConnectionProfile
+  purpose: Manage connection profiles and the current user active runtime connection.
+  payloadKind: schemaRef
+  payloadSchema: ../../ibmi-connection-profiles/schemas/CreateConnectionProfileRequest.schema.json
+  inputSummary: Payload schema: ../../ibmi-connection-profiles/schemas/CreateConnectionProfileRequest.schema.json; current user becomes owner.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - connectionProfiles
+  - activeRuntimeConnection
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateConnectionProfile
+  purpose: Manage connection profiles and the current user active runtime connection.
+  payloadKind: schemaRef
+  payloadSchema: ../../ibmi-connection-profiles/schemas/UpdateConnectionProfileRequest.schema.json
+  inputSummary: Payload schema: ../../ibmi-connection-profiles/schemas/UpdateConnectionProfileRequest.schema.json plus selected/profile path name for the target profile.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - connectionProfiles
+  - activeRuntimeConnection
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteConnectionProfile
+  purpose: Manage connection profiles and the current user active runtime connection.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ConnectionProfileIdRequest(connectionProfileId); id may come from payload or primary selection.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - connectionProfiles
+  - activeRuntimeConnection
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: testConnectionProfile
+  purpose: Manage connection profiles and the current user active runtime connection.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ConnectionProfileIdRequest(connectionProfileId); id may come from payload or primary selection.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - connectionProfiles
+  - activeRuntimeConnection
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: connectConnectionProfile
+  purpose: Manage connection profiles and the current user active runtime connection.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ConnectionProfileIdRequest(connectionProfileId); id may come from payload or primary selection.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - connectionProfiles
+  - activeRuntimeConnection
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: disconnectConnectionProfile
+  purpose: Manage connection profiles and the current user active runtime connection.
+  payloadKind: none
+  inputSummary: Request DTO: EmptyCommandRequest; clears the current user active runtime connection.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - connectionProfiles
+  - activeRuntimeConnection
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createMetadataSet
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SaveMetadataSetRequest(id, name, description).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateMetadataSet
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SaveMetadataSetRequest(id, name, description).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteMetadataSet
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: MetadataSetIdRequest(metadataSetId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: cloneMetadataSet
+  purpose: Clone a visible metadata catalog object into a new object owned by the current user.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: CloneObjectRequest(sourceObjectId, name, displayName, description).
+  validationSummary: Validate CLONE action on source object, name uniqueness for current owner, and referenced ids before saved-data changes.
+  changedFrontendResources:
+  - metadataCatalog
+  - metadataCatalogTree
+  resultTargets:
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: addInputSqlName
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: InputSqlNameRequest(metadataSetId, sqlSchema, sqlName).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: removeInputSqlName
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: InputSqlNameRequest(metadataSetId, sqlSchema, sqlName).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: importMetadata
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ImportMetadataRequest(metadataSetId, requestedSqlNames); active runtime connection supplies credentials.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: refreshMetadata
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: RefreshMetadataRequest(metadataSetId, objectIds); object ids default to current set membership when omitted.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createSchemaNamespace
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SchemaNamespaceRequest(metadataSetId, namespaceId, name).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateSchemaNamespace
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SchemaNamespaceRequest(metadataSetId, namespaceId, name).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSchemaNamespace
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SchemaNamespaceIdRequest(metadataSetId, namespaceId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: assignToSchemaNamespace
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: AssignNamespaceRequest(metadataSetId, namespaceId, objectIds).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL0Relationship
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: schemaRef
+  payloadSchema: ../../l0-relationships/schemas/l0-relationship.schema.json
+  inputSummary: Payload schema: ../../l0-relationships/schemas/l0-relationship.schema.json for authored L0 relationship fields.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateL0Relationship
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: schemaRef
+  payloadSchema: ../../l0-relationships/schemas/l0-relationship.schema.json
+  inputSummary: Payload schema: ../../l0-relationships/schemas/l0-relationship.schema.json for authored L0 relationship fields.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL0Relationship
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L0RelationshipIdRequest(relationshipId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: validateMetadataSet
+  purpose: Manage metadata sets, input SQL names, imported metadata, schema namespaces,
+    relationships, and metadata validation.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: MetadataSetIdRequest(metadataSetId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - metadataSets
+  - metadataSetGraph
+  - importedObject
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createVirtualDatabase
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualDatabaseRequest(id, name, description).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateVirtualDatabase
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualDatabaseRequest(id, name, description).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteVirtualDatabase
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualDatabaseIdRequest(virtualDatabaseId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: cloneVirtualDatabase
+  purpose: Clone a visible virtual database object into a new object owned by the current user.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: CloneObjectRequest(sourceObjectId, name, displayName, description).
+  validationSummary: Validate CLONE action on source object, name uniqueness for current owner, and referenced ids before saved-data changes.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  resultTargets:
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createSchema
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualSchemaRequest(virtualDatabaseId, schemaId, name).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateSchema
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualSchemaRequest(virtualDatabaseId, schemaId, name).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSchema
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualSchemaIdRequest(virtualDatabaseId, schemaId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: addFromGlobalMetadataSet
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: AddFromGlobalMetadataSetRequest(virtualDatabaseId, schemaId, metadataObjectIds).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createSqlObject
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SqlObjectRequest(virtualDatabaseId, schemaId, sqlObjectId, name, objectKind, definition).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveSqlObject
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SqlObjectRequest(virtualDatabaseId, schemaId, sqlObjectId, name, objectKind, definition).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSqlObject
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SqlObjectIdRequest(virtualDatabaseId, schemaId, sqlObjectId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createRelationship
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: RelationshipRequest(virtualDatabaseId, relationshipId, sourceObjectId, targetObjectId, fieldMappings).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateRelationship
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: RelationshipRequest(virtualDatabaseId, relationshipId, sourceObjectId, targetObjectId, fieldMappings).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteRelationship
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: RelationshipIdRequest(virtualDatabaseId, relationshipId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveFieldMappings
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: FieldMappingsRequest(virtualDatabaseId, sqlObjectId, fields).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL1Mapping
+  purpose: Create an L1 mapping from a global L0 metadata object.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L1MappingRequest(virtualDatabaseId, sourceMetadataObjectId, name, displayName).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveL1Mapping
+  purpose: Save L1 field mapping edits.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L1MappingRequest(virtualDatabaseId, l1MappingId, exposedFields, transformRules).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL1Mapping
+  purpose: Delete an L1 mapping from the virtual database.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L1MappingIdRequest(virtualDatabaseId, l1MappingId).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: discoverL1FieldRanges
+  purpose: Discover enum/range values for selected non-text L1 fields.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: DiscoverFieldRangesRequest(virtualDatabaseId, l1MappingId, fieldIds).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: previewVirtualDatabaseObject200
+  purpose: Preview the selected L1/L2/L3 object with a fixed 200-row cap.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: PreviewObjectRequest(virtualDatabaseId, objectId, rowLimit=200).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL2Object
+  purpose: Create an L2 augmented object in a VDB schema namespace.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L2ObjectRequest(virtualDatabaseId, schemaId, objectId, name, authoringMode, definition).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveL2Object
+  purpose: Save L2 object field/graph/SQL edits.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L2ObjectRequest(virtualDatabaseId, schemaId, objectId, name, authoringMode, definition).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL2Object
+  purpose: Delete an L2 object.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L2ObjectIdRequest(virtualDatabaseId, schemaId, objectId).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL3SavedQuery
+  purpose: Create an L3 saved query in a VDB schema namespace.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L3SavedQueryRequest(virtualDatabaseId, schemaId, queryId, name, sqlText).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveL3SavedQuery
+  purpose: Save L3 saved query SQL.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L3SavedQueryRequest(virtualDatabaseId, schemaId, queryId, name, sqlText).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL3SavedQuery
+  purpose: Delete an L3 saved query.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: L3SavedQueryIdRequest(virtualDatabaseId, schemaId, queryId).
+  validationSummary: Validate payload envelope, command id, current user, referenced ids, layer rules, and active runtime connection when required before saved-data changes or execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: validateVirtualDatabase
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: VirtualDatabaseIdRequest(virtualDatabaseId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: compileVirtualDatabase
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: CompileVirtualDatabaseRequest(virtualDatabaseId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: publishVirtualDatabase
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: PublishVirtualDatabaseRequest(virtualDatabaseId, compiledModelId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - operation overlay
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: previewProposal
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ProposalIdRequest(proposalId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: applyProposal
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ProposalIdRequest(proposalId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: discardProposal
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ProposalIdRequest(proposalId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: startHandoff
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: schemaRef
+  payloadSchema: ../../handoffs/schemas/handoff-request.schema.json
+  inputSummary: Payload schema: ../../handoffs/schemas/handoff-request.schema.json; selection references identify source and target context.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: cancelHandoff
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ProposalIdRequest(proposalId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveState
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SaveStateRequest(title, note).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: restoreState
+  purpose: Manage virtual database authoring, SQL objects, relationships,
+    field mappings, validation, compile/publish, proposals, handoffs, and save/restore.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: RestoreStateRequest(savedStateId, conflictMode).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - virtualDatabases
+  - virtualDatabaseTree
+  - surfaceModel
+  resultTargets:
+  - Panel
+  - editor toolbar status
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createFunctionPack
+  purpose: Admin-only Function Pack authoring and publish command.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: FunctionPackRequest(id, name, displayName).
+  validationSummary: Validate current user is admin, referenced pack/version/source exists, and command-specific state is legal before saved-data changes.
+  changedFrontendResources:
+  - functionPacks
+  - functionPackTree
+  - surfaceModel
+  resultTargets:
+  - editor toolbar status
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveFunctionSource
+  purpose: Admin-only Function Pack authoring and publish command.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: FunctionSourceRequest(functionPackId, sourceFileId, path, sourceText).
+  validationSummary: Validate current user is admin, referenced pack/version/source exists, and command-specific state is legal before saved-data changes.
+  changedFrontendResources:
+  - functionPacks
+  - functionPackTree
+  - surfaceModel
+  resultTargets:
+  - editor toolbar status
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: compileFunctionPack
+  purpose: Admin-only Function Pack authoring and publish command.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: CompileFunctionPackRequest(functionPackId).
+  validationSummary: Validate current user is admin, referenced pack/version/source exists, and command-specific state is legal before saved-data changes.
+  changedFrontendResources:
+  - functionPacks
+  - functionPackTree
+  - surfaceModel
+  resultTargets:
+  - editor toolbar status
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: publishFunctionPack
+  purpose: Admin-only Function Pack authoring and publish command.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: PublishFunctionPackRequest(functionPackId, versionId).
+  validationSummary: Validate current user is admin, referenced pack/version/source exists, and command-specific state is legal before saved-data changes.
+  changedFrontendResources:
+  - functionPacks
+  - functionPackTree
+  - surfaceModel
+  resultTargets:
+  - editor toolbar status
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: retireFunctionPack
+  purpose: Admin-only Function Pack authoring and publish command.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: RetireFunctionPackRequest(functionPackId, versionId).
+  validationSummary: Validate current user is admin, referenced pack/version/source exists, and command-specific state is legal before saved-data changes.
+  changedFrontendResources:
+  - functionPacks
+  - functionPackTree
+  - surfaceModel
+  resultTargets:
+  - editor toolbar status
+  - Panel
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: true
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: startAvaticaServer
+  purpose: Manage Avatica server exposure and manual saved states.
+  payloadKind: none
+  inputSummary: Request DTO: EmptyCommandRequest; starts embedded Avatica when not already running.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - serverStatus
+  - savedStates
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: stopAvaticaServer
+  purpose: Manage Avatica server exposure and manual saved states.
+  payloadKind: none
+  inputSummary: Request DTO: EmptyCommandRequest; stops embedded Avatica.
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - serverStatus
+  - savedStates
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: activateCompiledSchema
+  purpose: Manage Avatica server exposure and manual saved states.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: ActivateCompiledSchemaRequest(virtualDatabaseId, compiledModelId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - serverStatus
+  - savedStates
+  resultTargets:
+  - management editor
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSavedState
+  purpose: Manage Avatica server exposure and manual saved states.
+  payloadKind: typedSummary
+  inputSummary: Request DTO: SavedStateIdRequest(savedStateId).
+  validationSummary: Validate payload envelope, command id, current user authorization,
+    referenced ids, and product rules before saved-data changes. Compile and publish
+    additionally run Jena validation before execution.
+  changedFrontendResources:
+  - serverStatus
+  - savedStates
+  resultTargets:
+  - toast
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlay: false
+  activeRuntimeConnectionRequired: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified

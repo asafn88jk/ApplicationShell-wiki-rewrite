@@ -1,0 +1,11 @@
+{
+  "kind": "Item",
+  "label": "",
+  "editorSurface": {
+    "surfaceKind": "free-pane",
+    "bindingId": "missing binding"
+  },
+  "commandIds": [
+    "bad command id"
+  ]
+}

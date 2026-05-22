@@ -1,0 +1,51 @@
+{
+  "instance": {
+    "contractVersion": "semantic-shell.graph-instance.v1",
+    "graphId": "Workspace Map",
+    "graphType": "",
+    "title": "",
+    "schemaId": "dependency-map",
+    "schemaVersion": "1",
+    "modeCapabilities": [
+      "freehand"
+    ],
+    "nodes": [
+      {
+        "id": "node-a",
+        "nodeType": "Entity",
+        "label": ""
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-a-b",
+        "edgeType": "relates-to",
+        "source": "node-a"
+      }
+    ],
+    "layout": {
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0
+      }
+    }
+  },
+  "session": {
+    "contractVersion": "semantic-shell.graph-session-state.v1",
+    "graphId": "Workspace Map",
+    "bindingId": "workspace graph",
+    "mode": "freehand",
+    "selectedNodeIds": [
+      "node-a",
+      "node-a"
+    ],
+    "selectedEdgeIds": []
+  },
+  "change": {
+    "contractVersion": "semantic-shell.graph-surface-change.v1",
+    "changeKind": "graph.layout",
+    "graphId": "workspace-map",
+    "nodePositions": []
+  }
+}

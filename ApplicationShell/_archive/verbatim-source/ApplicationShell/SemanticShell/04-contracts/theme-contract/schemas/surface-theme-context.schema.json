@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/semantic-shell/contracts/theme/surface-theme-context.schema.json",
+  "title": "SurfaceThemeContext",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["theme", "cssVariables", "density"],
+  "properties": {
+    "theme": { "$ref": "./theme-state.schema.json" },
+    "cssVariables": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "propertyNames": { "pattern": "^--[a-z0-9-]+$" }
+    },
+    "density": { "type": "string", "enum": ["regular", "compact"] }
+  }
+}

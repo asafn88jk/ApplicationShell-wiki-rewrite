@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellCurrentPrincipalView.schema.json",
+  "title": "ShellCurrentPrincipalView",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "username", "authenticated", "enabled", "admin", "permissions"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "username": { "type": "string", "minLength": 1 },
+    "authenticated": { "type": "boolean" },
+    "enabled": { "type": "boolean" },
+    "admin": { "type": "boolean" },
+    "permissions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    }
+  }
+}

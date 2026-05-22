@@ -1,0 +1,36 @@
+{
+  // Example authored table-editor contract fragment.
+  "id": "surfaces.ibmi.calcite.fields",
+  "kind": "tableEditor",
+  "parentModel": "models.ibmi.calcite.table",
+  "rowModel": "models.ibmi.calcite.fieldMapping",
+  "rowSourcePath": "$.fields",
+  "columns": [
+    {
+      "id": "column.sourceField",
+      "label": "Source Field",
+      "valuePath": "$.sourceField",
+      "cellType": "autocomplete",
+      "completionProvider": "completion.ibmi.fields"
+    },
+    {
+      "id": "column.dataType",
+      "label": "Data Type",
+      "valuePath": "$.dataType",
+      "cellType": "select",
+      "optionsProvider": "options.calcite.dataTypes"
+    },
+    {
+      "id": "column.expression",
+      "label": "Expression",
+      "valuePath": "$.expression",
+      "cellType": "code",
+      "languageModule": "sql.calcite.expression"
+    }
+  ],
+  "commands": {
+    "validate": "commands.ibmi.calcite.fields.validate",
+    "preview": "commands.ibmi.calcite.fields.preview",
+    "apply": "commands.ibmi.calcite.fields.apply"
+  }
+}

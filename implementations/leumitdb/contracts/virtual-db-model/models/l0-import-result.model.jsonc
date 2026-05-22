@@ -1,0 +1,183 @@
+{
+  "id": "model.ibmi.l0-import-result",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "importResultId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/l0-sql-visible-type-contract.md"
+  ],
+  "shape": {
+    "$ref": "#/$defs/L0ImportResult",
+    "$defs": {
+      "L0ImportRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["importScopeId", "connectionProfileId", "requestedAt"],
+        "properties": {
+          "importScopeId": { "type": "string", "pattern": "^scope_[a-z0-9_]+$" },
+          "connectionProfileId": { "type": "string", "pattern": "^conn_[a-z0-9_]+$" },
+          "requestedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "L0QualifiedName": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["libraryName", "objectName"],
+        "properties": {
+          "libraryName": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "objectName": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "memberName": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" }
+        }
+      },
+      "L0ImportResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["importResultId", "request", "importedAt", "relations", "accessPaths", "dependencies", "constraints", "diagnostics"],
+        "properties": {
+          "importResultId": { "type": "string", "pattern": "^l0_[a-z0-9_]+$" },
+          "request": { "$ref": "#/$defs/L0ImportRequest" },
+          "importedAt": { "type": "string", "format": "date-time" },
+          "relations": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/L0Relation" }
+          },
+          "accessPaths": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/L0AccessPath" }
+          },
+          "dependencies": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/L0RelationDependency" }
+          },
+          "constraints": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/L0Constraint" }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/L0Diagnostic" }
+          }
+        },
+        "forbiddenProperties": ["rawSamples", "sampleValues", "decodedSampleValues", "sampleDerivedConclusions", "ddsTypeCode", "jt400NativeTypeDescriptor", "qdbRtvfdReceiverFormat", "pfLabel", "lfLabel", "ixLabel"]
+      },
+      "L0Relation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relationId", "name", "kind", "columns"],
+        "properties": {
+          "relationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "name": { "$ref": "#/$defs/L0QualifiedName" },
+          "kind": { "type": "string", "enum": ["BASE", "DERIVED"] },
+          "columns": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/L0Column" }
+          }
+        }
+      },
+      "L0Column": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["columnId", "name", "ordinal", "nullable", "sourceSqlTypeName", "jdbcType", "calciteTypeName"],
+        "properties": {
+          "columnId": { "type": "string", "pattern": "^col_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "ordinal": { "type": "integer", "minimum": 1 },
+          "nullable": { "type": "boolean" },
+          "sourceSqlTypeName": { "type": "string", "minLength": 1 },
+          "jdbcType": { "type": "integer" },
+          "calciteTypeName": { "type": "string", "minLength": 1 },
+          "length": { "type": "integer", "minimum": 0 },
+          "precision": { "type": "integer", "minimum": 0 },
+          "scale": { "type": "integer", "minimum": 0 },
+          "largeObject": { "type": "boolean" },
+          "generated": { "type": "boolean" },
+          "identity": { "type": "boolean" }
+        },
+        "forbiddenProperties": ["rawSamples", "sampleValues", "decodedSampleValues", "sampleDerivedConclusions", "ddsTypeCode", "jt400NativeTypeDescriptor", "qdbRtvfdReceiverFormat"]
+      },
+      "L0AccessPath": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["accessPathId", "baseRelationId", "keyTuple", "usablePrefixes", "unique"],
+        "properties": {
+          "accessPathId": { "type": "string", "pattern": "^ap_[a-z0-9_]+$" },
+          "baseRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "keyTuple": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/L0AccessPathKey" }
+          },
+          "usablePrefixes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "pattern": "^col_[a-z0-9_]+$" }
+            }
+          },
+          "unique": { "type": "boolean" }
+        },
+        "forbiddenProperties": ["selectable", "relationKind", "pfLabel", "lfLabel", "ixLabel"]
+      },
+      "L0AccessPathKey": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["columnId", "ordinal", "direction"],
+        "properties": {
+          "columnId": { "type": "string", "pattern": "^col_[a-z0-9_]+$" },
+          "ordinal": { "type": "integer", "minimum": 1 },
+          "direction": { "type": "string", "enum": ["ASC", "DESC"] }
+        }
+      },
+      "L0RelationDependency": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["dependencyId", "fromRelationId", "toRelationId", "dependencyKind"],
+        "properties": {
+          "dependencyId": { "type": "string", "pattern": "^dep_[a-z0-9_]+$" },
+          "fromRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "toRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "dependencyKind": { "type": "string", "enum": ["VIEW_DEPENDS_ON", "CONSTRAINT_DEPENDS_ON"] }
+        }
+      },
+      "L0Constraint": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["constraintId", "relationId", "name", "kind", "columnIds"],
+        "properties": {
+          "constraintId": { "type": "string", "pattern": "^con_[a-z0-9_]+$" },
+          "relationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "kind": { "type": "string", "enum": ["PRIMARY_KEY", "UNIQUE", "FOREIGN_KEY", "CHECK"] },
+          "columnIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^col_[a-z0-9_]+$" }
+          },
+          "referencedRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "referencedColumnIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^col_[a-z0-9_]+$" }
+          },
+          "checkExpression": { "type": "string" }
+        },
+        "forbiddenProperties": ["inferredFromAccessPath", "ddsReference", "sampleDerivedConclusions"]
+      },
+      "L0Diagnostic": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["diagnosticId", "severity", "code", "message"],
+        "properties": {
+          "diagnosticId": { "type": "string", "pattern": "^diag_[a-z0-9_]+$" },
+          "severity": { "type": "string", "enum": ["info", "warning", "error"] },
+          "code": { "type": "string", "minLength": 1 },
+          "targetRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "targetColumnId": { "type": "string", "pattern": "^col_[a-z0-9_]+$" },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

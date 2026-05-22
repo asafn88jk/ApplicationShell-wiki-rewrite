@@ -1,0 +1,39 @@
+package {{packageName}}.semanticshell.editor;
+
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import {{packageName}}.semanticshell.editor.EditorHoverService.EditorHoverRequest;
+import {{packageName}}.semanticshell.editor.EditorHoverService.EditorHoverResponse;
+import {{packageName}}.semanticshell.editor.EditorHoverService.EditorProviderPrincipal;
+
+@RestController
+public class EditorHoverController {
+    private final EditorHoverService hoverService;
+    private final EditorProviderPrincipalResolver principalResolver;
+
+    public EditorHoverController(EditorHoverService hoverService, EditorProviderPrincipalResolver principalResolver) {
+        this.hoverService = hoverService;
+        this.principalResolver = principalResolver;
+    }
+
+    @PostMapping("/api/semantic-shell/editor/hovers/{providerId}")
+    public EditorHoverResponse hover(@PathVariable String providerId, @RequestBody EditorHoverRequest request) {
+        EditorHoverRequest routedRequest = request.withProviderId(providerId);
+        EditorProviderPrincipal principal = principal();
+        if (!principal.canReadProvider(providerId)) {
+            return EditorHoverResponse.unavailable(routedRequest, "provider-unavailable-or-unauthorized");
+        }
+        return hoverService.hover(routedRequest, principal);
+    }
+
+    private EditorProviderPrincipal principal() {
+        return principalResolver.currentPrincipal();
+    }
+
+    public interface EditorProviderPrincipalResolver {
+        EditorProviderPrincipal currentPrincipal();
+    }
+}

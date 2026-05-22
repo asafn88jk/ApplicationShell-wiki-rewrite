@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/function-packs/function-pack.schema.json",
+  "title": "FunctionPack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "authoringScope", "useVisibility"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "displayName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "activeVersionId": { "type": "string", "format": "uuid" },
+    "authoringScope": { "const": "admin" },
+    "useVisibility": { "const": "public" }
+  }
+}

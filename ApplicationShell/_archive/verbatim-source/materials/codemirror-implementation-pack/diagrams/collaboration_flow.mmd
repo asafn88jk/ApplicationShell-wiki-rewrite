@@ -1,0 +1,11 @@
+flowchart TD
+  A[Editor A] --> Adapter[CollabAdapter]
+  B[Editor B] --> Adapter
+  Adapter --> Yjs[Yjs adapter]
+  Adapter --> CM[@codemirror/collab adapter]
+  Yjs --> Awareness[Presence/remote cursors]
+  Yjs --> Offline[Offline provider option]
+  CM --> Authority[Central version authority]
+  Awareness --> Commit[Backend validate/commit]
+  Offline --> Commit
+  Authority --> Commit

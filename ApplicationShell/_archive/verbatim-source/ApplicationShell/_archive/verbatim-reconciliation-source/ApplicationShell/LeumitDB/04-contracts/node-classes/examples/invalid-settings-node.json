@@ -1,0 +1,10 @@
+{
+  "activityId": "management.activity",
+  "node": {
+    "id": "settings:global",
+    "kind": "settings",
+    "label": "Settings",
+    "surfaceBindingId": "settings.form",
+    "children": []
+  }
+}

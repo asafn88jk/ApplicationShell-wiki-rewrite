@@ -1,0 +1,337 @@
+---
+id: leumitdb-connections-tree
+status: draft
+kind: frontend
+owner: LeumitDB
+implementationDeps: []
+testingDeps: []
+---
+
+# Connections Tree
+
+Activity id: `connections.activity`.
+
+Tree shape:
+
+```text
+connectionProfile
+```
+
+Primary binding:
+
+```text
+connectionProfile -> connectionProfile.form -> form-details
+```
+
+Connection profile editor shows profile fields, test result, and active runtime connection state.
+
+Commands:
+
+```text
+createConnectionProfile
+updateConnectionProfile
+testConnectionProfile
+connectConnectionProfile
+disconnectConnectionProfile
+deleteConnectionProfile
+```
+
+This activity does not fetch metadata.
+
+## Purpose
+
+Define the UI behavior for Connections Tree.
+
+## Owner
+
+- LeumitDB owns this spec.
+- Implementations may delegate internal work, but behavior must remain behind the contracts named here.
+
+## State
+
+- Component state: local open/hover/draft/resize details.
+- Shell store: active activity, primary/secondary selection, layout, panel, overlay state when applicable.
+- Server state cache: loaded resources and command results.
+- Backend saved data: changed only through command runtime or typed backend API.
+
+## Contracts
+
+- This spec is the contract/model for its scope.
+
+## UI behavior
+
+- Render through SemanticShell shell components and UI primitives.
+- Product/contribution code configures declared regions, bindings, commands, and adapters; it does not create a second shell.
+- Blocking work uses OverlayHost/OperationDialog. Non-blocking output uses Panel or toast.
+
+## Failure behavior
+
+- Missing registration shows a clear empty/unsupported state instead of crashing.
+- Disabled commands show the reason where useful.
+- Backend/validation failures remain visible in the owning surface, Panel, or OperationDialog.
+- Runtime exceptions are reported through shell error UI and do not corrupt saved data.
+
+## Checks
+
+- Covered by [[ApplicationShell/LeumitDB/08-quality/required-checks]].
+- Component check: renders loading, empty, success, disabled, and failure states.
+- E2E check: user action reaches declared command/result path without mocks.
+
+## Implementation-ready reconciliation — 2026-05-20
+
+Packet: [[ApplicationShell/plans/spec-implementation-ready-reconciliation-2026-05-20/remediation-packets/rpk-002-leumitdb-frontend-ui/packet]]
+Task row: `IRT-084`
+Disposition: `satisfied` for spec-remediation scope.
+
+Readiness boundary: this note does not by itself declare the product implemented, product-ready, or verified. It is implementation-ready only for the bounded spec-remediation work recorded by the packet. Product code may be changed only by a successor implementation packet with exact implementation-repo file rows.
+
+### IR-SPEC disposition table
+
+| IR item | Status | Local evidence |
+|---|---|---|
+| IR-03 — Concrete UI control manifest | satisfied | See `IR-03` subsection below or the explicit packet evidence path. |
+| IR-04 — Command/API contract map | satisfied | See `IR-04` subsection below or the explicit packet evidence path. |
+
+### IR-SPEC-03 concrete UI control manifest
+
+| Control ID | Label | Type | Location | Enabled when | Disabled/read-only reason | Command/API | Selector/ARIA |
+|---|---|---|---|---|---|---|---|
+| `leumitdb.connections.tree.open` | Connections Tree | activity/node/menu command | ActivityBar or ExplorerPane | session ready and contribution visible | hidden or disabled when role predicate fails | `leumitdb.connections.tree.open` | `data-testid="leumitdb.connections.tree.open"; aria-label="Open Connections Tree"` |
+| `leumitdb.connections.tree.refresh` | Refresh | button | EditorArea toolbar | surface loaded | disabled while request or operation is running | `leumitdb.connections.tree.refresh` | `data-testid="leumitdb.connections.tree.refresh"` |
+| `leumitdb.connections.tree.search` | Search/filter | text input | EditorArea filter row | list/tree/table has local or server-backed rows | disabled during initial load | `leumitdb.connections.tree.filter.local` | `data-testid="leumitdb.connections.tree.search"` |
+| `leumitdb.connections.tree.list` | Connections Tree list/tree/table | tree/table/list | ExplorerPane or EditorArea | data loaded | empty state when no rows | `leumitdb.connections.tree.select` | `data-testid="leumitdb.connections.tree.list"; role="tree" or role="table"` |
+| `leumitdb.connections.tree.primary` | Primary action | button | EditorArea toolbar | required selection/input is valid | disabled with inline reason when required data is missing | `leumitdb.connections.tree.apply` | `data-testid="leumitdb.connections.tree.primary"` |
+| `leumitdb.connections.tree.details` | Details | read-only detail region | SecondarySideBar | selection exists | shows empty guidance when no selection exists | `leumitdb.connections.tree.select` | `data-testid="leumitdb.connections.tree.details"` |
+| `leumitdb.connections.tree.cancel` | Cancel | button | OverlayHost dialog footer | dialog open | N/A when dialog absent | `leumitdb.connections.tree.cancel` | `data-testid="leumitdb.connections.tree.cancel"` |
+| `leumitdb.connections.tree.submit` | Submit | primary button | OverlayHost dialog footer | dialog form valid and not pending | disabled with field-level reason | `leumitdb.connections.tree.submit` | `data-testid="leumitdb.connections.tree.submit"` |
+| `leumitdb.connections.tree.error` | Error | alert | EditorArea or Panel | command/API fails | hidden when no failure exists | `N/A display state` | `data-testid="leumitdb.connections.tree.error"; role="alert"` |
+| `leumitdb.connections.tree.empty` | Empty state | status message | EditorArea | loaded data is empty | hidden after rows exist | `N/A display state` | `data-testid="leumitdb.connections.tree.empty"` |
+
+Keyboard and focus rules: Tab order follows toolbar, filter/input row, list/tree/table, details, then dialog controls. Escape closes non-destructive dialogs. Enter submits only when the focused form is valid.
+
+### IR-SPEC-04 command/API contract map
+
+| Command ID | Trigger | Frontend handler | Backend endpoint/service | Request DTO | Response DTO | Success behavior | Failure behavior |
+|---|---|---|---|---|---|---|---|
+| `leumitdb.connections.tree.open` | ActivityBar/Explorer/menu selection | `ConnectionsTreeContribution.open` | `local shell selection` | `none` | `ConnectionsTreeViewState` | select activity/node and render surface | forbidden or empty state |
+| `leumitdb.connections.tree.refresh` | Refresh button or initial load | `ConnectionsTreeApi.refresh` | `GET /api/leumitdb/connections-tree` | `query params from filter state` | `ConnectionsTreeView` | replace server state cache and clear stale marker | Panel error; retain previous data as stale |
+| `leumitdb.connections.tree.validate` | Field blur, form submit, or explicit validate command | `ConnectionsTreeApi.validate` | `POST /api/leumitdb/connections-tree/validate or backend validation service` | `ConnectionsTreeRequest` | `ValidationIssue[]` | enable submit or show validation summary | inline field errors plus Panel summary |
+| `leumitdb.connections.tree.apply` | Primary action / Apply / Save / Compile | `ConnectionsTreeApi.apply` | `POST /api/leumitdb/connections-tree` | `ConnectionsTreeRequest` | `ConnectionsTreeResponse` | persist result, refresh affected surfaces, route result to Panel when requested | no partial save; show typed error |
+| `leumitdb.connections.tree.cancel` | Cancel button or Escape | `ConnectionsTreeDialog.cancel` | `local UI-only` | `none` | `ConnectionsTreeViewState` | discard unsaved dialog draft and restore focus | N/A: local command cannot fail |
+
+Session, permission, and CSRF behavior: browser calls use the server session cookie and same-origin CSRF policy adopted by the LeumitDB frontend API; SemanticShell local commands inherit the host product session. Permission failure returns or renders forbidden state without running destructive behavior.
+
+### IR-SPEC-14 explicit N/A rule
+
+- N/A: no product route is required unless IR-SPEC-02 is listed for this row or the spec declares user-visible placement.
+- N/A decisions for SHACL/Jena remain governed by IR-SPEC-06 when validation is claimed.
+- N/A: product source file edits are not authorized by this spec-remediation packet; exact implementation files belong in successor product packets.
+
+### IR-SPEC-15 evidence chain
+
+| Chain step | Evidence |
+|---|---|
+| Spec requirement | `ApplicationShell/LeumitDB/05-frontend/connections-tree.md` plus row `IRT-084` in [[ApplicationShell/plans/spec-implementation-ready-reconciliation-2026-05-20/task-matrix]] |
+| Control/command/API | IR-SPEC-02/03/04 tables in this reconciliation section when applicable |
+| File manifest | IR-SPEC-08 table plus packet manifest row |
+| Implementation diff | Git diff for the file path listed above |
+| Test/evidence | `ApplicationShell/plans/spec-implementation-ready-reconciliation-2026-05-20/remediation-packets/rpk-002-leumitdb-frontend-ui/verification.md` |
+| Code review verdict | `ApplicationShell/plans/spec-implementation-ready-reconciliation-2026-05-20/remediation-packets/rpk-002-leumitdb-frontend-ui/code-review.md` |
+| Telemetry disposition | `ApplicationShell/plans/spec-implementation-ready-reconciliation-2026-05-20/remediation-packets/rpk-002-leumitdb-frontend-ui/telemetry.md` |
+
+## Required generated files manifest — 2026-05-20
+
+Task row: `IRT-084`
+Packet: [[ApplicationShell/plans/spec-implementation-ready-reconciliation-2026-05-20/remediation-packets/rpk-002-leumitdb-frontend-ui/packet]]
+
+Generated-file boundary: this section is a per-spec manifest of required or explicitly non-applicable generated files. It does not claim generated files already exist. Current ApplicationShell codegen is a safety checker until a generator implementation writes committed artifacts and drift-checks them.
+
+### Codegen dependency links
+
+| Dependency | Link | Required use |
+|---|---|---|
+| Codegen root policy | [[ApplicationShell/codegen/README]] | Defines generated roots, edit policy, and current safety-stub status. |
+| Codegen tool behavior | [[ApplicationShell/tools/codegen/README]] | Defines `codegen:check`, target validation, and generator limitations. |
+| Direct generated dependency | N/A | This spec currently has no direct local contract/codegen dependency. A successor packet must add an explicit dependency link before generated files are required. |
+
+### Source input dependency links
+
+| Source input | Role | Coupled generated files | Verification |
+|---|---|---|---|
+| N/A | No direct codegen source inputs apply. | N/A | If generated files become required, add a direct contract/codegen dependency first. |
+
+### Required generated files
+
+| GF ID | Generated target path | Requirement status | Source manifest | Source contract/spec | Explicit dependency link | Generator command | Edit policy | Verification |
+|---|---|---|---|---|---|---|---|---|
+| GF-IRT-084-001 | N/A | No generated files are authorized by this spec. | N/A | N/A | [[ApplicationShell/codegen/README]] | N/A | A future generated dependency requires a source contract/spec link and codegen manifest before implementation. | `pnpm --dir ApplicationShell/frontend codegen:check` remains the global guardrail. |
+
+### Dependency impact for generated files
+
+| Change | Required coupled update | Verification |
+|---|---|---|
+| Source contract schema/API/command/event changes | Update pack examples, tests, codegen target manifest, this generated-files manifest, and consuming implementation packet manifests together. | `python3 ApplicationShell/tools/validate-contract-packs.py --root ApplicationShell/LeumitDB/04-contracts --root ApplicationShell/SemanticShell/04-contracts --max-errors 120` |
+| Generated root, command, or safety-stub behavior changes | Update [[ApplicationShell/codegen/README]], [[ApplicationShell/tools/codegen/README]], affected pack manifests, and packet evidence. | `pnpm --dir ApplicationShell/frontend codegen:check` and `node ApplicationShell/tools/codegen/generate-contracts.mjs --check --json` |
+| Implementation packet consumes generated code | Packet must list generated targets as generated files, handwritten consumers as separate files, and verification showing committed output or explicit handwritten fallback. | `python3 ApplicationShell/tools/validate-zero-trust-packets.py --phase preflight --strict-all` |
+
+## Complete UI component specification — 2026-05-20
+
+### Component identity
+
+| Field | Value |
+|---|---|
+| Component name | `ConnectionsTree` |
+| Component type | `tree` |
+| Atomic Design level | organism |
+| Owner | LeumitDB |
+| Status | draft; implementation is blocked if node manifests drift from this table |
+| Consumed contracts/specs | [[ApplicationShell/SemanticShell/05-frontend/components/explorer-pane]], [[ApplicationShell/LeumitDB/04-contracts/surface-bindings]], [[ApplicationShell/LeumitDB/04-contracts/ui-bindings]] |
+| Generated-files manifest | See `## Required generated files manifest — 2026-05-20` in this note. |
+
+### Reachability and shell placement
+
+| Surface/entry | Required specification |
+|---|---|
+| Route | No standalone route; rendered inside ExplorerPane for `connections.activity`. |
+| ActivityBar | `connections.activity` labelled `Connections`. |
+| ExplorerPane | Owns the tree shape below and emits primary selection. |
+| EditorArea | Selection resolves `connectionProfile.form -> form-details`. |
+| SecondarySideBar | Receives secondary selections from resolved editor surfaces, not from duplicate tree state. |
+| Panel | Receives non-blocking command output from selected node commands. |
+| OverlayHost/toast | Receives command confirmations and OperationDialog for long operations declared by selected nodes. |
+| Session prerequisite | Authenticated LeumitDB session. |
+| Permissions | Owner/admin/read-only predicates decide visible nodes and command enablement. |
+| Unauthenticated behavior | Login state; tree is not mounted. |
+| Unauthorized behavior | Hidden nodes or forbidden EditorArea state with no destructive actions. |
+
+### Wireframe
+
+```text
+ExplorerPane: Connections
+┌──────────────────────────────┐
+│ connectionProfile
+│                              │
+│ Empty/loading/error area     │
+└──────────────────────────────┘
+Selection -> EditorArea; context commands -> ContextMenuHost; blocking commands -> OverlayHost
+```
+
+### Visual anatomy
+
+| Region/slot | Content | Labels/icons | States |
+|---|---|---|---|
+| Tree header | Activity tree title | `Connections` | loading, ready, error |
+| Group rows | Non-domain grouping rows when declared | group label, folder icon | expanded, collapsed, selected only when commandless selection is allowed |
+| Domain rows | Product nodes from manifest | node label and icon | selected, read-only, dirty indicator from editor when surfaced |
+| Context menu trigger | Row right-click or keyboard | Node actions | enabled, disabled with reason |
+| Empty/error area | Empty or alert message | safe explanatory text | empty, loading, load failure, forbidden |
+
+### Controls manifest
+
+| Control ID | Label | Type | Icon | Location | Behavior | Enabled when | Disabled reason | Command or API | Keyboard | ARIA/test selector |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `connectionsTree.open` | Connections | activity button | activity icon | ActivityBar | Activates Connections and loads its explorer. | Authenticated and activity visible. | Hidden when role predicate denies activity. | `connectionsTree.open` | Enter/Space | `data-testid="activity.connections.activity"; aria-label="Connections"` |
+| `connectionsTree.selectNode` | Select node | tree row | node icon | ExplorerPane | Selects primary node and resolves binding connectionProfile.form -> form-details. | Tree data loaded and node is visible. | Loading, empty, or forbidden. | `connectionsTree.select` | Enter/Arrow keys | `data-testid="connectionsTree.selectNode"; role="treeitem"` |
+| `connectionsTree.contextMenu` | Node actions | context menu | more | ExplorerPane row | Opens declared commands: createConnectionProfile, updateConnectionProfile, testConnectionProfile, connectConnectionProfile, disconnectConnectionProfile, deleteConnectionProfile. | Selected node supports commands. | Read-only node or unauthorized. | `connectionsTree.contextMenu` | Shift+F10 | `data-testid="connectionsTree.contextMenu"` |
+| `connectionsTree.empty` | Empty tree state | empty state | info | ExplorerPane | Explains that no Connections nodes are available. | Loaded tree has no rows. | N/A display state. | `N/A display state` | N/A | `data-testid="connectionsTree.empty"` |
+| `connectionsTree.error` | Tree load error | alert | alert | ExplorerPane | Shows safe load/permission failure and retry guidance. | Tree load fails. | Hidden otherwise. | `N/A display state` | N/A | `data-testid="connectionsTree.error"; role="alert"` |
+
+### Tables, trees, and lists manifest
+
+| Table/list/tree ID | Column or node | Label | Icon | Source field | Formatter | Sort/filter | Width/density | Selection/action | Empty value/state |
+|---|---|---|---|---|---|---|---|---|---|
+| `connectionsTree.tree` | connectionProfile | Connection profile name | key/status dot | profile id, name, active flag | status dot plus name | alphabetic by profile name | select opens form | No connection profiles |
+
+### Dialogs, menus, and popovers manifest
+
+| Overlay/menu ID | Trigger | Title/label | Fields/actions | Default focus | Close behavior | Command/API | Destructive copy |
+|---|---|---|---|---|---|---|---|
+| `connectionsTree.nodeContextMenu` | Right click, Shift+F10, or row action button | Node actions | createConnectionProfile, updateConnectionProfile, testConnectionProfile, connectConnectionProfile, disconnectConnectionProfile, deleteConnectionProfile | First enabled item | Escape closes and restores focus to node | `connectionsTree.contextMenu` | N/A: context menu is non-destructive until a specific command confirmation opens. |
+
+### State ownership
+
+| State item | Owner | Initialization | Update path | Persistence/reset | Tests |
+|---|---|---|---|---|---|
+| `connectionsTree.activeSelection` | SemanticShell shell store | Activity or explorer selection | User selects tree row, table row, graph item, or editor field | Session state; reset on activity change or object deletion | Shell integration test |
+| `connectionsTree.serverData` | Server state cache | Initial load or refresh command | Command/API success replaces cache | Invalidated by logout, explicit refresh, save, delete, compile, publish, import, or restore as applicable | API/component integration test |
+| `connectionsTree.draft` | Component or host-local state | Selected object data or empty create model | Field edit, table edit, graph edit, code edit, dialog input | Discarded on cancel or persisted only through declared command/API | Component test |
+| `connectionsTree.operation` | Operation/progress state | Command start | Operation events and terminal result | Cleared after terminal success/failure and evidence is routed to Panel when configured | OperationDialog test |
+| `connectionsTree.generatedDto` | Generated contract DTO state | Contract codegen output or handwritten fallback declared by packet | Updated only by contract/codegen change | Repository artifact; no runtime mutation | Contract-pack validator |
+
+### Command/API map
+
+| Action | Command/API | Frontend handler | Backend endpoint/service | Request DTO | Response DTO | Success behavior | Failure behavior |
+|---|---|---|---|---|---|---|---|
+| Open ConnectionsTree | `connectionsTree.open` | Contribution activity or tree selection handler | Local shell selection | `none` | `ConnectionsTreeViewState` | Selects activity/node and resolves declared surface binding | Forbidden or empty state without shell crash |
+| Refresh ConnectionsTree | `connectionsTree.refresh` | Activity or surface refresh handler | Typed LeumitDB frontend API or command runtime service | Filter/selection query DTO | `ConnectionsTreeView` | Replaces server cache and clears stale marker | Keeps previous data marked stale and shows Panel/EditorArea error |
+| Validate ConnectionsTree | `connectionsTree.validate` | Field blur, command preflight, or explicit validate handler | Backend validation service when persistence or semantic validation is required | `ConnectionsTreeCommandInput` | `ValidationIssue[]` | Enables action or renders field/summary issues | Blocks unsafe command and focuses first issue |
+| Apply primary change | `connectionsTree.apply` | CommandBar or host submit handler | Declared backend command/API for selected object | `ConnectionsTreeCommandInput` | `ConnectionsTreeCommandResult` | Persists data, refreshes affected surfaces, routes result to Panel when configured | No partial UI commit; typed error remains visible |
+| Cancel local edit | `connectionsTree.cancel` | Escape key, Cancel button, or host discard handler | Local UI-only | `none` | `ConnectionsTreeViewState` | Discards unsaved draft and restores focus to trigger | N/A: local cancel cannot fail |
+
+### Validation and security
+
+| Layer | Applies | Rule |
+|---|---:|---|
+| Client validation | yes | Required fields, selection prerequisites, dirty-state checks, disabled reasons, and destructive confirmation text are enforced before dispatch. |
+| Backend validation | yes | Backend command/API remains authoritative for persistence, ownership, uniqueness, runtime availability, compile, publish, import, restore, and delete rules as applicable. |
+| Product-rule validation | yes | LeumitDB permission and domain rules decide visible nodes, editable fields, and allowed commands. |
+| Permission/security | yes | Browser calls use the authenticated LeumitDB session; unauthorized nodes are hidden or render a forbidden state with no destructive controls. |
+| CSRF/session | yes | Same-origin session and CSRF policy from the LeumitDB frontend API applies to mutating calls. |
+| SHACL/Jena | conditional | N/A: connection-profile CRUD is DTO/product-rule validation, not RDF graph validation. |
+| No-secret logging | yes | IBM i passwords, LeumitDB passwords, JDBC password values, session identifiers, and CSRF tokens are never rendered in Panel, OperationDialog, logs, telemetry, or copy text. |
+
+### Accessibility
+
+| Requirement | Specification |
+|---|---|
+| Role/ARIA | Activity buttons use `aria-label`; trees use `role="tree"`; tables use `role="table"` or semantic table; alerts use `role="alert"`; dialogs use labelled dialog primitives. |
+| Keyboard navigation | Tab order follows ActivityBar, ExplorerPane, EditorArea command bar, primary host content, SecondarySideBar, Panel, and OverlayHost when present. |
+| Focus order/restore | Opening a surface moves focus to the surface heading or first enabled control; closing overlays restores focus to the trigger. |
+| Screen reader text | Icon-only controls expose labels and disabled reasons; status changes use polite live regions except blocking errors. |
+| Contrast/tokens | Uses SemanticShell theme tokens from [[ApplicationShell/SemanticShell/05-frontend/theme-system]] and LeumitDB theme usage from [[ApplicationShell/LeumitDB/05-frontend/theme-usage]]. |
+| Reduced motion | Loading, progress, graph pan, and overlay transitions honor reduced-motion settings by removing non-essential animation. |
+| Disabled explanation | Disabled controls expose reason text in tooltip, inline help, or adjacent validation summary. |
+
+### Design tokens and styling
+
+| Styling area | Specification |
+|---|---|
+| Spacing | Shell density tokens: compact tree rows, standard form gaps, command-bar spacing, Panel padding. |
+| Typography | Shell title, section label, table header, body text, monospace code/JDBC URL tokens. |
+| Color | Theme foreground/background, selected, hover, focus, warning, destructive, success, and muted tokens only. |
+| Border/radius/elevation | Shell panel border, surface card radius, overlay elevation, focus ring tokens. |
+| Icon size | Activity and tree icons use shell icon sizing; row action icons remain compact and labelled. |
+| Density | Activity trees use compact density; authoring tables use dense table rows; forms use standard density. |
+| States | Hover, focus-visible, selected, read-only, dirty, loading, error, forbidden, and empty states must be tokenized. |
+| Responsive behavior | Narrow layouts preserve ActivityBar and stack or collapse sidebars according to SemanticShell pane rules. |
+| Primitive source | SemanticShell UI primitive wrappers; no direct product-local raw primitive import unless a packet explicitly authorizes it. |
+
+### Generated files and dependency links
+
+| Dependency | Link | Change impact |
+|---|---|---|
+| Generated files manifest | See `## Required generated files manifest — 2026-05-20` in this note | Generated target, source manifest, and consuming packet must update together. |
+| UI binding contract | [[ApplicationShell/LeumitDB/04-contracts/ui-bindings]] | Control ids, command placement, labels, and selectors change together. |
+| Surface binding contract | [[ApplicationShell/LeumitDB/04-contracts/surface-bindings]] | Surface ids, host kind, secondary selection, and command context change together. |
+| SemanticShell host rules | [[ApplicationShell/SemanticShell/05-frontend/editor-surface-hosts]] | Host props, state ownership, and validation display change together. |
+
+### Acceptance criteria
+
+- [ ] Component is reachable exactly through the specified shell entry and no detached shell frame is introduced.
+- [ ] Every control in the controls manifest exists with matching label, icon, enabled state, disabled reason, command/API, keyboard path, and selector.
+- [ ] Every table, tree, or list node/column in the manifest exists and uses the declared source fields and selection behavior.
+- [ ] Every dialog, menu, popover, OperationDialog, and destructive confirmation follows the overlay manifest.
+- [ ] Loading, empty, success, disabled, forbidden, stale, and error states render in the declared shell region.
+- [ ] Commands and APIs match the command/API map and do not use undeclared endpoints or local-only shortcuts for backend changes.
+- [ ] Validation and security rules block unsafe actions and display safe messages without secrets.
+- [ ] Accessibility rules pass component-level keyboard, focus, ARIA, and screen-reader review.
+- [ ] Generated-file and dependency impacts are updated when upstream contracts change.
+- [ ] Visual layout matches the wireframe and design-system requirements.
+
+### Verification steps
+
+1. Inspect the rendered shell surface against the wireframe, anatomy, and controls manifest.
+2. Run `python3 ApplicationShell/tools/validate-ui-component-specs.py --max-errors 200`.
+3. Run contract/generated-file validators required by the implementation packet.
+4. Verify success and failure paths for every command/API listed above with declared fixtures.
+5. Record pass/fail evidence in the packet `verification.md` and incidents in `telemetry.md`.

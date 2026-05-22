@@ -1,0 +1,29 @@
+{
+  "id": "model.ibmi.jdbc-runtime-policy",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "jdbcRuntimePolicyId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/jtopen-source-context.md"
+  ],
+  "assembly": {
+    "defaultSchemaSource": "ConnectionProfile.defaultSchema",
+    "jdbcUrlTemplate": "jdbc:as400://{host}/{defaultSchema}"
+  },
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["jdbcRuntimePolicyId", "connectionProfileId", "prompt", "access", "translateBinary", "secure"],
+    "properties": {
+      "jdbcRuntimePolicyId": { "type": "string", "pattern": "^jdbc_[a-z0-9_]+$" },
+      "connectionProfileId": { "type": "string", "pattern": "^conn_[a-z0-9_]+$" },
+      "prompt": { "type": "boolean", "const": false },
+      "access": { "type": "string", "const": "read only" },
+      "translateBinary": { "type": "boolean", "const": false },
+      "secure": { "type": "boolean" },
+      "databaseName": { "type": "string" }
+    }
+  }
+}

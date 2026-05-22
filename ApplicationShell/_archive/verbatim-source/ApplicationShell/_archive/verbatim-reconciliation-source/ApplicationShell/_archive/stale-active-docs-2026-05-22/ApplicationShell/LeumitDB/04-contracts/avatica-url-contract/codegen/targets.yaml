@@ -1,0 +1,15 @@
+version: 0.1.0
+owner: LeumitDB
+sourceSchemas:
+  - ../schemas/AvaticaUrlParts.schema.json
+targets:
+  typescript:
+    dtoFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/avatica-url-contract/index.ts
+  java:
+    package: com.applicationshell.generated.leumitdb.avaticaurlcontract
+    files:
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/avaticaurlcontract/AvaticaUrlParts.java
+rules:
+  - Treat avaticaPassword as write-only.
+  - Do not add IBM i credential fields.
+  - Handwritten URL builders live outside generated roots and import generated DTOs.

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semantic-shell.local/contracts/graph-surface-change.schema.json",
+  "title": "SemanticShell graph surface change",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "changeKind",
+        "graphId",
+        "nodePositions"
+      ],
+      "properties": {
+        "contractVersion": {
+          "const": "semantic-shell.graph-surface-change.v1"
+        },
+        "changeKind": {
+          "const": "graph.layout"
+        },
+        "graphId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "nodePositions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nodeId",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "nodeId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "pinned": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "areaGeometry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "areaId",
+              "width",
+              "height"
+            ],
+            "properties": {
+              "areaId": {
+                "type": "string"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "changeKind",
+        "graphId",
+        "operation",
+        "payload"
+      ],
+      "properties": {
+        "contractVersion": {
+          "const": "semantic-shell.graph-surface-change.v1"
+        },
+        "changeKind": {
+          "const": "graph.author"
+        },
+        "graphId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "changeKind",
+        "graphId",
+        "annotationId",
+        "payload"
+      ],
+      "properties": {
+        "contractVersion": {
+          "const": "semantic-shell.graph-surface-change.v1"
+        },
+        "changeKind": {
+          "const": "graph.annotation"
+        },
+        "graphId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "annotationId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "changeKind",
+        "graphId",
+        "session"
+      ],
+      "properties": {
+        "contractVersion": {
+          "const": "semantic-shell.graph-surface-change.v1"
+        },
+        "changeKind": {
+          "const": "graph.session"
+        },
+        "graphId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "session": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}

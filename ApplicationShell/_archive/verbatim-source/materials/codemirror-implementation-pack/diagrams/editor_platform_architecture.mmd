@@ -1,0 +1,21 @@
+flowchart LR
+  UI[Workbench React screen] --> Host[JetCodeMirrorHost]
+  Host --> Registry[EditorProfileRegistry]
+  Registry --> SQL[sql-calcite profile]
+  Registry --> HTML[html-normalized profile]
+  Registry --> Text[text-generic profile]
+  Registry --> DSL[future jet-dsl profile]
+  Registry --> Gauge[future gauge-spec profile]
+  Registry --> Repo[future repo-source profile]
+
+  Host --> CM[CodeMirror 6 core]
+  CM --> State[@codemirror/state]
+  CM --> View[@codemirror/view]
+  CM --> Lang[@codemirror/language]
+  CM --> Auto[@codemirror/autocomplete]
+  CM --> Lint[@codemirror/lint]
+
+  SQL --> CalciteSvc[Calcite editor service]
+  SQL --> EntitySvc[Entity/Jena context service]
+  HTML --> ProjectionSvc[Normalized projection service]
+  Repo --> LspSvc[Future LSP bridge]

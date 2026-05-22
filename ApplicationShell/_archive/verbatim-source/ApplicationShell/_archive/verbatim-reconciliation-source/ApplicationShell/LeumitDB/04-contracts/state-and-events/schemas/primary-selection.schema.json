@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/state-and-events/primary-selection.schema.json",
+  "title": "LeumitDBPrimarySelection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activityId",
+    "nodeKind",
+    "nodeId"
+  ],
+  "properties": {
+    "activityId": {
+      "type": "string",
+      "enum": [
+        "connections.activity",
+        "metadataCatalog.activity",
+        "virtualDatabases.activity",
+        "functionPacks.activity",
+        "management.activity"
+      ]
+    },
+    "nodeKind": {
+      "type": "string",
+      "enum": [
+        "connectionProfile",
+        "metadataSet",
+        "schemaNamespace",
+        "importedTable",
+        "importedView",
+        "virtualDatabase",
+        "schema",
+        "sqlObject",
+        "serverInstance",
+        "functionPack",
+        "functionSourceFile",
+        "savedState"
+      ]
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "login",
+  "purpose": "Authenticate and manage LeumitDB users.",
+  "payloadKind": "typedSummary",
+  "inputSummary": "Request DTO: LoginRequest(username, password) from the access boundary; optional selection is ignored.",
+  "validationSummary": "Validate payload envelope, command id, current user authorization, referenced ids, and product rules before saved-data changes. Compile and publish additionally run Jena validation before execution.",
+  "changedFrontendResources": [
+    "users",
+    "me"
+  ],
+  "dispatchBoundary": "SemanticShell command runtime",
+  "operationOverlay": false,
+  "activeRuntimeConnectionRequired": false,
+  "persistenceBoundary": "command-runtime-or-explicit-api-where-specified"
+}

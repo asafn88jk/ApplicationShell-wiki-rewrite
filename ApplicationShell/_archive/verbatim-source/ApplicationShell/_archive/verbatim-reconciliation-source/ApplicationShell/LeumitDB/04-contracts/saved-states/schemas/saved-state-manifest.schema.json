@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/saved-states/saved-state-manifest.schema.json",
+  "title": "LeumitDBSavedStateManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "savedState",
+    "scope",
+    "includes",
+    "excludes"
+  ],
+  "properties": {
+    "savedState": {
+      "$ref": "./saved-state.schema.json"
+    },
+    "scope": {
+      "type": "string",
+      "const": "leumitdb-authoring-data"
+    },
+    "includes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "users",
+          "connectionProfiles",
+          "metadataSets",
+          "virtualDatabases",
+          "publishedVirtualDatabases",
+          "savedStates",
+          "l0Relationships"
+        ]
+      }
+    },
+    "excludes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "activeJdbcClientSessions",
+          "ibmiExternalState",
+          "hiddenAutomaticRevisions",
+          "ibmiPasswords",
+          "avaticaPasswords"
+        ]
+      }
+    },
+    "sourceCommandId": {
+      "type": "string",
+      "enum": [
+        "saveState",
+        "restoreState",
+        "deleteSavedState"
+      ]
+    }
+  }
+}

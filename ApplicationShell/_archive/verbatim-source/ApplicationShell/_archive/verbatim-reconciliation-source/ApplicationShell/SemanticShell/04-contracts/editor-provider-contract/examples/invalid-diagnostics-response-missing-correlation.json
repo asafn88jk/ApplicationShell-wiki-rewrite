@@ -1,0 +1,13 @@
+{
+  "documentVersion": 4,
+  "providerId": "sql-diagnostics",
+  "diagnostics": [
+    {
+      "from": 0,
+      "to": 6,
+      "severity": "warning",
+      "message": "SELECT list should name explicit columns",
+      "source": "sql-lint"
+    }
+  ]
+}

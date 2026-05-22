@@ -1,0 +1,42 @@
+{
+  "importId": "import-invalid-native-field",
+  "scope": {
+    "connectionProfileId": "profile-001",
+    "includeRelations": [
+      {
+        "schemaName": "APPDATA",
+        "relationName": "CUSTOMERS"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "relationId": "relation-APPDATA-CUSTOMERS",
+      "schemaName": "APPDATA",
+      "name": "CUSTOMERS",
+      "kind": "BASE",
+      "recordFormat": "CUSTREC",
+      "columns": [
+        {
+          "name": "CUSTOMER_ID",
+          "ordinal": 1,
+          "nullable": false,
+          "sourceSqlTypeName": "INTEGER",
+          "jdbcType": 4,
+          "calciteTypeName": "INTEGER",
+          "ddsType": "BINARY"
+        }
+      ]
+    }
+  ],
+  "accessPaths": [],
+  "constraints": [],
+  "dependencies": [],
+  "diagnostics": [],
+  "sourceSummary": {
+    "metadataSources": ["QSYS2"],
+    "relationCount": 1,
+    "columnCount": 1,
+    "diagnosticCount": 0
+  }
+}

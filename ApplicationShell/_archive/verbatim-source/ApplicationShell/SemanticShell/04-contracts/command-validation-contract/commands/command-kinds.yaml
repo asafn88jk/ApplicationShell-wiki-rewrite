@@ -1,0 +1,12 @@
+commandKinds:
+  - id: preview
+    writesSavedData: false
+    resultStatus: previewed
+  - id: apply
+    writesSavedData: true
+    resultStatus: applied
+runtimeRules:
+  - preview does not write saved data
+  - apply goes through boundary validation before saved data changes
+openDecisions:
+  - The current CommandRequest shape does not declare whether kind is a request field or dispatch metadata.

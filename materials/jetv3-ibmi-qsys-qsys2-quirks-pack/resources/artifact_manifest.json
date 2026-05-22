@@ -1,0 +1,159 @@
+{
+  "pack": "jetv3-ibmi-qsys-qsys2-quirks-pack",
+  "generated_at": "2026-05-15",
+  "purpose": "Dense IBM i QSYS/QSYS2/DDS quirks implementation pack for JETv3",
+  "binding_project_assumptions": {
+    "l0_truth": "L0MetadataSnapshot is imported IBM i metadata truth",
+    "dds_priority": "DDS/QDBRTVFD-style facts are canonical or higher-confidence for record-format field typing when available",
+    "qsys2_role": "QSYS2 is discovery/supplement/operational SQL surface",
+    "l1_truth": "L1ProjectionDefinition is canonical editable L1 truth",
+    "persistence": "JETv3 IBM i durable storage remains JSON/Jena, not new RDBMS"
+  },
+  "files": [
+    {
+      "path": "CHECKSUMS.txt",
+      "sha256": "7ff1da50e335ebf65e7c8cff7a2633aee26cb1db2cfc2b756036da8e8525b6db",
+      "bytes": 2932
+    },
+    {
+      "path": "README.md",
+      "sha256": "d45241fb9612d3b18d2b1c0c1d9bb8cb16d78b9ce9cac2113eb27e1966c4008c",
+      "bytes": 2009
+    },
+    {
+      "path": "diagrams/authority_layers.mmd",
+      "sha256": "ea9fea670cd8a448a07d0401f06adf6ab8deabd3bf7e3ec33229586d04f78f2b",
+      "bytes": 485
+    },
+    {
+      "path": "diagrams/import_pipeline.mmd",
+      "sha256": "785be0fb089ea1fbf8b29ec35b0dd9a0388a4b91f874c0560f47a200aab73cd0",
+      "bytes": 430
+    },
+    {
+      "path": "docs/00_index.md",
+      "sha256": "fbdb43a358583ebdb4064a32af00df1d53d229e288d3db64e9d83f9faee9a5ac",
+      "bytes": 1798
+    },
+    {
+      "path": "docs/01_executive_findings.md",
+      "sha256": "869191c75f917feda0215ee84620d8bbb16ab5b4d17b7eae80c9f3d1a28ff83c",
+      "bytes": 4140
+    },
+    {
+      "path": "docs/02_qsys_vs_qsys2_reference.md",
+      "sha256": "d06d8b33b7e4403c9d24fbbd66d0a0440d33bd294a4c835f1883e458151fe0c5",
+      "bytes": 2515
+    },
+    {
+      "path": "docs/03_catalog_surface_matrix.md",
+      "sha256": "4d83e0fb36485b35bbb4e7906a2e044f3689f97c08543c3c0e18d70a0f17e31b",
+      "bytes": 3247
+    },
+    {
+      "path": "docs/04_l0_import_policy.md",
+      "sha256": "05f65b2a08a6242396ecc2106ee820f6550f20a6743f164b7e12b1a9596ac36d",
+      "bytes": 2294
+    },
+    {
+      "path": "docs/05_dss_pf_lf_ix_quirks.md",
+      "sha256": "5a4228a589bf1ae748d213b6295d44077ba6aa2d70e655a14d98e13024df9a6b",
+      "bytes": 2594
+    },
+    {
+      "path": "docs/06_namespaces_naming_library_lists.md",
+      "sha256": "fc2e993d6ca01a9558d218510aa5efd447c8ddd23674aa4a04f77afb88374fb4",
+      "bytes": 2482
+    },
+    {
+      "path": "docs/07_data_types_and_conversion.md",
+      "sha256": "4443748564735fb2cfecd97a5c21766fc07fdbb64568b9cc9b18669ca6e25161",
+      "bytes": 2335
+    },
+    {
+      "path": "docs/08_ccsid_bidi_hebrew.md",
+      "sha256": "32fc00a8dbd57184cb60fe7f86f95d80353461797a095595ba57f57609e17704",
+      "bytes": 2881
+    },
+    {
+      "path": "docs/09_relationships_keys_indexes_access_paths.md",
+      "sha256": "30053be16f821261c2f8ba7b8772681649a1d76682df6089ba5bd4c9701f5b69",
+      "bytes": 2466
+    },
+    {
+      "path": "docs/10_calcite_and_jena_mapping.md",
+      "sha256": "0d52909dc3e9702fba342852dd1bf3ad3365ed3d0c3be0a20fbf24ccde6b9ee0",
+      "bytes": 2336
+    },
+    {
+      "path": "docs/11_validation_rules.md",
+      "sha256": "61ea0573b6974f1d4a168a1f948af0d64b65fc6ec05b1ea1a8de82cb7e3c5dc2",
+      "bytes": 2236
+    },
+    {
+      "path": "docs/12_failure_modes_and_probes.md",
+      "sha256": "c93bacdc07b9f5d1e8fb00400cb49f2fa111a864526185a3b702f1560fde1535",
+      "bytes": 3584
+    },
+    {
+      "path": "docs/13_implementation_slices.md",
+      "sha256": "e5142d87a7904e3a8cd3448657971d0ca984880667c85ba012262061054e5d7b",
+      "bytes": 3966
+    },
+    {
+      "path": "examples/java/CalciteTypeMapperSketch.java",
+      "sha256": "5902863b8fecc6206427b457ec5dacc854e293439a7592489a1087d66ffc272f",
+      "bytes": 1619
+    },
+    {
+      "path": "examples/java/Jt400ConnectionProperties.java",
+      "sha256": "54fbf8b578f6bf94ef02022a2aa8d4cf8b0731b8aabd1ec27cab9ba77f2fd4b8",
+      "bytes": 1316
+    },
+    {
+      "path": "examples/java/L0MetadataReconcilerSketch.java",
+      "sha256": "c086930dc9b5ef1a6a692027181ea3afd628393e5cf2112e295c3fe5a815c803",
+      "bytes": 2223
+    },
+    {
+      "path": "examples/java/Qsys2CatalogReaderSketch.java",
+      "sha256": "db16a68551ffa030c0a71790714ce06dc828c0832b3cf8b14d76928ce9c22fed",
+      "bytes": 2338
+    },
+    {
+      "path": "examples/json/l0_metadata_snapshot_sample.json",
+      "sha256": "9a288fb724c2eb526b0d27f1eb0eed57aa46f55b0db354843eed1f0902489a5c",
+      "bytes": 2854
+    },
+    {
+      "path": "examples/json/qsys2_service_capability_snapshot_sample.json",
+      "sha256": "a6a1daadf1c70bd109c111558fddd65e5dbfb7506f50c16d1d96af39ac1729a0",
+      "bytes": 826
+    },
+    {
+      "path": "examples/shacl/ibmi_l0_shapes.ttl",
+      "sha256": "8a3eb53a22c360cfcb6e77ee00b51d64a95e7870e9f790f0fe73bc047399b662",
+      "bytes": 1221
+    },
+    {
+      "path": "examples/sql/qsys2_inventory_recipes.sql",
+      "sha256": "776620f18ca1c026b91b16fcfbcccbfefb31f097555a3472f39bd6bb62dd25a0",
+      "bytes": 3199
+    },
+    {
+      "path": "examples/sql/reconciliation_queries.sql",
+      "sha256": "9d5742f4505205f457faf17fbc643329f9a8b5f0b102ad26e1d345aaace6fec8",
+      "bytes": 1507
+    },
+    {
+      "path": "resources/source_index.md",
+      "sha256": "a51a255baad124484b036d06389e8500bfdf2e85f590ac76ef45930ed06972ec",
+      "bytes": 2862
+    },
+    {
+      "path": "resources/sources.bib",
+      "sha256": "386cb218e64ec569bb141fad6238214d7c63af8b11d5463a25bc09c4666813ea",
+      "bytes": 4009
+    }
+  ]
+}

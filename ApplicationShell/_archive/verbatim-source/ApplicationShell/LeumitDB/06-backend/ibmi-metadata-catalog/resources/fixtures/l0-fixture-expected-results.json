@@ -1,0 +1,120 @@
+{
+  "fixtureId": "l0-import-fixture-expected-results-v2",
+  "schema": "LDBFIX",
+  "identityRule": "Persisted L0 objects, columns, access paths, constraints, and relationships use UUID ids. SQL names remain display/import attributes only.",
+  "inputs": [
+    { "sqlName": "LDBFIX.CUSTPF", "branch": "BASE_RELATION", "importsObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b101" },
+    { "sqlName": "LDBFIX.CUSTCITY", "branch": "DERIVED_RELATION", "importsObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b102", "recursiveImportObjectIds": ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90b101"] },
+    { "sqlName": "LDBFIX.ORDCUSTJ", "branch": "DERIVED_RELATION", "importsObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b103", "recursiveImportObjectIds": ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90b104", "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b101"] },
+    { "sqlName": "LDBFIX.CUSTIX1", "branch": "ACCESS_PATH_PROVIDER", "createsRelationForInput": false, "createsAccessPathId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90d401" },
+    { "sqlName": "LDBFIX.SQL_CUSTOMER", "branch": "BASE_RELATION", "importsObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b105" },
+    { "sqlName": "LDBFIX.SQL_ORDER", "branch": "BASE_RELATION", "importsObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b106" },
+    { "sqlName": "LDBFIX.ACTIVE_CUSTOMER_VIEW", "branch": "DERIVED_RELATION", "importsObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b107", "recursiveImportObjectIds": ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90b105"] }
+  ],
+  "objects": [
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b101",
+      "sqlName": { "schema": "LDBFIX", "name": "CUSTPF" },
+      "kind": "BASE",
+      "sourceKind": "DDS_PF",
+      "columns": [
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c201", "name": "CUSTNO", "type": "DECIMAL(9,0)", "nullable": false },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c202", "name": "CUSTNAME", "type": "CHAR(40)", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c203", "name": "CITY", "type": "CHAR(30)", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c204", "name": "STATUS", "type": "CHAR(1)", "nullable": true }
+      ]
+    },
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b105",
+      "sqlName": { "schema": "LDBFIX", "name": "SQL_CUSTOMER" },
+      "kind": "BASE",
+      "sourceKind": "SQL_TABLE",
+      "columns": [
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c301", "name": "CUSTOMER_ID", "type": "INTEGER", "nullable": false },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c302", "name": "CUSTOMER_NAME", "type": "VARCHAR(80)", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c303", "name": "STATUS", "type": "CHAR(1)", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c304", "name": "NOTES", "type": "CLOB", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c305", "name": "CREDIT_SCORE", "type": "DECFLOAT", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c306", "name": "ACTIVE", "type": "BOOLEAN", "nullable": true }
+      ],
+      "diagnostics": ["TYPE_MAPPING_CAVEAT"]
+    },
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b106",
+      "sqlName": { "schema": "LDBFIX", "name": "SQL_ORDER" },
+      "kind": "BASE",
+      "sourceKind": "SQL_TABLE",
+      "columns": [
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c401", "name": "ORDER_ID", "type": "INTEGER", "nullable": false },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c402", "name": "CUSTOMER_ID", "type": "INTEGER", "nullable": false }
+      ]
+    },
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b107",
+      "sqlName": { "schema": "LDBFIX", "name": "ACTIVE_CUSTOMER_VIEW" },
+      "kind": "DERIVED",
+      "sourceKind": "SQL_VIEW",
+      "columns": [
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c501", "name": "CUSTOMER_ID", "type": "INTEGER", "nullable": false },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c502", "name": "CUSTOMER_NAME", "type": "VARCHAR(80)", "nullable": true },
+        { "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c503", "name": "STATUS", "type": "CHAR(1)", "nullable": true }
+      ],
+      "dependencyObjectIds": ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90b105"]
+    }
+  ],
+  "accessPaths": [
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90d401",
+      "providerSqlName": "LDBFIX.CUSTIX1",
+      "baseObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b101",
+      "tuple": [
+        { "ordinal": 1, "columnId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c203", "direction": "ASC" },
+        { "ordinal": 2, "columnId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c201", "direction": "ASC" }
+      ],
+      "usablePrefixes": [["8f456b7a-b0a1-4a79-a2fb-8c2f2e90c203"], ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90c203", "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c201"]],
+      "uniqueTuple": false
+    }
+  ],
+  "constraints": [
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90e501",
+      "kind": "PRIMARY_KEY",
+      "objectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b105",
+      "columnIds": ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90c301"]
+    },
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90e502",
+      "kind": "PRIMARY_KEY",
+      "objectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b106",
+      "columnIds": ["8f456b7a-b0a1-4a79-a2fb-8c2f2e90c401"]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90a001",
+      "kind": "FOREIGN_KEY",
+      "sourceObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b106",
+      "targetObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b105",
+      "columnPairs": [
+        {
+          "ordinal": 1,
+          "sourceColumnId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c402",
+          "targetColumnId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c301"
+        }
+      ],
+      "cardinality": "MANY_TO_ONE",
+      "status": "valid"
+    }
+  ],
+  "globalSetAssertions": {
+    "duplicateNamedSetImportsShareObjectRows": true,
+    "namedSetsStoreReferencesOnly": true,
+    "l1ReadsGlobalMetadataSet": true,
+    "relationshipsBelongToGlobalL0Pool": true
+  },
+  "virtualNamespaceAssertions": {
+    "oneLevelOnly": true,
+    "projectsAs": "Schema grouping",
+    "doesNotChangeObjectIdentity": true
+  }
+}

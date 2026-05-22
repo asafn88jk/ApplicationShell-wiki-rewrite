@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "saved-state-contract/schemas/saved-state-action.schema.json",
+  "title": "SavedStateAction",
+  "type": "object",
+  "required": [
+    "action"
+  ],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "save-current-state",
+        "list-saved-states",
+        "restore-saved-state",
+        "delete-saved-state"
+      ]
+    },
+    "savedStateId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Required by restore/delete actions."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

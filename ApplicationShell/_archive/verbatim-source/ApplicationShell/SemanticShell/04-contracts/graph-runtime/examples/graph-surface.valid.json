@@ -1,0 +1,13 @@
+{
+  "surfaceId": "semantic.database.graph",
+  "projectionId": "semantic.database.projection",
+  "graphTypeId": "database-graph",
+  "rendererId": "semantic-shell.react-flow",
+  "supportedModes": ["explore", "author", "review", "layout"],
+  "nodes": [
+    { "id": "schema.APP", "type": "schema", "label": "APP" },
+    { "id": "table.APP.CUSTOMER", "type": "table", "label": "CUSTOMER" }
+  ],
+  "edges": [],
+  "diagnostics": []
+}

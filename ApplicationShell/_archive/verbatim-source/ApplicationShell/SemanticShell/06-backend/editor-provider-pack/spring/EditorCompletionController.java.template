@@ -1,0 +1,47 @@
+package {{packageName}}.semanticshell.editor;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import {{packageName}}.semanticshell.editor.EditorCompletionService.EditorCompletionRequest;
+import {{packageName}}.semanticshell.editor.EditorCompletionService.EditorCompletionResponse;
+import {{packageName}}.semanticshell.editor.EditorCompletionService.EditorProviderPrincipal;
+
+@RestController
+public class EditorCompletionController {
+    private final EditorCompletionService completionService;
+    private final EditorProviderPrincipalResolver principalResolver;
+
+    public EditorCompletionController(EditorCompletionService completionService, EditorProviderPrincipalResolver principalResolver) {
+        this.completionService = completionService;
+        this.principalResolver = principalResolver;
+    }
+
+    @PostMapping("/api/semantic-shell/editor/completions/{providerId}")
+    public EditorCompletionResponse complete(@PathVariable String providerId, @RequestBody EditorCompletionRequest request) {
+        EditorCompletionRequest routedRequest = request.withProviderId(providerId);
+        EditorProviderPrincipal principal = principal();
+        if (!principal.canReadProvider(providerId)) {
+            return EditorCompletionResponse.unavailable(routedRequest, "provider-unavailable-or-unauthorized");
+        }
+        return completionService.complete(routedRequest, principal);
+    }
+
+    @DeleteMapping("/api/semantic-shell/editor/requests/{requestId}")
+    public ResponseEntity<Void> cancel(@PathVariable String requestId) {
+        completionService.cancel(requestId, principal());
+        return ResponseEntity.noContent().build();
+    }
+
+    private EditorProviderPrincipal principal() {
+        return principalResolver.currentPrincipal();
+    }
+
+    public interface EditorProviderPrincipalResolver {
+        EditorProviderPrincipal currentPrincipal();
+    }
+}

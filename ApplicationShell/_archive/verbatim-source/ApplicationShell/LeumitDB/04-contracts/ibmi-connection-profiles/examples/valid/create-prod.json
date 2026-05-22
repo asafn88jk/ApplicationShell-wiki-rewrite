@@ -1,0 +1,8 @@
+{
+  "name": "PROD",
+  "host": "ibmi.example.local",
+  "defaultSchema": "BILLING",
+  "tlsEnabled": true,
+  "ibmiUsername": "IBMUSER",
+  "ibmiPassword": "ibm-secret"
+}

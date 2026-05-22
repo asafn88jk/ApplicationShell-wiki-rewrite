@@ -1,0 +1,18 @@
+{
+  "id": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90a001",
+  "kind": "FOREIGN_KEY",
+  "sourceObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b101",
+  "targetObjectId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90b102",
+  "sourceObjectName": "BILLING.CLAIMS",
+  "targetObjectName": "BILLING.MEMBERS",
+  "columnPairs": [
+    {
+      "ordinal": 1,
+      "sourceColumnId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c201",
+      "targetColumnId": "8f456b7a-b0a1-4a79-a2fb-8c2f2e90c301",
+      "sourceColumnName": "MEMBER_ID",
+      "targetColumnName": "MEMBER_ID"
+    }
+  ],
+  "cardinality": "MANY_TO_ONE"
+}

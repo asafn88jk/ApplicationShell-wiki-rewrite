@@ -1,0 +1,49 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lmodel: <https://appshell.local/leumitdb/model#> .
+@prefix lrule: <https://appshell.local/leumitdb/rule#> .
+
+lrule:VirtualDatabaseShape
+    a sh:NodeShape ;
+    sh:targetClass lmodel:VirtualDatabase ;
+    sh:property [
+        sh:path lmodel:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Virtual database name is required." ;
+        lrule:issueCode "leumitdb.validation.virtualDatabase.nameRequired" ;
+        lrule:targetKind "formField" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:formId "virtualDatabase.form" ;
+        lrule:fieldId "name"
+    ] ;
+    sh:property [
+        sh:path lmodel:schema ;
+        sh:minCount 1 ;
+        sh:class lmodel:Schema ;
+        sh:severity sh:Violation ;
+        sh:message "Virtual database must contain at least one schema." ;
+        lrule:issueCode "leumitdb.validation.virtualDatabase.schemaRequired" ;
+        lrule:targetKind "virtualDatabaseObject" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:objectKind "virtualDatabase"
+    ] .
+
+lrule:SchemaShape
+    a sh:NodeShape ;
+    sh:targetClass lmodel:Schema ;
+    sh:property [
+        sh:path lmodel:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Schema name is required." ;
+        lrule:issueCode "leumitdb.validation.schema.nameRequired" ;
+        lrule:targetKind "formField" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:formId "schema.form" ;
+        lrule:fieldId "name"
+    ] .

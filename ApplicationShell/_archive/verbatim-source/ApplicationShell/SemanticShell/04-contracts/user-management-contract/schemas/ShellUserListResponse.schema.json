@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellUserListResponse.schema.json",
+  "title": "ShellUserListResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["users"],
+  "properties": {
+    "users": {
+      "type": "array",
+      "items": { "$ref": "./ShellUserView.schema.json" }
+    },
+    "total": { "type": "integer", "minimum": 0 }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "fixtureId": "validation-invalid-virtual-database-v1",
+  "virtualDatabase": {
+    "id": "55555555-5555-4555-8555-555555555555",
+    "name": "Claims",
+    "schemas": [
+      {
+        "id": "66666666-6666-4666-8666-666666666666",
+        "name": "BILLING",
+        "sqlObjects": [
+          {
+            "id": "77777777-7777-4777-8777-777777777777",
+            "kind": "view",
+            "name": "CLAIMS_VIEW",
+            "sourceObjectId": "88888888-8888-4888-8888-888888888888",
+            "surfaceId": "sqlObject.code",
+            "codeRange": {
+              "startLine": 12,
+              "startColumn": 8,
+              "endLine": 12,
+              "endColumn": 22
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "globalMetadataObjects": [],
+  "expectedIssues": [
+    {
+      "severity": "error",
+      "code": "leumitdb.validation.sqlObject.sourceObjectRequired",
+      "source": "jena-shacl",
+      "target": {
+        "kind": "codeRange",
+        "activityId": "virtualDatabases.activity",
+        "objectId": "77777777-7777-4777-8777-777777777777",
+        "range": {
+          "startLine": 12,
+          "startColumn": 8,
+          "endLine": 12,
+          "endColumn": 22
+        }
+      }
+    }
+  ]
+}

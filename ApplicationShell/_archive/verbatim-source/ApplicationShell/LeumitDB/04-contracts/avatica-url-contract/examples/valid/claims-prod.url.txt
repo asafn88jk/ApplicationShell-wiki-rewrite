@@ -1,0 +1,1 @@
+jdbc:avatica:remote:url=http://localhost:8765/avatica/claims/PROD;serialization=protobuf;authentication=BASIC

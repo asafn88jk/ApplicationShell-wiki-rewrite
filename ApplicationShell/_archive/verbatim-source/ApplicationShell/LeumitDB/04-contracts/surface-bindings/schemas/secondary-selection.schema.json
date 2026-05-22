@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/surface-bindings/secondary-selection.schema.json",
+  "title": "leumitdb-secondary-selection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "surfaceKind",
+    "bindingId",
+    "targetKind",
+    "targetId",
+    "data"
+  ],
+  "properties": {
+    "surfaceKind": {
+      "type": "string",
+      "enum": [
+        "form-details",
+        "table",
+        "graph",
+        "code"
+      ]
+    },
+    "bindingId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetKind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

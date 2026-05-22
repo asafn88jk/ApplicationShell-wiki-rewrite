@@ -1,0 +1,21 @@
+{
+  "kind": "item",
+  "label": "Item",
+  "icon": "box",
+  "editorSurface": {
+    "surfaceKind": "form-details",
+    "bindingId": "item-details"
+  },
+  "commandIds": [
+    "item.save",
+    "item.refresh"
+  ],
+  "childKinds": [
+    "item-child"
+  ],
+  "crud": {
+    "canCreate": true,
+    "canRename": true,
+    "canDelete": false
+  }
+}

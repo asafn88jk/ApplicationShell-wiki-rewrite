@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event-bus-contract/schemas/shell-event.schema.json",
+  "title": "ShellEvent",
+  "oneOf": [
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "activity.changed"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "activityId"
+              ],
+              "properties": {
+                "activityId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Active activity id."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "selection.primary.changed"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "selection"
+              ],
+              "properties": {
+                "selection": {
+                  "description": "Primary selection or null."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "selection.secondary.changed"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "selection"
+              ],
+              "properties": {
+                "selection": {
+                  "description": "Secondary selection or null."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "command.requested"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "commandId",
+                "request"
+              ],
+              "properties": {
+                "commandId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Command id."
+                },
+                "request": {
+                  "$ref": "../../command-validation-contract/schemas/command-request.schema.json"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "command.completed"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "commandId",
+                "result"
+              ],
+              "properties": {
+                "commandId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Command id."
+                },
+                "result": {
+                  "$ref": "../../command-validation-contract/schemas/command-result.schema.json"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "overlay.requested"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "overlay"
+              ],
+              "properties": {
+                "overlay": {
+                  "$ref": "../../state-management-contract/schemas/state-snapshot.schema.json#/properties/overlays/items"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "panel.focus.requested"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "tab": {
+                  "type": "string",
+                  "enum": [
+                    "problems",
+                    "output",
+                    "progress",
+                    "results",
+                    "logs"
+                  ]
+                },
+                "target": {
+                  "description": "Optional focus target."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "toast.requested"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "message"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Toast message."
+                },
+                "tone": {
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "success",
+                    "warning",
+                    "error"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "operation.started"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "operationId"
+              ],
+              "properties": {
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Operation id."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "operation.progress"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "operationId",
+                "progress"
+              ],
+              "properties": {
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Operation id."
+                },
+                "progress": {
+                  "$ref": "../../operation-overlay-contract/schemas/operation-progress.schema.json"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "operation.log"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "operationId",
+                "entry"
+              ],
+              "properties": {
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Operation id."
+                },
+                "entry": {
+                  "$ref": "../../operation-overlay-contract/schemas/operation-log-entry.schema.json"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "allOf": [
+        {
+          "$ref": "shell-event-envelope.schema.json"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "operation.completed"
+            },
+            "payload": {
+              "type": "object",
+              "required": [
+                "operationId",
+                "result"
+              ],
+              "properties": {
+                "operationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Operation id."
+                },
+                "result": {
+                  "$ref": "../../command-validation-contract/schemas/command-result.schema.json"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

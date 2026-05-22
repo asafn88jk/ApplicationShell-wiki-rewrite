@@ -1,0 +1,92 @@
+{
+  "id": "model.ibmi.virtual-database-snapshot",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "virtualDatabaseSnapshotId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/calcite-virtual-db-model.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/l0-sql-visible-type-contract.md"
+  ],
+  "shape": {
+    "$ref": "#/$defs/VirtualDatabaseSnapshot",
+    "$defs": {
+      "VirtualDatabaseSnapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["virtualDatabaseSnapshotId", "virtualDatabaseId", "compiledAt", "metadataSnapshotIds", "semanticSchemas"],
+        "properties": {
+          "virtualDatabaseSnapshotId": { "type": "string", "pattern": "^snap_[a-z0-9_]+$" },
+          "virtualDatabaseId": { "type": "string", "pattern": "^vdb_[a-z0-9_]+$" },
+          "compiledAt": { "type": "string", "format": "date-time" },
+          "metadataSnapshotIds": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^l0_[a-z0-9_]+$" }
+          },
+          "semanticSchemas": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/CompiledSemanticSchema" }
+          }
+        },
+        "forbiddenProperties": ["commandQueue", "workingState", "diagnostics", "operations", "healthFacts", "jobs", "lifecycleState"]
+      },
+      "CompiledSemanticSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schemaId", "name", "sqlVisibleObjects"],
+        "properties": {
+          "schemaId": { "type": "string", "pattern": "^schema_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "sqlVisibleObjects": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/SqlVisibleObject" }
+          }
+        },
+        "noNameCollisionWithin": ["sqlVisibleObjects.name"]
+      },
+      "SqlVisibleObject": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["objectId", "name", "kind", "columns", "generatedSql"],
+        "properties": {
+          "objectId": { "type": "string", "pattern": "^(obj|view)_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "kind": { "type": "string", "enum": ["TABLE", "VIEW"] },
+          "columns": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/SnapshotColumn" }
+          },
+          "sourceRefs": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/SourceRef" }
+          },
+          "generatedSql": { "type": "string", "minLength": 1 }
+        }
+      },
+      "SnapshotColumn": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "ordinal", "sourceSqlTypeName", "calciteTypeName", "nullable"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "ordinal": { "type": "integer", "minimum": 1 },
+          "sourceSqlTypeName": { "type": "string", "minLength": 1 },
+          "calciteTypeName": { "type": "string", "minLength": 1 },
+          "nullable": { "type": "boolean" },
+          "sourceColumnId": { "type": "string", "pattern": "^col_[a-z0-9_]+$" }
+        }
+      },
+      "SourceRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["importResultId", "relationId"],
+        "properties": {
+          "importResultId": { "type": "string", "pattern": "^l0_[a-z0-9_]+$" },
+          "relationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "columnId": { "type": "string", "pattern": "^col_[a-z0-9_]+$" }
+        }
+      }
+    }
+  }
+}

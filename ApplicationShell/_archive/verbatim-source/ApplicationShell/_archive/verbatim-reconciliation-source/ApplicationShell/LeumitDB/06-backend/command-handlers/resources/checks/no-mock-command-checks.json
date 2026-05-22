@@ -1,0 +1,23 @@
+{
+  "checkPackId": "command-handlers-no-mock-checks-v1",
+  "checks": [
+    {
+      "id": "command-routing-registry-loads",
+      "type": "backend-integration",
+      "requires": ["command registry YAML", "Spring application context"],
+      "asserts": ["every declared command id has one handler method", "unknown command id is rejected before side effects"]
+    },
+    {
+      "id": "connection-command-real-jdbc",
+      "type": "runtime-integration",
+      "requires": ["reachable IBM i test profile"],
+      "asserts": ["test does not set active runtime connection", "connect sets active runtime connection after JDBC verification", "logs contain no password values"]
+    },
+    {
+      "id": "compile-command-real-validation",
+      "type": "backend-integration",
+      "requires": ["Jena shape files", "virtual database fixture", "Calcite compiler"],
+      "asserts": ["validation runs before compile", "rejected result carries validation issues", "compiled model carries no credential fields"]
+    }
+  ]
+}

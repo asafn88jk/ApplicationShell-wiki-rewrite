@@ -1,0 +1,24 @@
+{
+  "status": "applied",
+  "message": "Widget applied.",
+  "snapshot": {
+    "id": "snapshot.example-widget-1.2026-05-14T19-30-00Z",
+    "targetType": "example.widget",
+    "targetId": "example-widget-1",
+    "createdAt": "2026-05-14T19:30:00Z",
+    "reason": "beforeApply"
+  },
+  "changed": [
+    {
+      "type": "example.widget",
+      "id": "example-widget-1",
+      "change": "updated",
+      "eventId": "events.example.widget.applied"
+    }
+  ],
+  "toast": {
+    "kind": "success",
+    "title": "Applied",
+    "message": "Widget applied."
+  }
+}

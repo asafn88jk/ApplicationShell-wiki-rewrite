@@ -1,0 +1,33 @@
+{
+  "id": "LIB.ACTIVE_CUSTOMER_VIEW",
+  "sqlName": {
+    "schema": "LIB",
+    "name": "ACTIVE_CUSTOMER_VIEW"
+  },
+  "kind": "DERIVED",
+  "columns": [
+    {
+      "name": "CUSTOMER_ID",
+      "ordinal": 1,
+      "nullable": false,
+      "sourceSqlTypeName": "INTEGER",
+      "jdbcType": 4,
+      "calciteTypeName": "INTEGER"
+    },
+    {
+      "name": "CITY",
+      "ordinal": 2,
+      "nullable": true,
+      "sourceSqlTypeName": "VARCHAR",
+      "jdbcType": 12,
+      "calciteTypeName": "VARCHAR",
+      "length": 80
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "BASED_ON",
+      "targetRelationId": "LIB.CUSTOMER"
+    }
+  ]
+}

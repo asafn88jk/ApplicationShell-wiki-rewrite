@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/validation-issues/validation-target.schema.json",
+  "title": "LeumitDBValidationTarget",
+  "description": "Frontend-routing target for LeumitDB validation issues.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "nodeKind",
+        "nodeId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "explorerNode"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "nodeKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "metadataSetId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "metadataSet"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "metadataSetId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "metadataSetId",
+        "objectId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "metadataObject"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "metadataSetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "virtualDatabaseId",
+        "objectKind",
+        "objectId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "virtualDatabaseObject"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "virtualDatabaseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectKind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "surfaceId",
+        "nodeId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "graphNode"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "surfaceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "surfaceId",
+        "edgeId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "graphEdge"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "surfaceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edgeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "surfaceId",
+        "nodeId",
+        "handleId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "graphHandle"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "surfaceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "handleId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tableId",
+        "rowId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "tableRow"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tableId",
+        "rowId",
+        "columnId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "tableCell"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "columnId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "objectId",
+        "range"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "codeRange"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "startLine",
+            "startColumn",
+            "endLine",
+            "endColumn"
+          ],
+          "properties": {
+            "startLine": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "startColumn": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "endLine": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "endColumn": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "formId",
+        "fieldId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "formField"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "formId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fieldId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "panelId",
+        "rowId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "panelRow"
+        },
+        "activityId": {
+          "type": "string",
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "panelId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  ]
+}

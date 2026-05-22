@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/operation-overlays/operation-progress.schema.json",
+  "title": "LeumitDBOperationProgress",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "max": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "value",
+          "max"
+        ]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "maximum": 1000000000
+          }
+        }
+      }
+    }
+  ]
+}

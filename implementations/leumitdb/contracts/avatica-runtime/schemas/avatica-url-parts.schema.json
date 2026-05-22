@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/avatica-runtime/schemas/avatica-url-parts.schema.json",
+  "title": "LeumitDB Avatica URL Parts",
+  "description": "Minimal Wave 1 schema for Avatica runtime URL decomposition. The URL is profile-routed and never carries IBM i credentials.",
+  "type": "object",
+  "required": [
+    "virtualDatabaseId",
+    "connectionProfileName",
+    "serialization",
+    "authentication"
+  ],
+  "properties": {
+    "virtualDatabaseId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Virtual database identifier selected by the Avatica request path."
+    },
+    "connectionProfileName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "Named LeumitDB connection profile selected by the Avatica request path."
+    },
+    "serialization": {
+      "const": "protobuf",
+      "description": "Avatica wire serialization mode."
+    },
+    "authentication": {
+      "const": "BASIC",
+      "description": "Client authenticates to LeumitDB with BASIC/JDBC client credentials."
+    },
+    "clientProperties": {
+      "type": "object",
+      "description": "Optional LeumitDB client properties. IBM i credentials and low-level IBM i profile settings are intentionally excluded.",
+      "additionalProperties": false,
+      "properties": {
+        "leumitdbUser": {
+          "type": "string",
+          "minLength": 1
+        },
+        "leumitdbPasswordRef": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reference to a LeumitDB-side secret, not an IBM i credential value."
+        },
+        "clientApplication": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "not": {
+    "anyOf": [
+      { "required": ["ibmiUser"] },
+      { "required": ["ibmiPassword"] },
+      { "required": ["ibmiCredentials"] },
+      { "required": ["port"] },
+      { "required": ["libraryList"] },
+      { "required": ["jdbcNamingMode"] },
+      { "required": ["ccsid"] },
+      { "required": ["bidi"] },
+      { "required": ["pool"] },
+      { "required": ["timeout"] }
+    ]
+  },
+  "examples": [
+    {
+      "virtualDatabaseId": "claims-vdb",
+      "connectionProfileName": "prod-readonly",
+      "serialization": "protobuf",
+      "authentication": "BASIC",
+      "clientProperties": {
+        "leumitdbUser": "analytics-reader",
+        "leumitdbPasswordRef": "secret://leumitdb/analytics-reader",
+        "clientApplication": "avatica-jdbc"
+      }
+    }
+  ]
+}

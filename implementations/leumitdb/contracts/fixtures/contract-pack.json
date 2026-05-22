@@ -1,0 +1,20 @@
+{
+  "id": "contracts.leumitdb.fixtures",
+  "kind": "fixtures-contract-pack",
+  "status": "implemented-scope-boundary",
+  "ownerLane": "Lane A - Contract Kernel Foundation",
+  "sourceFiles": [
+    "contracts/fixtures/README.md",
+    "contracts/avatica-runtime/examples/valid/profile-routed-url.json",
+    "contracts/avatica-runtime/examples/invalid/ibmi-credentials-in-url.json",
+    "contracts/l0-import/examples/valid/minimal-import-result.json",
+    "contracts/l0-import/examples/invalid/native-public-field.json",
+    "contracts/l0-import/examples/invalid/unbounded-import-scope.json"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "JSON schema contract packs validate all examples/valid and examples/invalid fixtures through node tools/contract-kernel/validate-contract-packs.mjs.",
+    "node tools/contract-kernel/validate-contract-packs.mjs fails missing manifest-listed fixture paths."
+  ],
+  "evidenceFile": "docs/reports/contracts/fixtures-evidence.md"
+}

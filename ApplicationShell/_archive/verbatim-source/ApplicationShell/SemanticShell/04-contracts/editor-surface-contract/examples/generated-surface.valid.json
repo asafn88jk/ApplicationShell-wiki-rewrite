@@ -1,0 +1,67 @@
+{
+  "contractVersion": "semantic-shell.editor-surface-binding.v1",
+  "id": "item-details",
+  "surfaceKind": "form-details",
+  "nodeKinds": [
+    "item"
+  ],
+  "load": {
+    "kind": "command",
+    "commandId": "item.load"
+  },
+  "modelTemplate": {
+    "kind": "form-details",
+    "schema": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "uiSchema": {
+      "layout": "two-column"
+    },
+    "dataPath": "/data",
+    "uiBindings": [
+      {
+        "id": "save-item",
+        "owner": "contribution",
+        "target": {
+          "kind": "surface",
+          "bindingId": "item-details",
+          "slot": "toolbar"
+        },
+        "primitive": "button",
+        "label": "Save",
+        "commandId": "item.save",
+        "variant": "primary",
+        "state": {
+          "enabledWhen": "surface-dirty"
+        }
+      }
+    ]
+  },
+  "changeHandling": {
+    "mode": "command",
+    "validateCommandId": "item.validate-change",
+    "applyCommandId": "item.apply-change",
+    "autoApplySafeChanges": false
+  },
+  "validationTargetMap": [
+    {
+      "issueTarget": "/data/name",
+      "surfaceTarget": {
+        "kind": "field",
+        "path": "/name"
+      }
+    }
+  ]
+}

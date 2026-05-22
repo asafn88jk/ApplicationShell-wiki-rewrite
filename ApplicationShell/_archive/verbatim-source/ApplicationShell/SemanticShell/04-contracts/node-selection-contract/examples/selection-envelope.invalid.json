@@ -1,0 +1,14 @@
+{
+  "contractVersion": "semantic-shell.selection-envelope.v1",
+  "primarySelection": {
+    "activityId": "Main Space",
+    "nodeKind": "",
+    "nodeId": ""
+  },
+  "secondarySelection": {
+    "surfaceKind": "pane",
+    "bindingId": "bad binding",
+    "targetKind": "graph-node"
+  },
+  "cause": "mouse"
+}

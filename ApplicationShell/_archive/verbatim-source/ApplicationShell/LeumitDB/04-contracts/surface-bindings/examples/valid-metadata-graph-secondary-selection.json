@@ -1,0 +1,10 @@
+{
+  "surfaceKind": "graph",
+  "bindingId": "metadataSet.graph",
+  "targetKind": "metadataObject",
+  "targetId": "importedTable:claims.claim_header",
+  "data": {
+    "objectKind": "importedTable",
+    "columnCount": 12
+  }
+}

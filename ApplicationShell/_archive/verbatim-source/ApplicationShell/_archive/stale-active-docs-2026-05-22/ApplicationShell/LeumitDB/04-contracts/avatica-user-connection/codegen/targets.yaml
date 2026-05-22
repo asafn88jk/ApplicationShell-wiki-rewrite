@@ -1,0 +1,15 @@
+version: 0.1.0
+owner: LeumitDB
+sourceSchemas:
+  - ../schemas/AvaticaJdbcConnection.schema.json
+targets:
+  typescript:
+    dtoFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/avatica-user-connection/index.ts
+  java:
+    package: com.applicationshell.generated.leumitdb.avaticauserconnection
+    files:
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/avaticauserconnection/AvaticaClientProperties.java
+rules:
+  - Separate JDBC user/password fields map to Avatica BASIC properties for LeumitDB credentials.
+  - Do not expose or accept IBM i credentials in Avatica client helper DTOs.
+  - Handwritten connection-string helpers live outside generated roots and import generated DTOs.

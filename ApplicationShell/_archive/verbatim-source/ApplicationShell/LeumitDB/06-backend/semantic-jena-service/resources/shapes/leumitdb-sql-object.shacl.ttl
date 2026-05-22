@@ -1,0 +1,41 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lmodel: <https://appshell.local/leumitdb/model#> .
+@prefix lrule: <https://appshell.local/leumitdb/rule#> .
+
+lrule:SqlObjectShape
+    a sh:NodeShape ;
+    sh:targetClass lmodel:SqlObject ;
+    sh:property [
+        sh:path lmodel:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:severity sh:Violation ;
+        sh:message "SQL object name is required." ;
+        lrule:issueCode "leumitdb.validation.sqlObject.nameRequired" ;
+        lrule:targetKind "formField" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:formId "sqlObject.form" ;
+        lrule:fieldId "name"
+    ] ;
+    sh:property [
+        sh:path lmodel:sourceObject ;
+        sh:minCount 1 ;
+        sh:class lmodel:ImportedObject ;
+        sh:severity sh:Violation ;
+        sh:message "SQL object must reference an imported metadata object." ;
+        lrule:issueCode "leumitdb.validation.sqlObject.sourceObjectRequired" ;
+        lrule:targetKind "virtualDatabaseObject" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:objectKind "sqlObject"
+    ] ;
+    sh:property [
+        sh:path lmodel:sqlText ;
+        sh:datatype xsd:string ;
+        sh:severity sh:Warning ;
+        sh:message "SQL text should be a string when present." ;
+        lrule:issueCode "leumitdb.validation.sqlObject.sqlTextType" ;
+        lrule:targetKind "codeRange" ;
+        lrule:activityId "virtualDatabases.activity"
+    ] .

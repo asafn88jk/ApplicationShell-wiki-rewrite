@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semantic-shell.local/contracts/graph-session-state.schema.json",
+  "title": "SemanticShell graph session state",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "graphId",
+    "bindingId",
+    "mode",
+    "selectedNodeIds",
+    "selectedEdgeIds"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "semantic-shell.graph-session-state.v1"
+    },
+    "graphId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "bindingId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "mode": {
+      "enum": [
+        "explore",
+        "author",
+        "review",
+        "execute",
+        "layout"
+      ]
+    },
+    "selectedNodeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "selectedEdgeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expandedNodeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hiddenNodeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "pinnedNodeIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "overlays": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

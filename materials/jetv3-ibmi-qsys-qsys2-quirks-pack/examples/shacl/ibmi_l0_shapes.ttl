@@ -1,0 +1,56 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ibmi: <https://jetv3.example/ns/ibmi#> .
+@prefix jet: <https://jetv3.example/ns/jet#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ibmi:L0FieldShape
+  a sh:NodeShape ;
+  sh:targetClass ibmi:L0Field ;
+  sh:property [
+    sh:path ibmi:systemLibrary ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path ibmi:systemFile ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path ibmi:systemField ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path ibmi:ordinal ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path ibmi:ddsType ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path ibmi:provenanceSource ;
+    sh:datatype xsd:string ;
+    sh:minCount 1 ;
+  ] .
+
+jet:L1SemanticFieldShape
+  a sh:NodeShape ;
+  sh:targetClass jet:L1SemanticField ;
+  sh:property [
+    sh:path jet:semanticType ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path jet:sourceField ;
+    sh:minCount 1 ;
+  ] .

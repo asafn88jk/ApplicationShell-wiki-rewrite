@@ -1,0 +1,27 @@
+{
+  "status": "previewed",
+  "message": "Preview generated.",
+  "preview": {
+    "type": "example.widget.preview",
+    "id": "preview.example-widget-1",
+    "artifactRef": "preview/example-widget-1/result.json"
+  },
+  "issues": [
+    {
+      "id": "issue.preview-display-name-warning",
+      "severity": "warning",
+      "level": "hint",
+      "source": "command",
+      "code": "DISPLAY_NAME_WILL_BE_NORMALIZED",
+      "message": "Display name will be normalized before apply.",
+      "target": {
+        "type": "formField",
+        "field": "displayName"
+      }
+    }
+  ],
+  "panel": {
+    "type": "preview",
+    "id": "preview.example-widget-1"
+  }
+}

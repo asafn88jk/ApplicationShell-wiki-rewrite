@@ -1,0 +1,35 @@
+{
+  "fixtureId": "command-routing-cases-v1",
+  "cases": [
+    {
+      "commandId": "testConnectionProfile",
+      "payloadClass": "com.leumitdb.commands.dto.TestConnectionProfileRequest",
+      "handlerClass": "com.leumitdb.commands.connections.ConnectionProfileCommandHandler",
+      "requiresOperationOverlay": true,
+      "expectedChanged": ["connectionProfiles"]
+    },
+    {
+      "commandId": "importMetadata",
+      "payloadClass": "com.leumitdb.commands.dto.ImportMetadataRequest",
+      "handlerClass": "com.leumitdb.commands.catalog.MetadataCatalogCommandHandler",
+      "requiresOperationOverlay": true,
+      "requiresActiveRuntimeConnection": true,
+      "expectedChanged": ["metadataSets", "globalMetadataSet"]
+    },
+    {
+      "commandId": "compileVirtualDatabase",
+      "payloadClass": "com.leumitdb.commands.dto.CompileVirtualDatabaseRequest",
+      "handlerClass": "com.leumitdb.commands.vdb.VirtualDatabaseCommandHandler",
+      "requiresOperationOverlay": true,
+      "validationBeforeExecution": true,
+      "expectedChanged": ["compiledVirtualDatabases"]
+    },
+    {
+      "commandId": "restoreState",
+      "payloadClass": "com.leumitdb.commands.dto.RestoreStateRequest",
+      "handlerClass": "com.leumitdb.commands.savedstate.SavedStateCommandHandler",
+      "requiresOperationOverlay": false,
+      "expectedChanged": ["metadataSets", "virtualDatabases", "publishedVirtualDatabases", "savedStates"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+version: 0.1.0
+owner: LeumitDB
+sourceSchemas:
+  - ../schemas/CreateConnectionProfileRequest.schema.json
+  - ../schemas/UpdateConnectionProfileRequest.schema.json
+  - ../schemas/ConnectionProfileView.schema.json
+  - ../schemas/ConnectProfileRequest.schema.json
+  - ../schemas/ActiveRuntimeConnectionView.schema.json
+  - ../schemas/ErrorResponse.schema.json
+targets:
+  typescript:
+    dtoFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/ibmi-connection-profiles/index.ts
+    apiClientFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/ibmi-connection-profiles/api.ts
+    rules:
+      - Do not generate ibmiPassword on response/view types.
+      - Mark ibmiPassword as write-only request input.
+  java:
+    package: com.applicationshell.generated.leumitdb.ibmiconnectionprofiles
+    requestFiles:
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/ibmiconnectionprofiles/CreateConnectionProfileRequest.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/ibmiconnectionprofiles/UpdateConnectionProfileRequest.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/ibmiconnectionprofiles/ConnectProfileRequest.java
+    responseFiles:
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/ibmiconnectionprofiles/ConnectionProfileView.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/ibmiconnectionprofiles/ActiveRuntimeConnectionView.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/ibmiconnectionprofiles/ErrorResponse.java
+    rules:
+      - Do not expose ibmiPasswordEncrypted from persistence entities.
+      - Path/session owner resolution stays outside DTOs.

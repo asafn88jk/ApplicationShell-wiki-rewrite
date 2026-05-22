@@ -1,0 +1,8 @@
+{
+  "serverUrl": "http://localhost:8765",
+  "virtualDatabaseId": "claims",
+  "connectionProfileName": "PROD",
+  "serialization": "protobuf",
+  "authentication": "BASIC",
+  "credentialTransport": "jdbcProperties"
+}

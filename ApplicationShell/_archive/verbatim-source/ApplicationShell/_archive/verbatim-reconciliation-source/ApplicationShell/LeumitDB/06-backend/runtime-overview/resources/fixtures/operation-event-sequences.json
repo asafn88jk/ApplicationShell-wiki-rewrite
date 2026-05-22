@@ -1,0 +1,33 @@
+{
+  "fixtureId": "operation-event-sequences-v1",
+  "sequences": {
+    "connectConnectionProfile": [
+      {"type": "operation.started", "progress": {"value": 0, "max": 4, "label": "Resolving profile"}},
+      {"type": "operation.progress", "progress": {"value": 1, "max": 4, "label": "Opening JDBC connection"}},
+      {"type": "operation.progress", "progress": {"value": 2, "max": 4, "label": "Verifying JDBC connection"}},
+      {"type": "operation.progress", "progress": {"value": 3, "max": 4, "label": "Setting active runtime connection"}},
+      {"type": "operation.succeeded", "resultStatus": "applied"}
+    ],
+    "importMetadata": [
+      {"type": "operation.started", "progress": {"value": 0, "max": 12, "label": "0 / 12 requested"}},
+      {"type": "operation.progress", "progress": {"value": 1, "max": 12, "label": "Resolving BILLING.CLAIMS"}},
+      {"type": "operation.progress", "progress": {"value": 4, "max": 12, "label": "4 / 12 imported; latest BILLING.CLAIMS"}},
+      {"type": "operation.progress", "progress": {"value": 11, "max": 12, "label": "Persisting metadata set membership"}},
+      {"type": "operation.succeeded", "resultStatus": "applied"}
+    ],
+    "compileVirtualDatabase": [
+      {"type": "operation.started", "progress": {"value": 0, "max": 6, "label": "Validating"}},
+      {"type": "operation.progress", "progress": {"value": 1, "max": 6, "label": "Projecting semantic graph"}},
+      {"type": "operation.progress", "progress": {"value": 2, "max": 6, "label": "Running SHACL validation"}},
+      {"type": "operation.progress", "progress": {"value": 4, "max": 6, "label": "Building Calcite catalog"}},
+      {"type": "operation.succeeded", "resultStatus": "applied"}
+    ],
+    "publishVirtualDatabase": [
+      {"type": "operation.started", "progress": {"value": 0, "max": 4, "label": "Loading compiled model"}},
+      {"type": "operation.progress", "progress": {"value": 1, "max": 4, "label": "Checking publish preconditions"}},
+      {"type": "operation.progress", "progress": {"value": 2, "max": 4, "label": "Marking published model"}},
+      {"type": "operation.progress", "progress": {"value": 3, "max": 4, "label": "Refreshing Avatica registry"}},
+      {"type": "operation.succeeded", "resultStatus": "applied"}
+    ]
+  }
+}

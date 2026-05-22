@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/state-and-events/query-key.schema.json",
+  "title": "LeumitDBQueryKey",
+  "type": "array",
+  "prefixItems": [
+    {
+      "type": "string",
+      "const": "leumitdb"
+    },
+    {
+      "type": "string",
+      "enum": [
+        "me",
+        "users",
+        "connectionProfiles",
+        "activeRuntimeConnection",
+        "metadataSets",
+        "metadataSetGraph",
+        "importedObject",
+        "virtualDatabases",
+        "virtualDatabaseTree",
+        "surfaceModel",
+        "serverStatus",
+        "savedStates"
+      ]
+    }
+  ],
+  "minItems": 2,
+  "items": {}
+}

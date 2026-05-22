@@ -1,0 +1,21 @@
+{
+  "id": "compileVirtualDatabase",
+  "purpose": "Manage virtual database authoring, SQL objects, relationships, field mappings, validation, compile/publish, proposals, handoffs, and save/restore.",
+  "payloadKind": "typedSummary",
+  "inputSummary": "Request DTO: CompileVirtualDatabaseCommandRequest(virtualDatabaseId, mode, validationScope); optional SemanticShell primary/secondary selection may supply the target virtual database when omitted.",
+  "validationSummary": "Validate payload envelope, command id, current user authorization, referenced ids, and product rules before saved-data changes. Compile and publish additionally run Jena validation before execution.",
+  "changedFrontendResources": [
+    "virtualDatabases",
+    "virtualDatabaseTree",
+    "surfaceModel"
+  ],
+  "resultTargets": [
+    "operation overlay",
+    "Panel",
+    "toast"
+  ],
+  "dispatchBoundary": "SemanticShell command runtime",
+  "operationOverlay": true,
+  "activeRuntimeConnectionRequired": false,
+  "persistenceBoundary": "command-runtime-or-explicit-api-where-specified"
+}

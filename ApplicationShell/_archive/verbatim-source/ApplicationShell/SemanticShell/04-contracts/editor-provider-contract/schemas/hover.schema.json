@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"EditorHover","type":"object","additionalProperties":false,"required":["from","to","content"],"properties":{"from":{"type":"integer","minimum":0},"to":{"type":"integer","minimum":0},"content":{"type":"string"},"source":{"type":"string"}}}

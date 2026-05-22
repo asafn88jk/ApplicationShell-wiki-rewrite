@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/users/UpdateUserRequest.schema.json",
+  "title": "UpdateUserRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "password": {
+      "type": "string",
+      "minLength": 1,
+      "writeOnly": true
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "admin": {
+      "type": "boolean"
+    }
+  }
+}

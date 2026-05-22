@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-constraint.schema.json",
+  "title": "L0Constraint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["constraintId", "relationId", "name", "kind"],
+  "properties": {
+    "constraintId": { "$ref": "#/$defs/nonEmptyString" },
+    "relationId": { "$ref": "#/$defs/nonEmptyString" },
+    "name": { "$ref": "#/$defs/sqlIdentifier" },
+    "kind": { "type": "string", "enum": ["PRIMARY_KEY", "UNIQUE", "FOREIGN_KEY", "CHECK", "NOT_NULL"] },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sqlIdentifier" }
+    },
+    "referencedRelationId": { "$ref": "#/$defs/nonEmptyString" },
+    "referencedColumns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sqlIdentifier" }
+    },
+    "checkExpression": { "type": "string", "minLength": 1, "maxLength": 8192 }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "sqlIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_$#@]*$"
+    }
+  }
+}

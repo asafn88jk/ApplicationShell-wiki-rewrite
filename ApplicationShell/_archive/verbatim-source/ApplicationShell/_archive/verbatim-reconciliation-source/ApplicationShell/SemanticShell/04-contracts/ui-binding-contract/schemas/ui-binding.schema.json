@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semantic-shell.local/contracts/ui-binding.schema.json",
+  "title": "SemanticShell UI binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "owner",
+    "target",
+    "primitive"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "owner": {
+      "enum": [
+        "shell",
+        "contribution"
+      ]
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "region"
+          ],
+          "properties": {
+            "kind": {
+              "const": "shell-region"
+            },
+            "region": {
+              "enum": [
+                "activity-bar",
+                "top-bar",
+                "explorer",
+                "editor",
+                "secondary",
+                "panel",
+                "status"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bindingId"
+          ],
+          "properties": {
+            "kind": {
+              "const": "surface"
+            },
+            "bindingId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            },
+            "slot": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "bindingId",
+            "targetKind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "secondary-content"
+            },
+            "bindingId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            },
+            "targetKind": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "tab"
+          ],
+          "properties": {
+            "kind": {
+              "const": "panel"
+            },
+            "tab": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "overlayKind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "overlay"
+            },
+            "overlayKind": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          }
+        }
+      ]
+    },
+    "primitive": {
+      "enum": [
+        "button",
+        "icon-button",
+        "toolbar",
+        "tree",
+        "table",
+        "form-field",
+        "input",
+        "select",
+        "switch",
+        "tabs",
+        "dialog",
+        "operation-dialog",
+        "alert-dialog",
+        "self-scrolling-output",
+        "toast",
+        "status-badge",
+        "empty-state",
+        "progress"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "variant": {
+      "enum": [
+        "default",
+        "primary",
+        "secondary",
+        "ghost",
+        "destructive",
+        "outline",
+        "muted"
+      ]
+    },
+    "density": {
+      "enum": [
+        "regular",
+        "compact"
+      ]
+    },
+    "commandId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabledWhen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "visibleWhen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "selectedWhen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "dirtyWhen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "loadingWhen": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        }
+      }
+    },
+    "validationTargets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "path"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "field",
+              "row",
+              "cell",
+              "node",
+              "edge",
+              "range",
+              "surface"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+          }
+        }
+      }
+    }
+  }
+}

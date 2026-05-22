@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/object-permissions/object-permission.schema.json",
+  "title": "LeumitDBObjectPermission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["objectType", "objectId", "actions"],
+  "properties": {
+    "objectType": {
+      "type": "string",
+      "enum": [
+        "connectionProfile",
+        "metadataSet",
+        "l0Catalog",
+        "virtualDatabase",
+        "virtualDatabaseVersion",
+        "compiledRuntime",
+        "functionPack"
+      ]
+    },
+    "objectId": { "type": "string", "format": "uuid" },
+    "ownerUserId": { "type": "string", "format": "uuid" },
+    "visibility": { "type": "string", "enum": ["private", "public"] },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["list", "view", "use", "clone", "edit", "delete", "publish"],
+      "properties": {
+        "list": { "type": "boolean" },
+        "view": { "type": "boolean" },
+        "use": { "type": "boolean" },
+        "clone": { "type": "boolean" },
+        "edit": { "type": "boolean" },
+        "delete": { "type": "boolean" },
+        "publish": { "type": "boolean" }
+      }
+    }
+  }
+}

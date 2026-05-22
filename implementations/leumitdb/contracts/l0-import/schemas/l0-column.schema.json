@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-column.schema.json",
+  "title": "L0Column",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "ordinal", "nullable", "sourceSqlTypeName", "jdbcType", "calciteTypeName"],
+  "properties": {
+    "name": { "$ref": "#/$defs/sqlIdentifier" },
+    "ordinal": { "type": "integer", "minimum": 1 },
+    "nullable": { "type": "boolean" },
+    "sourceSqlTypeName": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "jdbcType": { "type": "integer" },
+    "calciteTypeName": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "length": { "type": "integer", "minimum": 0 },
+    "precision": { "type": "integer", "minimum": 0 },
+    "scale": { "type": "integer", "minimum": 0 },
+    "largeObject": { "type": "boolean" },
+    "generated": { "type": "boolean" },
+    "identity": { "type": "boolean" },
+    "remarks": { "type": "string", "maxLength": 4096 }
+  },
+  "$defs": {
+    "sqlIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_$#@]*$"
+    }
+  }
+}

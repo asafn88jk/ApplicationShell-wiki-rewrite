@@ -1,0 +1,27 @@
+
+name: lane-e-frontend-api-smoke
+steps:
+  - request: POST /api/leumitdb/login
+    body: { username: asaf, password: secret }
+    expect: 200
+  - request: GET /api/leumitdb/me
+    expect: 200
+  - request: POST /api/leumitdb/connection-profiles
+    body:
+      name: PROD
+      host: ibmi.example.local
+      defaultSchema: BILLING
+      tlsEnabled: true
+      ibmiUsername: IBMUSER
+      ibmiPassword: ibm-secret
+    expect: 201
+    mustNotContain:
+      - ibmiPassword
+      - ibmiPasswordEncrypted
+  - request: POST /api/leumitdb/connection-profiles/PROD/connect
+    body: {}
+    expect: 200
+  - request: GET /api/leumitdb/connection-profiles/current-active
+    expect: 200
+  - request: POST /api/leumitdb/connection-profiles/disconnect
+    expect: 204

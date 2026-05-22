@@ -1,0 +1,25 @@
+{
+  "id": "details-toolbar-save",
+  "owner": "contribution",
+  "target": {
+    "kind": "surface",
+    "bindingId": "item-details",
+    "slot": "toolbar"
+  },
+  "primitive": "button",
+  "label": "Save",
+  "description": "Apply the current surface draft through the command runtime.",
+  "variant": "primary",
+  "density": "regular",
+  "commandId": "item.save",
+  "state": {
+    "enabledWhen": "surface-dirty",
+    "visibleWhen": "selection-editable"
+  },
+  "validationTargets": [
+    {
+      "kind": "surface",
+      "path": ""
+    }
+  ]
+}

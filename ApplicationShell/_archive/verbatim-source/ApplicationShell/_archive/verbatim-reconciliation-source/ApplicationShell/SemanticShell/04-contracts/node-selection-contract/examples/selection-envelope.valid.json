@@ -1,0 +1,19 @@
+{
+  "contractVersion": "semantic-shell.selection-envelope.v1",
+  "primarySelection": {
+    "activityId": "main",
+    "nodeKind": "item",
+    "nodeId": "item-1"
+  },
+  "secondarySelection": {
+    "surfaceKind": "graph",
+    "bindingId": "item-graph",
+    "targetKind": "graph-node",
+    "targetId": "node-1",
+    "data": {
+      "label": "Node 1"
+    }
+  },
+  "cause": "surface",
+  "timestamp": "2026-05-18T12:00:00Z"
+}

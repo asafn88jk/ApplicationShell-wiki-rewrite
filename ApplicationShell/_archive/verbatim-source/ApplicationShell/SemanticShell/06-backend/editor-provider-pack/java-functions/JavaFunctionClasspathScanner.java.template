@@ -1,0 +1,51 @@
+package ${client.package}.semanticshell.editor.functions;
+
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Client-owned integration template.
+ *
+ * Scans only explicitly approved backend classpath packages/classes for authored
+ * Java functions that may be published to Calcite editor completion. This code
+ * belongs in the client backend; SemanticShell core never scans classpaths.
+ */
+public final class JavaFunctionClasspathScanner {
+    private final Set<String> approvedPackages;
+    private final EditorProviderPermissionService permissions;
+
+    public JavaFunctionClasspathScanner(Set<String> approvedPackages, EditorProviderPermissionService permissions) {
+        this.approvedPackages = Set.copyOf(approvedPackages);
+        this.permissions = permissions;
+    }
+
+    public List<CalciteFunctionDescriptor> functionsAvailableTo(
+            EditorProviderPrincipal principal,
+            String virtualCatalogId,
+            List<Class<?>> candidateClasses) {
+        return candidateClasses.stream()
+                .filter(type -> approvedPackages.stream().anyMatch(pkg -> type.getName().startsWith(pkg + ".")))
+                .flatMap(type -> java.util.Arrays.stream(type.getDeclaredMethods())
+                        .filter(method -> method.isAnnotationPresent(SemanticFunction.class))
+                        .map(method -> descriptor(type, method)))
+                .filter(descriptor -> permissions.canSeeFunction(principal, virtualCatalogId, descriptor.sqlName()))
+                .toList();
+    }
+
+    private CalciteFunctionDescriptor descriptor(Class<?> type, Method method) {
+        SemanticFunction annotation = method.getAnnotation(SemanticFunction.class);
+        if (annotation == null) {
+            throw new IllegalArgumentException("descriptor requires a @SemanticFunction method");
+        }
+        return new CalciteFunctionDescriptor(
+                annotation.sqlName(),
+                type.getName(),
+                method.getName(),
+                annotation.returnSqlType(),
+                List.of(annotation.argSqlTypes()),
+                annotation.deterministic(),
+                "java-classpath",
+                annotation.functionPackVersionId());
+    }
+}

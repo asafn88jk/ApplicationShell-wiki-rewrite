@@ -1,0 +1,36 @@
+{
+  "id": "model.ibmi.operation-progress",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "operationId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-workbench/resources/jt400-diagnostics-and-progress.md"
+  ],
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["operationId", "operationKind", "status", "phase", "startedAt"],
+    "properties": {
+      "operationId": { "type": "string", "pattern": "^op_[a-z0-9_]+$" },
+      "operationKind": { "type": "string", "enum": ["metadataImport", "validation", "compile", "preview", "healthCheck"] },
+      "status": { "type": "string", "enum": ["queued", "running", "succeeded", "failed", "cancelled"] },
+      "phase": {
+        "type": "string",
+        "enum": ["connect", "queryCatalog", "fetchMembers", "fetchRecordFormats", "fetchFields", "importSqlVisibleColumns", "buildSnapshot", "validateSnapshot", "validateContracts", "compileSnapshot", "runPreview", "checkSidecar", "checkAvatica", "checkCalcite"]
+      },
+      "startedAt": { "type": "string", "format": "date-time" },
+      "updatedAt": { "type": "string", "format": "date-time" },
+      "completedAt": { "type": "string", "format": "date-time" },
+      "current": { "type": "integer", "minimum": 0 },
+      "total": { "type": "integer", "minimum": 0 },
+      "message": { "type": "string" },
+      "diagnosticFactIds": {
+        "type": "array",
+        "items": { "type": "string", "pattern": "^diagfact_[a-z0-9_]+$" }
+      }
+    },
+    "forbiddenProperties": ["treeNodeId", "virtualDatabaseTreeChildren", "stackTrace"]
+  }
+}

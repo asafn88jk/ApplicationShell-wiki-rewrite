@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/avatica-user-connection/AvaticaJdbcConnection.schema.json",
+  "title": "AvaticaJdbcConnection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "driverClass",
+    "jdbcUrl"
+  ],
+  "properties": {
+    "driverClass": {
+      "type": "string",
+      "const": "org.apache.calcite.avatica.remote.Driver"
+    },
+    "jdbcUrl": {
+      "type": "string",
+      "minLength": 1
+    },
+    "userField": {
+      "type": "string",
+      "description": "Optional LeumitDB username when JDBC client uses separate fields."
+    },
+    "passwordField": {
+      "type": "string",
+      "writeOnly": true,
+      "description": "Optional LeumitDB password when JDBC client uses separate fields."
+    }
+  }
+}

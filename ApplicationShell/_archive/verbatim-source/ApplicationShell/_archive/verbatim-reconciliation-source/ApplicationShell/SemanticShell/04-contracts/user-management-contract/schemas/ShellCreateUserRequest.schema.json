@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellCreateUserRequest.schema.json",
+  "title": "ShellCreateUserRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["username", "password", "enabled", "admin"],
+  "properties": {
+    "username": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "password": { "type": "string", "minLength": 1 },
+    "enabled": { "type": "boolean" },
+    "admin": { "type": "boolean" }
+  }
+}

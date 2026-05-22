@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://application-shell.local/semantic-shell/editor-calcite/calcite-sql-context.schema.json",
+  "title": "Calcite SQL Completion Context",
+  "type": "object",
+  "properties": {
+    "dialectId": { "const": "calcite" },
+    "virtualCatalogId": { "type": "string" },
+    "schema": { "type": "string" },
+    "principalId": { "type": "string" },
+    "statementAliases": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

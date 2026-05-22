@@ -1,0 +1,17 @@
+{
+  "active_md_scanned": 340,
+  "archive_md_scanned": 475,
+  "source_map_entries": 170,
+  "ui_items": 318,
+  "boundary_items": 559,
+  "command_items": 785,
+  "materials_domain_docs": 105,
+  "stale_refs": 0,
+  "broken_symlinks_removed": [
+    "materials/repos/calcite",
+    "materials/repos/JTOpen",
+    "materials/repos/JETv3",
+    "materials/repos/calcite-avatica",
+    "materials/repos/codemirror6"
+  ]
+}

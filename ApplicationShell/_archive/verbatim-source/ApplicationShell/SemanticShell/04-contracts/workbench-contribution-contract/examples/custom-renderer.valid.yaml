@@ -1,0 +1,51 @@
+manifestVersion: semantic-shell.workbench-contribution.v1
+id: renderer-contribution
+label: Renderer Contribution
+activities:
+  - id: main
+    label: Main
+    rootNodeKinds: [map]
+nodeClasses:
+  - kind: map
+    label: Map
+    editorSurface:
+      surfaceKind: graph
+      bindingId: map-graph
+    commandIds: [map.load, map.load-session, map.validate-change, map.apply-change]
+surfaceBindings:
+  - contractVersion: semantic-shell.editor-surface-binding.v1
+    id: map-graph
+    surfaceKind: graph
+    nodeKinds: [map]
+    load:
+      kind: command
+      commandId: map.load
+    modelTemplate:
+      kind: graph
+      graphType: dependency-map
+      projectionCommandId: map.load
+      sessionCommandId: map.load-session
+    changeHandling:
+      mode: command
+      validateCommandId: map.validate-change
+      applyCommandId: map.apply-change
+commands:
+  - id: map.load
+    label: Load map
+    intent: read
+  - id: map.load-session
+    label: Load map session
+    intent: read
+  - id: map.validate-change
+    label: Validate map change
+    intent: validate
+  - id: map.apply-change
+    label: Apply map change
+    intent: apply
+renderAdapters:
+  - id: map-entity-node
+    surfaceKind: graph
+    adapterKind: node
+    targetKind: entity
+    componentRef: semantic-shell/adapters/entity-node
+    allowedProps: [id, label, data, selected, validation]

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semantic-shell.local/contracts/handoff-contract.schema.json",
+  "title": "SemanticShell handoff contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "id",
+    "title",
+    "triggerCommandId",
+    "allowedSelectionKinds",
+    "inputKind",
+    "outputKind",
+    "providerCapability",
+    "reviewSurfaceHostIds",
+    "previewCommandId",
+    "applyCommandId",
+    "discardCommandId"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "semantic-shell.handoff-contract.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "triggerCommandId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+    },
+    "allowedSelectionKinds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+      }
+    },
+    "inputKind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "outputKind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "providerCapability": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+    },
+    "reviewSurfaceHostIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "form-details",
+          "table",
+          "code",
+          "graph"
+        ]
+      }
+    },
+    "previewCommandId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+    },
+    "applyCommandId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+    },
+    "discardCommandId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+    }
+  }
+}

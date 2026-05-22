@@ -1,0 +1,18 @@
+{
+  "id": "contracts.leumitdb.frontend-api",
+  "kind": "frontend-api-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane F - Frontend Generated Shell Contracts",
+  "sourceFiles": [
+    "contracts/frontend-api/source/frontend-api.contract.ts",
+    "contracts/frontend-api/adapter-exception-manifest.json"
+  ],
+  "generatedTargets": [
+    "frontend/src/generated/contracts/leumitdb/index.ts"
+  ],
+  "guardrails": [
+    "node contracts/frontend-api/scripts/generate-frontend-contracts.mjs --check verifies generated frontend API output is up to date.",
+    "node tools/contract-kernel/validate-frontend-api-adapter-exceptions.mjs fails contracts:check on undocumented frontend API adapter DTO shadows."
+  ],
+  "evidenceFile": "docs/reports/contracts/frontend-api-evidence.md"
+}

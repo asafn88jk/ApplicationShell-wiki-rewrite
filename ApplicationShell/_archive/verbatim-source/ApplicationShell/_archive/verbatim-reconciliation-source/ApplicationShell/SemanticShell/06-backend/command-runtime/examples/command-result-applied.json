@@ -1,0 +1,15 @@
+{
+  "status": "applied",
+  "message": "Command applied.",
+  "changed": [
+    {
+      "type": "contract",
+      "id": "contracts.commands.example"
+    }
+  ],
+  "toast": {
+    "kind": "success",
+    "title": "Applied",
+    "message": "Command applied."
+  }
+}

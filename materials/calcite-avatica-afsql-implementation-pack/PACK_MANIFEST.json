@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-05-15T00:12:30Z",
+  "root": "calcite-avatica-afsql-implementation-pack",
+  "zip": "calcite-avatica-afsql-implementation-pack.zip",
+  "file_count": 22,
+  "files": [
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/00_index.md",
+      "bytes": 7068,
+      "sha256": "4e477eefdd958d6e2762d227ed0511ec86cb4a60d2fccb29c09dbe19b7b39c80"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/01_executive_summary.md",
+      "bytes": 3838,
+      "sha256": "042508c2232e59d3e3a24aedd584f87489f5245cdfb820f62b7681ed1a2a0ce5"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/02_calcite_terms_glossary.md",
+      "bytes": 5969,
+      "sha256": "a5ffa596f9c570233af0b2078e136fab2b32ab9cf65056747435d4275fbd3a06"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/03_current_architecture_model.md",
+      "bytes": 4081,
+      "sha256": "098d86d7e011f5b9cca3a35db96a3d3ddf64fe6aed261abc3b2a5331a7ac4bca"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/04_ibmi_dds_pf_lf_ix_context.md",
+      "bytes": 5132,
+      "sha256": "5264b4479c828a7e389cc1318c51dcdffec5fdeb643379d6191f6ca3ba941768"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/05_namespace_mapping_strategy.md",
+      "bytes": 4012,
+      "sha256": "b07707d9eb6b9269d510235140daba0d31c2806f731638e5f706ead0f5e188e1"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/06_l0_l1_to_calcite_mapping.md",
+      "bytes": 7854,
+      "sha256": "6ef611b7d6f5c185d13bf9fb230604300b2be99de33c78ae48fee47a644b9e64"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/07_field_transform_unpack_mapping_model.md",
+      "bytes": 6775,
+      "sha256": "f1822e35816a0a8851a5f338b033009a72a8d217da85c2a4fa02eba538759b4f"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/08_relationship_overlay_to_calcite_and_jdbc_metadata.md",
+      "bytes": 5515,
+      "sha256": "79405469fc2fe5757c7b71b69c06508a2186a49d16f8c8ec4c1857b3a7f8640d"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/09_lf_ix_query_optimization_strategy.md",
+      "bytes": 3923,
+      "sha256": "8e50ef442abaf2908052d202a5f7c0ddad00cfdd4999dea6bca29fb57282b6a8"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/10_avatica_sidecar_design.md",
+      "bytes": 6778,
+      "sha256": "ef0ce31efb3a80ef2de2464c9f114e24ab4f7beefc2b7a17df2da1357040e2d2"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/11_afsql_future_proofing_design.md",
+      "bytes": 4414,
+      "sha256": "b9e2a5ad5297e752874f0a86f35d2f4e7c5f0ced313851cab3f1f3b7f5a9cfe2"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/12_recommended_architecture_decisions.md",
+      "bytes": 3126,
+      "sha256": "d43e2748451d7f7bddaa3c3930f606e83cd9c73d04fdfc4ce9e6c064880c0f3e"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/13_phase_plan_for_implementation.md",
+      "bytes": 3214,
+      "sha256": "680c4e2803b93a4bf4d682a371d71f2e34c6ff72e7e9119ab5582bd78f07f8df"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/14_spike_plan_and_test_matrix.md",
+      "bytes": 4074,
+      "sha256": "e99d4e41216d8e69ddca73dae53c341047334a9a3d82136d9fb6f26ec9fa4295"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/15_risks_unknowns_and_blockers.md",
+      "bytes": 2753,
+      "sha256": "5ab5e6270c0adc71f75e0dfa751d2b47bc1ccf735e94749aa1eef00185241433"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/diagrams/avatica_afsql_metadata_mapping.mmd",
+      "bytes": 805,
+      "sha256": "59371c0a61d7c01476d7eadce0794bb78cabe121a328c5dc28765b3e1ccc5e9d"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/diagrams/metadata_flow.mmd",
+      "bytes": 592,
+      "sha256": "93b6ccb34d3100654a119162c7828bcf2942eebe2d4b811844549c0210f9b1d2"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/diagrams/namespace_mapping.mmd",
+      "bytes": 529,
+      "sha256": "b4e5b2e088d265f8026b8134cca243cd1eea458d6614c4fab4040a1894346ca2"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/diagrams/runtime_architecture.mmd",
+      "bytes": 641,
+      "sha256": "381949e36c01abc5c9686de0b0713ba836205dfaab573e7f533684e65e2cc1bf"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/resources/source_extracts.md",
+      "bytes": 4579,
+      "sha256": "34ac512dbc26d605391608f2cfb978acb04a54fb38d5bfec137233319f00058e"
+    },
+    {
+      "path": "calcite-avatica-afsql-implementation-pack/resources/source_index.md",
+      "bytes": 4575,
+      "sha256": "7c6ff68ad8ffc8d84c48b94a6e69fe6bfcf60382f397c8571369863b90f96c23"
+    }
+  ]
+}

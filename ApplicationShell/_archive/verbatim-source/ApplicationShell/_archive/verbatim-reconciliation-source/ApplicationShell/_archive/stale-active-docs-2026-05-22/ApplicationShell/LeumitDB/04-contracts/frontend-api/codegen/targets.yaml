@@ -1,0 +1,14 @@
+version: 0.1.0
+owner: LeumitDB
+sourceOpenApi:
+  - ../api/openapi.yaml
+targets:
+  typescript:
+    apiClientFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/frontend-api/index.ts
+    modules:
+      - ApplicationShell/frontend/src/generated/contracts/leumitdb/frontend-api/connection-profiles-api.ts
+      - ApplicationShell/frontend/src/generated/contracts/leumitdb/frontend-api/avatica-url-api.ts
+rules:
+  - Compose specific contract-pack clients; do not duplicate DTO definitions.
+  - Keep unknown non-Lane-E endpoint DTOs behind owning contract packs.
+  - Handwritten API adapters live outside generated roots and import generated API client declarations.

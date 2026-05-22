@@ -1,0 +1,36 @@
+{
+  "snapshotId": "qsys2-services-20260515-001",
+  "observedAt": "2026-05-15T00:00:00Z",
+  "source": "QSYS2.SERVICES_INFO",
+  "services": [
+    {
+      "serviceSchemaName": "QSYS2",
+      "serviceName": "SYSFILES",
+      "sqlObjectType": "VIEW",
+      "systemObjectName": "SYSFILES",
+      "latestDb2GroupLevel": null
+    },
+    {
+      "serviceSchemaName": "QSYS2",
+      "serviceName": "SYSCOLUMNS2",
+      "sqlObjectType": "VIEW",
+      "systemObjectName": "SYSCOLUMNS2",
+      "latestDb2GroupLevel": null
+    }
+  ],
+  "observedColumns": {
+    "QSYS2.SYSCOLUMNS2": [
+      "TABLE_SCHEMA",
+      "TABLE_NAME",
+      "SYSTEM_TABLE_SCHEMA",
+      "SYSTEM_TABLE_NAME",
+      "COLUMN_NAME",
+      "SYSTEM_COLUMN_NAME",
+      "ORDINAL_POSITION",
+      "DATA_TYPE",
+      "LENGTH",
+      "NUMERIC_SCALE",
+      "CCSID"
+    ]
+  }
+}

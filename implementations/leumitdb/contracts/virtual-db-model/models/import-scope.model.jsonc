@@ -1,0 +1,37 @@
+{
+  "id": "model.ibmi.import-scope",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "importScopeId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md"
+  ],
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["importScopeId", "connectionProfileId", "includeLibraries", "includeFiles"],
+    "properties": {
+      "importScopeId": { "type": "string", "pattern": "^scope_[a-z0-9_]+$" },
+      "connectionProfileId": { "type": "string", "pattern": "^conn_[a-z0-9_]+$" },
+      "includeLibraries": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" }
+      },
+      "includeFiles": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["libraryName", "fileName"],
+          "properties": {
+            "libraryName": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+            "fileName": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" }
+          }
+        }
+      }
+    }
+  }
+}

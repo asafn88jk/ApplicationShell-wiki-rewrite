@@ -1,0 +1,17 @@
+export {
+  createInitialSpaState,
+  createSpaStateStore,
+  reduceSpaState,
+  type EditorSessionState,
+  type EditorVariantId,
+  type PrimarySelection,
+  type SecondaryEditorState,
+  type SecondarySelection,
+  type ShellActivityId,
+  type SpaState,
+  type SpaStateAction,
+  type SpaStateListener,
+  type SpaStateStore,
+  type SpaStateStoreOptions,
+  type TreeNodeId,
+} from './spa-state'

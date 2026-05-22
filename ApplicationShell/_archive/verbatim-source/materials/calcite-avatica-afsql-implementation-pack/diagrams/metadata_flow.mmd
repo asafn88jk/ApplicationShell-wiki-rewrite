@@ -1,0 +1,19 @@
+flowchart LR
+    L0[L0 native facts] --> VC[VirtualCatalog]
+    L1[L1 projection facts] --> VC
+    RO[Relationship overlay] --> VC
+    AO[Access path overlay] --> VC
+
+    VC --> CTYPE[RelDataType fields]
+    VC --> STAT[Calcite Statistic]
+    VC --> JDBC[Avatica DatabaseMetaData rows]
+    VC --> UI[UI/graph read model]
+    VC --> AF[Future Flight SQL metadata]
+
+    STAT --> KEYS[getKeys/isKey]
+    STAT --> REFS[getReferentialConstraints]
+    STAT --> COLL[getCollations]
+
+    JDBC --> PK[getPrimaryKeys]
+    JDBC --> FK[getImported/exported/crossReference]
+    JDBC --> IDX[getIndexInfo]

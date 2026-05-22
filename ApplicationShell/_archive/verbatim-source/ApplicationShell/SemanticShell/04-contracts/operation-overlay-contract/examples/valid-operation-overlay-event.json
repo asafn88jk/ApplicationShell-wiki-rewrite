@@ -1,0 +1,9 @@
+{
+  "type": "operation.progress",
+  "operationId": "operation-001",
+  "progress": {
+    "value": 35,
+    "max": 100,
+    "label": "Applying changes"
+  }
+}

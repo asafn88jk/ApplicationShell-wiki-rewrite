@@ -1,0 +1,60 @@
+manifestVersion: semantic-shell.workbench-contribution.v1
+id: workspace-contribution
+label: Workspace Contribution
+activities:
+  - id: main
+    label: Main
+    rootNodeKinds: [item]
+nodeClasses:
+  - kind: item
+    label: Item
+    icon: box
+    editorSurface:
+      surfaceKind: form-details
+      bindingId: item-details
+    commandIds: [item.load, item.save, item.validate-change, item.apply-change]
+surfaceBindings:
+  - contractVersion: semantic-shell.editor-surface-binding.v1
+    id: item-details
+    surfaceKind: form-details
+    nodeKinds: [item]
+    load:
+      kind: command
+      commandId: item.load
+    modelTemplate:
+      kind: form-details
+      schema:
+        type: object
+        required: [name]
+        properties:
+          name:
+            type: string
+            minLength: 1
+      dataPath: /data
+    changeHandling:
+      mode: command
+      validateCommandId: item.validate-change
+      applyCommandId: item.apply-change
+commands:
+  - id: item.load
+    label: Load item
+    intent: read
+  - id: item.validate-change
+    label: Validate item change
+    intent: validate
+  - id: item.apply-change
+    label: Apply item change
+    intent: apply
+  - id: item.save
+    label: Save item
+    intent: apply
+uiBindings:
+  - id: item-save-button
+    owner: contribution
+    target:
+      kind: surface
+      bindingId: item-details
+      slot: toolbar
+    primitive: button
+    label: Save
+    commandId: item.save

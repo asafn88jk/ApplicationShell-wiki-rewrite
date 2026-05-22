@@ -1,0 +1,210 @@
+
+openapi: 3.1.0
+info:
+  title: LeumitDB IBM i Connection Profile API
+  version: 0.1.0
+  description: Profile CRUD, connection testing, connect, disconnect, and current-active flows for the authenticated LeumitDB user.
+servers:
+  - url: /api/leumitdb
+security:
+  - LeumitDbSession: []
+paths:
+  /connection-profiles:
+    get:
+      operationId: listConnectionProfiles
+      summary: List profiles owned by the authenticated LeumitDB user.
+      responses:
+        '200':
+          description: Owned profiles.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConnectionProfileView'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      operationId: createConnectionProfile
+      summary: Create an IBM i connection profile owned by the authenticated LeumitDB user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateConnectionProfileRequest'
+      responses:
+        '201':
+          description: Created profile view. IBM i password is not returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectionProfileView'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/DuplicateProfileName' }
+  /connection-profiles/current-active:
+    get:
+      operationId: getCurrentActiveRuntimeConnection
+      summary: Return current user's active runtime IBM i profile selection, if any.
+      responses:
+        '200':
+          description: Active runtime connection or null when disconnected.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ActiveRuntimeConnectionView'
+                  - type: 'null'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /connection-profiles/disconnect:
+    post:
+      operationId: disconnectConnectionProfile
+      summary: Clear the authenticated user's active runtime connection.
+      responses:
+        '204':
+          description: Active runtime connection cleared. No metadata import runs.
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /connection-profiles/{connectionProfileId}:
+    parameters:
+      - $ref: '#/components/parameters/ConnectionProfileId'
+    get:
+      operationId: getConnectionProfile
+      summary: Read one owned profile by id.
+      responses:
+        '200':
+          description: Profile view. IBM i password is not returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectionProfileView'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/ProfileNotFound' }
+    put:
+      operationId: updateConnectionProfile
+      summary: Update one owned profile. The path id is stable; profile display name is changed through the request body when supported.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateConnectionProfileRequest'
+      responses:
+        '200':
+          description: Updated profile view. IBM i password is not returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectionProfileView'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/ProfileNotFound' }
+    delete:
+      operationId: deleteConnectionProfile
+      summary: Delete one owned profile; also clears active runtime connection if it points at this profile.
+      responses:
+        '204':
+          description: Deleted.
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/ProfileNotFound' }
+  /connection-profiles/{connectionProfileId}/test:
+    parameters:
+      - $ref: '#/components/parameters/ConnectionProfileId'
+    post:
+      operationId: testConnectionProfile
+      summary: Open and close direct JT400 JDBC access using the selected profile without setting active runtime state.
+      responses:
+        '200':
+          description: Connection test result.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConnectionTestResult'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/ProfileNotFound' }
+        '502': { $ref: '#/components/responses/IbmiConnectionFailed' }
+  /connection-profiles/{connectionProfileId}/connect:
+    parameters:
+      - $ref: '#/components/parameters/ConnectionProfileId'
+    post:
+      operationId: connectConnectionProfile
+      summary: Open or verify direct JT400 JDBC access and set this profile as current user's active runtime connection.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConnectProfileRequest'
+      responses:
+        '200':
+          description: Active runtime profile selection.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [activeRuntimeConnection]
+                additionalProperties: false
+                properties:
+                  activeRuntimeConnection:
+                    $ref: '#/components/schemas/ActiveRuntimeConnectionView'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/ProfileNotFound' }
+        '502': { $ref: '#/components/responses/IbmiConnectionFailed' }
+components:
+  securitySchemes:
+    LeumitDbSession:
+      type: apiKey
+      in: cookie
+      name: leumitdb_session
+      description: Server-side Spring Security HTTP session cookie shared with the Users API.
+  parameters:
+    ConnectionProfileId:
+      name: connectionProfileId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Invalid request body.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Unauthorized:
+      description: Missing, invalid, or disabled LeumitDB user session.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    ProfileNotFound:
+      description: No profile with this id exists for the authenticated LeumitDB user.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    DuplicateProfileName:
+      description: The authenticated user already owns a profile with this name.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    IbmiConnectionFailed:
+      description: Direct IBM i/JT400 connection failed. Password is not echoed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+  schemas:
+    CreateConnectionProfileRequest:
+      $ref: ../schemas/CreateConnectionProfileRequest.schema.json
+    UpdateConnectionProfileRequest:
+      $ref: ../schemas/UpdateConnectionProfileRequest.schema.json
+    ConnectionProfileView:
+      $ref: ../schemas/ConnectionProfileView.schema.json
+    ConnectProfileRequest:
+      $ref: ../schemas/ConnectProfileRequest.schema.json
+    ActiveRuntimeConnectionView:
+      $ref: ../schemas/ActiveRuntimeConnectionView.schema.json
+    ErrorResponse:
+      $ref: ../schemas/ErrorResponse.schema.json
+    ConnectionTestResult:
+      type: object
+      required: [profileName, success]
+      additionalProperties: false
+      properties:
+        profileName: { type: string, minLength: 1 }
+        success: { type: boolean, enum: [true] }

@@ -1,0 +1,22 @@
+{
+  "id": "contracts.leumitdb.commands",
+  "kind": "command-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane B - Command Runtime Contracts",
+  "sourceFiles": [
+    "contracts/commands/source/command-inventory.generated.json",
+    "contracts/commands/source/command-registry.yaml",
+    "contracts/commands/schemas/command-id.schema.json",
+    "contracts/commands/schemas/command-result.schema.json",
+    "contracts/commands/frontend-reachability-exceptions.json",
+    "contracts/commands/schemas/frontend-reachability-exceptions.schema.json"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "node tools/contract-kernel/validate-command-inventory.mjs --audit records current canonical-vs-legacy drift.",
+    "node tools/contract-kernel/validate-command-inventory.mjs --strict is the future gate after command registry migration.",
+    "Canonical command count: 46; legacy ids are not silently aliased.",
+    "node tools/contract-kernel/validate-command-handler-coverage.mjs fails guarded frontend invocation sources unless commands are registered or explicitly disabled in contracts/commands/frontend-reachability-exceptions.json."
+  ],
+  "evidenceFile": "docs/reports/contracts/commands-evidence.md"
+}

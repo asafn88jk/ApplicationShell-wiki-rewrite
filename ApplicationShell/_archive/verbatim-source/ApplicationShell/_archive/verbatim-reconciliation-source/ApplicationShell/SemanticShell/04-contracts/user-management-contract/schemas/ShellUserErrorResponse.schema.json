@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellUserErrorResponse.schema.json",
+  "title": "ShellUserErrorResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "message"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "SHELL_USER_NOT_ADMIN",
+        "SHELL_USER_NOT_FOUND",
+        "SHELL_USER_DUPLICATE_USERNAME",
+        "SHELL_USER_VALIDATION_FAILED",
+        "SHELL_USER_LAST_ADMIN",
+        "SHELL_USER_SELF_DELETE_BLOCKED",
+        "SHELL_USER_BACKEND_UNAVAILABLE"
+      ]
+    },
+    "message": { "type": "string", "minLength": 1 },
+    "field": { "type": "string" }
+  }
+}

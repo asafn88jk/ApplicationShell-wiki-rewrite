@@ -1,0 +1,12 @@
+{
+  "handoffOperationId": "handoff-op:settings",
+  "handoffId": "leumitdb.propose-from-evidence",
+  "primarySelection": {
+    "activityId": "management.activity",
+    "nodeKind": "settings",
+    "nodeId": "settings:global"
+  },
+  "providerRequest": {
+    "requestId": "provider-request:settings:001"
+  }
+}

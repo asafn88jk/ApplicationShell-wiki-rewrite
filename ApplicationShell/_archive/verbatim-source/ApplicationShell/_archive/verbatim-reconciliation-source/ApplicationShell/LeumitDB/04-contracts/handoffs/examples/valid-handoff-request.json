@@ -1,0 +1,20 @@
+{
+  "handoffOperationId": "handoff-op:001",
+  "handoffId": "leumitdb.propose-virtual-database-change",
+  "primarySelection": {
+    "activityId": "virtualDatabases.activity",
+    "nodeKind": "virtualDatabase",
+    "nodeId": "vdb:claims-v1"
+  },
+  "secondarySelection": {
+    "surfaceKind": "form-details",
+    "bindingId": "virtualDatabase.form",
+    "targetKind": "blockingIssue",
+    "targetId": "diag:vdb:missing-view"
+  },
+  "providerRequest": {
+    "requestId": "provider-request:vdb:001",
+    "providerCapability": "leumitdb.virtual-database.assist",
+    "intent": "propose-change"
+  }
+}

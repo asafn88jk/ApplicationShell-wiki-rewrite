@@ -1,0 +1,44 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lmodel: <https://appshell.local/leumitdb/model#> .
+@prefix lrule: <https://appshell.local/leumitdb/rule#> .
+
+lrule:FieldShape
+    a sh:NodeShape ;
+    sh:targetClass lmodel:Field ;
+    sh:property [
+        sh:path lmodel:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Field name is required." ;
+        lrule:issueCode "leumitdb.validation.field.nameRequired" ;
+        lrule:targetKind "tableCell" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:tableId "schema.fieldsTable" ;
+        lrule:columnId "name"
+    ] ;
+    sh:property [
+        sh:path lmodel:sourceColumn ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Field must map to a source column or transform." ;
+        lrule:issueCode "leumitdb.validation.field.sourceRequired" ;
+        lrule:targetKind "tableCell" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:tableId "schema.fieldsTable" ;
+        lrule:columnId "sourceColumn"
+    ] ;
+    sh:property [
+        sh:path lmodel:calciteType ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:severity sh:Violation ;
+        sh:message "Field Calcite type is required before compile." ;
+        lrule:issueCode "leumitdb.validation.field.calciteTypeRequired" ;
+        lrule:targetKind "tableCell" ;
+        lrule:activityId "virtualDatabases.activity" ;
+        lrule:tableId "schema.fieldsTable" ;
+        lrule:columnId "calciteType"
+    ] .

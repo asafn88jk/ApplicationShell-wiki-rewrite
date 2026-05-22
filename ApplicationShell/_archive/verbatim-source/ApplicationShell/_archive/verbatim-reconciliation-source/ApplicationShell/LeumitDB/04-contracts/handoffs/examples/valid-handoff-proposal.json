@@ -1,0 +1,20 @@
+{
+  "id": "proposal:claims-vdb:001",
+  "handoffOperationId": "handoff-op:001",
+  "handoffId": "leumitdb.propose-virtual-database-change",
+  "title": "Add claims member summary view",
+  "summary": "Review before applying to the selected virtual database.",
+  "outputKind": "virtualDatabaseProposal",
+  "status": "pending",
+  "payload": {
+    "proposalKind": "virtualDatabaseUpdate",
+    "reviewSurfaceBindingId": "virtualDatabase.form",
+    "changes": [
+      {
+        "op": "add",
+        "path": "/schemas/CLAIMS/sqlObjects/CLAIMS_MEMBER_SUMMARY",
+        "summary": "Create SQL view for member-level claim totals."
+      }
+    ]
+  }
+}

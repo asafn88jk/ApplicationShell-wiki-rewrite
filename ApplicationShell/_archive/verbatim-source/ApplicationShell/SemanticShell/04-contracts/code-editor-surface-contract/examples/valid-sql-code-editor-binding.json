@@ -1,0 +1,14 @@
+{
+  "contractVersion": "semantic-shell.code-editor-binding.v1",
+  "bindingId": "sqlObject.code",
+  "surfaceKind": "code",
+  "hostOwner": "shell",
+  "languageId": "sql",
+  "documentIdPath": "/documentId",
+  "textPath": "/sqlText",
+  "readOnlyPath": "/readOnly",
+  "completionProviderId": "leumitdb.sql",
+  "issueProviderId": "leumitdb.sql",
+  "commandIds": ["saveSqlObject", "compileVirtualDatabase"],
+  "secondarySelectionTargets": ["codeRange", "blockingIssue", "symbol"]
+}

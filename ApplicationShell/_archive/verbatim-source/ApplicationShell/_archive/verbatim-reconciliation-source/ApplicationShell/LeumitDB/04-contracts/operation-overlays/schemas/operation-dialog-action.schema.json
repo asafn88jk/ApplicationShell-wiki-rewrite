@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/operation-overlays/operation-dialog-action.schema.json",
+  "title": "LeumitDBOperationDialogAction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "label"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "secondary",
+        "destructive",
+        "outline"
+      ]
+    },
+    "enabledWhen": {
+      "type": "string",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "terminal"
+      ]
+    },
+    "commandId": {
+      "$ref": "../../commands/schemas/command-id.schema.json"
+    }
+  }
+}

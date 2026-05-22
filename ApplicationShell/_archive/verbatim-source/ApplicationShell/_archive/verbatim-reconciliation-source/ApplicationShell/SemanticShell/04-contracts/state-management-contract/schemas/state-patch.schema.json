@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "state-management-contract/schemas/state-patch.schema.json",
+  "title": "ShellStatePatch",
+  "type": "object",
+  "minProperties": 1,
+  "properties": {
+    "activeActivityId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "primarySelection": {
+      "description": "Replacement primary selection value."
+    },
+    "secondarySelection": {
+      "description": "Replacement secondary selection value."
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "panelOpen",
+        "secondarySideBarOpen"
+      ],
+      "properties": {
+        "explorerWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "secondarySideBarWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "panelHeight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "panelOpen": {
+          "type": "boolean"
+        },
+        "secondarySideBarOpen": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "panel": {
+      "type": "object",
+      "required": [
+        "open"
+      ],
+      "properties": {
+        "open": {
+          "type": "boolean"
+        },
+        "activeTab": {
+          "type": "string",
+          "enum": [
+            "problems",
+            "output",
+            "progress",
+            "results",
+            "logs"
+          ]
+        },
+        "focusRequestId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Focus request identifier."
+        }
+      },
+      "additionalProperties": false
+    },
+    "overlays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "overlayId",
+          "kind",
+          "props"
+        ],
+        "properties": {
+          "overlayId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Overlay instance id."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "settings",
+              "confirm",
+              "command-payload",
+              "operation",
+              "login",
+              "error"
+            ]
+          },
+          "props": {
+            "description": "Overlay-specific props."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

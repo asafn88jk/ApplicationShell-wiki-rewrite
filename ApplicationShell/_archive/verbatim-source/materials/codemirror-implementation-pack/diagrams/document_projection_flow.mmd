@@ -1,0 +1,12 @@
+flowchart LR
+  Source[Source document] --> Normalize[Backend normalization]
+  Normalize --> Html[Normalized HTML]
+  Normalize --> Anchors[Evidence anchors]
+  Html --> Preview[Sanitized rendered preview]
+  Html --> Editor[CodeMirror html-normalized]
+  Anchors --> Preview
+  Anchors --> Editor
+  Editor --> Draft[Projection patch draft]
+  Draft --> Validate[Backend validation/sanitization]
+  Validate --> Diff[Diff/review]
+  Diff --> Apply[Apply/save backend projection patch]

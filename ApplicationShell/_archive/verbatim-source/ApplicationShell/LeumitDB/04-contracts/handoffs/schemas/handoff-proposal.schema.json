@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-handoff-proposal.schema.json",
+  "title": "leumitdb-handoff-proposal",
+  "description": "LeumitDB proposed change group payload for SemanticShell handoff proposal contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "handoffOperationId",
+    "handoffId",
+    "title",
+    "outputKind",
+    "status",
+    "payload"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoffOperationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoffId": {
+      "enum": [
+        "leumitdb.propose-from-evidence",
+        "leumitdb.propose-virtual-database-change",
+        "leumitdb.propose-metadata-catalog-change"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "outputKind": {
+      "enum": [
+        "connectionProfileProposal",
+        "metadataCatalogProposal",
+        "virtualDatabaseProposal"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "previewed",
+        "applied",
+        "discarded",
+        "rejected"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposalKind",
+        "changes"
+      ],
+      "properties": {
+        "proposalKind": {
+          "enum": [
+            "connectionProfileUpdate",
+            "metadataCatalogUpdate",
+            "virtualDatabaseUpdate"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path",
+              "summary"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace",
+                  "remove"
+                ]
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {}
+            }
+          }
+        },
+        "reviewSurfaceBindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "savedState.form"
+          ]
+        }
+      }
+    }
+  }
+}

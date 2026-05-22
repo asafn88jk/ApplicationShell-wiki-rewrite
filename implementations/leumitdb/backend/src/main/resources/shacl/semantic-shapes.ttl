@@ -1,0 +1,129 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix jet: <https://jet.local/vocab/jet#> .
+@prefix ddd: <https://jet.local/vocab/ddd#> .
+@prefix candidate: <https://jet.local/vocab/candidate#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+jet:DddEntityShape
+  a sh:NodeShape ;
+  sh:targetClass ddd:Entity ;
+  sh:property [
+    sh:path jet:id ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path ddd:boundedContext ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] .
+
+jet:BusinessRuleShape
+  a sh:NodeShape ;
+  sh:targetClass ddd:BusinessRule ;
+  sh:property [
+    sh:path ddd:subjectEntity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path ddd:predicate ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] .
+
+jet:StateTransitionShape
+  a sh:NodeShape ;
+  sh:targetClass ddd:StateTransition ;
+  sh:property [
+    sh:path ddd:entity ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path ddd:fromState ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path ddd:event ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path ddd:toState ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] .
+
+jet:CandidateClaimShape
+  a sh:NodeShape ;
+  sh:targetClass candidate:Claim ;
+  sh:property [
+    sh:path candidate:candidateType ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] ;
+  sh:property [
+    sh:path jet:status ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string
+  ] .
+
+@prefix ss: <urn:leumitdb:semantic:> .
+@prefix ssf: <urn:leumitdb:semantic:field/> .
+
+ss:LeumitUserShape
+  a sh:NodeShape ;
+  sh:targetClass ss:LeumitUser ;
+  sh:property [ sh:path ssf:id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:username ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:passwordHash ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:enabled ; sh:minCount 1 ; sh:datatype xsd:boolean ] ;
+  sh:property [ sh:path ssf:admin ; sh:minCount 1 ; sh:datatype xsd:boolean ] .
+
+ss:IbmiConnectionProfileShape
+  a sh:NodeShape ;
+  sh:targetClass ss:IbmiConnectionProfile ;
+  sh:property [ sh:path ssf:id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:ownerUserId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:name ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:host ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:ibmiUsername ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:ibmiPasswordEncrypted ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+ss:MetadataSetShape
+  a sh:NodeShape ;
+  sh:targetClass ss:MetadataSet ;
+  sh:property [ sh:path ssf:id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:setKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:name ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+ss:VirtualDatabaseShape
+  a sh:NodeShape ;
+  sh:targetClass ss:VirtualDatabase ;
+  sh:property [ sh:path ssf:id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:name ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:modelVersion ; sh:minCount 1 ; sh:datatype xsd:long ] ;
+  sh:property [ sh:path ssf:schemas ; sh:minCount 1 ] .
+
+ss:CompiledVdbArtifactShape
+  a sh:NodeShape ;
+  sh:targetClass ss:CompiledVdbArtifact ;
+  sh:property [ sh:path ssf:id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:virtualDatabaseId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:artifactJson ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+ss:GraphLayoutPreferenceShape
+  a sh:NodeShape ;
+  sh:targetClass ss:GraphLayoutPreference ;
+  sh:property [ sh:path ssf:id ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:databaseId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:schemaId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path ssf:graphId ; sh:minCount 1 ; sh:datatype xsd:string ] .

@@ -1,0 +1,20 @@
+{
+  "id": "commands.example.widget.preview",
+  "kind": "command",
+  "commandKind": "preview",
+  "handlerKey": "example.widget.preview",
+  "argsModelId": "commandArgs.example.widget.preview",
+  "resultModelId": "commandResults.example.widget.preview",
+  "accepts": {
+    "draftModelId": "drafts.example.widget",
+    "draftPayload": true,
+    "savedDraftId": true
+  },
+  "validationTargets": [
+    "formField",
+    "modelObject",
+    "panelRow"
+  ],
+  "snapshotPolicy": "none",
+  "emits": []
+}

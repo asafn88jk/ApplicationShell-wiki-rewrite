@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/ibmi-connection-profiles/ConnectProfileRequest.schema.json",
+  "title": "ConnectProfileRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "maxProperties": 0,
+  "description": "Request body for POST /connection-profiles/{connectionProfileId}/connect. The profile id comes from the path and the owner comes from the authenticated LeumitDB session."
+}

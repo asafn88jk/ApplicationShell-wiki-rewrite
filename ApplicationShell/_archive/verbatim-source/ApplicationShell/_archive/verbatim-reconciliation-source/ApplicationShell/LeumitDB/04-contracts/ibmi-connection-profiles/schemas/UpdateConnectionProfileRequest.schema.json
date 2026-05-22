@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/ibmi-connection-profiles/UpdateConnectionProfileRequest.schema.json",
+  "title": "UpdateConnectionProfileRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "minProperties": 1,
+  "properties": {
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSchema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tlsEnabled": {
+      "type": "boolean",
+      "description": "false selects 8471; true selects 9471."
+    },
+    "ibmiUsername": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ibmiPassword": {
+      "type": "string",
+      "minLength": 1,
+      "writeOnly": true,
+      "description": "When present, replaces stored encrypted IBM i password."
+    }
+  }
+}

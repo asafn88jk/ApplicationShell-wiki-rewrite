@@ -1,0 +1,261 @@
+{
+  "contractId": "leumitdb.ui-bindings",
+  "version": "1.0.0",
+  "activityToolbar": [
+    {
+      "bindingId": "connections.newProfile.button",
+      "targetActivityId": "connections.activity",
+      "primitive": "button",
+      "commandId": "createConnectionProfile",
+      "stateExpression": "alwaysEnabled"
+    },
+    {
+      "bindingId": "metadataCatalog.newSet.button",
+      "targetActivityId": "metadataCatalog.activity",
+      "primitive": "button",
+      "commandId": "createMetadataSet",
+      "stateExpression": "alwaysEnabled"
+    },
+    {
+      "bindingId": "virtualDatabases.new.button",
+      "targetActivityId": "virtualDatabases.activity",
+      "primitive": "button",
+      "commandId": "createVirtualDatabase",
+      "stateExpression": "alwaysEnabled"
+    },
+    {
+      "bindingId": "management.startServer.button",
+      "targetActivityId": "management.activity",
+      "primitive": "icon-button",
+      "commandId": "startAvaticaServer",
+      "stateExpression": "serverStopped"
+    }
+  ],
+  "surfaceToolbar": [
+    {
+      "bindingId": "connectionProfile.test.button",
+      "surfaceBindingId": "connectionProfile.form",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "testConnectionProfile",
+      "stateExpression": "connectionProfileFormTestable"
+    },
+    {
+      "bindingId": "connectionProfile.connect.button",
+      "surfaceBindingId": "connectionProfile.form",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "connectConnectionProfile",
+      "stateExpression": "profileSavedAndInactive"
+    },
+    {
+      "bindingId": "connectionProfile.disconnect.button",
+      "surfaceBindingId": "connectionProfile.form",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "disconnectConnectionProfile",
+      "stateExpression": "profileActive"
+    },
+    {
+      "bindingId": "metadataSet.import.button",
+      "surfaceBindingId": "metadataSet.graph",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "importMetadata",
+      "stateExpression": "activeRuntimeAndInputSqlNames"
+    },
+    {
+      "bindingId": "metadataSet.refresh.button",
+      "surfaceBindingId": "metadataSet.graph",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "refreshMetadata",
+      "stateExpression": "activeRuntimeAndImportedObjects"
+    },
+    {
+      "bindingId": "virtualDatabase.validate.button",
+      "surfaceBindingId": "virtualDatabase.form",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "validateVirtualDatabase",
+      "stateExpression": "virtualDatabaseSelected"
+    },
+    {
+      "bindingId": "virtualDatabase.compile.button",
+      "surfaceBindingId": "virtualDatabase.form",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "compileVirtualDatabase",
+      "stateExpression": "noBlockingValidationErrors"
+    },
+    {
+      "bindingId": "virtualDatabase.publish.button",
+      "surfaceBindingId": "virtualDatabase.form",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "publishVirtualDatabase",
+      "stateExpression": "compiledModelExists"
+    },
+    {
+      "bindingId": "sqlObject.save.button",
+      "surfaceBindingId": "sqlObject.code",
+      "slot": "commandBar",
+      "primitive": "button",
+      "commandId": "saveSqlObject",
+      "stateExpression": "documentDirty"
+    }
+  ],
+  "contextMenus": [
+    {
+      "bindingId": "connectionProfile.test.context",
+      "surfaceBindingId": "connectionProfile.form",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "testConnectionProfile"
+    },
+    {
+      "bindingId": "connectionProfile.connect.context",
+      "surfaceBindingId": "connectionProfile.form",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "connectConnectionProfile"
+    },
+    {
+      "bindingId": "connectionProfile.disconnect.context",
+      "surfaceBindingId": "connectionProfile.form",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "disconnectConnectionProfile"
+    },
+    {
+      "bindingId": "metadataSet.import.context",
+      "surfaceBindingId": "metadataSet.graph",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "importMetadata"
+    },
+    {
+      "bindingId": "metadataSet.refresh.context",
+      "surfaceBindingId": "metadataSet.graph",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "refreshMetadata"
+    },
+    {
+      "bindingId": "virtualDatabase.validate.context",
+      "surfaceBindingId": "virtualDatabase.form",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "validateVirtualDatabase"
+    },
+    {
+      "bindingId": "virtualDatabase.compile.context",
+      "surfaceBindingId": "virtualDatabase.form",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "compileVirtualDatabase"
+    },
+    {
+      "bindingId": "sqlObject.save.context",
+      "surfaceBindingId": "sqlObject.code",
+      "targetKind": "primaryNode",
+      "primitive": "menu-item",
+      "commandId": "saveSqlObject"
+    }
+  ],
+  "secondaryContent": [
+    {
+      "bindingId": "metadataGraph.object.secondary",
+      "surfaceBindingId": "metadataSet.graph",
+      "targetKind": "metadataObject",
+      "primitive": "SecondaryContentSection",
+      "sections": [
+        "summary",
+        "columns",
+        "keys",
+        "blockingIssues"
+      ]
+    },
+    {
+      "bindingId": "metadataGraph.area.secondary",
+      "surfaceBindingId": "metadataSet.graph",
+      "targetKind": "schemaNamespace",
+      "primitive": "SecondaryContentSection",
+      "sections": [
+        "summary",
+        "membership",
+        "arrange"
+      ]
+    },
+    {
+      "bindingId": "metadataGraph.relationship.secondary",
+      "surfaceBindingId": "metadataSet.graph",
+      "targetKind": "relationship",
+      "primitive": "SecondaryContentSection",
+      "sections": [
+        "fields",
+        "deleteCommand"
+      ]
+    },
+    {
+      "bindingId": "relationshipGraph.edge.secondary",
+      "surfaceBindingId": "schema.graph",
+      "targetKind": "graphEdge",
+      "primitive": "SecondaryContentSection",
+      "sections": [
+        "relationshipDetails",
+        "validation"
+      ]
+    },
+    {
+      "bindingId": "sqlObject.blockingIssue.secondary",
+      "surfaceBindingId": "sqlObject.code",
+      "targetKind": "blockingIssue",
+      "primitive": "SecondaryContentSection",
+      "sections": [
+        "message",
+        "focusAction"
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "bindingId": "connectionProfile.operation.dialog",
+      "primitive": "OperationDialog",
+      "commands": [
+        "testConnectionProfile",
+        "connectConnectionProfile",
+        "disconnectConnectionProfile"
+      ]
+    },
+    {
+      "bindingId": "metadata.operation.dialog",
+      "primitive": "OperationDialog",
+      "commands": [
+        "importMetadata",
+        "refreshMetadata"
+      ]
+    },
+    {
+      "bindingId": "virtualDatabase.operation.dialog",
+      "primitive": "OperationDialog",
+      "commands": [
+        "compileVirtualDatabase",
+        "publishVirtualDatabase"
+      ]
+    },
+    {
+      "bindingId": "delete.confirm.dialog",
+      "primitive": "Dialog",
+      "commands": [
+        "deleteConnectionProfile",
+        "deleteMetadataSet",
+        "deleteSchemaNamespace",
+        "deleteVirtualDatabase",
+        "deleteSchema",
+        "deleteSqlObject",
+        "deleteSavedState"
+      ]
+    }
+  ]
+}

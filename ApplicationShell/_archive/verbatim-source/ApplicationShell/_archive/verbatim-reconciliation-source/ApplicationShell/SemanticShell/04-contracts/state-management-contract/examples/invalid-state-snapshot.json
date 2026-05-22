@@ -1,0 +1,17 @@
+{
+  "activeActivityId": "activity.modeling",
+  "layout": {
+    "panelOpen": true,
+    "secondarySideBarOpen": false
+  },
+  "panel": {
+    "open": true
+  },
+  "overlays": [
+    {
+      "overlayId": "bad-overlay",
+      "kind": "unknown",
+      "props": {}
+    }
+  ]
+}

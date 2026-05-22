@@ -1,0 +1,21 @@
+flowchart TD
+  User[User types SQL] --> Local[Local completion source]
+  User --> Debounce[Debounced backend request]
+
+  Local --> Alias[Alias extraction]
+  Local --> Namespace[SQLNamespace lookup]
+  Local --> Snippets[Snippets]
+
+  Debounce --> Backend[Calcite/JET editor service]
+  Backend --> Validate[Calcite validation]
+  Backend --> Resolve[Resolved objects]
+  Backend --> Entity[Jena/entity enrichment]
+
+  Alias --> Merge[Merge/rank completion sections]
+  Namespace --> Merge
+  Snippets --> Merge
+  Resolve --> Merge
+  Entity --> Merge
+
+  Merge --> Popup[CodeMirror completion popup]
+  Validate --> Diagnostics[CodeMirror diagnostics]

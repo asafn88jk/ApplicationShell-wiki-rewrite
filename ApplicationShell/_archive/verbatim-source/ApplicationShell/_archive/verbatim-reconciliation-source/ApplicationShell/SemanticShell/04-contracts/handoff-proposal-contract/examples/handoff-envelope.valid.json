@@ -1,0 +1,50 @@
+{
+  "contract": {
+    "contractVersion": "semantic-shell.handoff-contract.v1",
+    "id": "summarize-selection",
+    "title": "Summarize selection",
+    "triggerCommandId": "handoff.summarize",
+    "allowedSelectionKinds": [
+      "graph-node",
+      "table-row"
+    ],
+    "inputKind": "selection-envelope",
+    "outputKind": "change-group",
+    "providerCapability": "summary.propose",
+    "reviewSurfaceHostIds": [
+      "form-details",
+      "table"
+    ],
+    "previewCommandId": "handoff.preview",
+    "applyCommandId": "handoff.apply",
+    "discardCommandId": "handoff.discard"
+  },
+  "proposal": {
+    "contractVersion": "semantic-shell.handoff-proposal.v1",
+    "operation": {
+      "id": "operation-1",
+      "handoffId": "summarize-selection",
+      "status": "succeeded",
+      "message": "Proposal ready",
+      "phase": "review",
+      "canCancel": false
+    },
+    "changeGroup": {
+      "id": "change-group-1",
+      "handoffOperationId": "operation-1",
+      "handoffId": "summarize-selection",
+      "title": "Selection summary update",
+      "summary": "One proposed update is ready for review.",
+      "outputKind": "change-group",
+      "status": "pending",
+      "payload": {
+        "items": [
+          {
+            "path": "/summary",
+            "value": "Updated summary"
+          }
+        ]
+      }
+    }
+  }
+}

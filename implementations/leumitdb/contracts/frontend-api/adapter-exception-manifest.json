@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "policy": "Remaining frontend API adapter DTO shadows must be explicit until adapters import generated contract DTOs. Additions fail contracts:check unless listed here with a removal condition.",
+  "scanRoots": [
+    "frontend/src/clients/leumitdb/api"
+  ],
+  "exceptions": []
+}

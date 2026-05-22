@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/l0-relationships/l0-relationship.schema.json",
+  "title": "LeumitDbL0Relationship",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "sourceObjectId",
+    "targetObjectId",
+    "columnPairs",
+    "cardinality"
+  ],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "kind": { "type": "string", "const": "FOREIGN_KEY" },
+    "sourceObjectId": { "type": "string", "format": "uuid", "description": "Referencing/child table or view object id." },
+    "targetObjectId": { "type": "string", "format": "uuid", "description": "Referenced/parent table or view object id." },
+    "columnPairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/columnPair" }
+    },
+    "cardinality": {
+      "type": "string",
+      "enum": ["ONE_TO_ONE", "ONE_TO_MANY", "MANY_TO_ONE", "MANY_TO_MANY"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "valid", "invalid"]
+    }
+  },
+  "$defs": {
+    "columnPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordinal", "sourceColumnId", "targetColumnId"],
+      "properties": {
+        "ordinal": { "type": "integer", "minimum": 1 },
+        "sourceColumnId": { "type": "string", "format": "uuid", "description": "Column id on the referencing/child side." },
+        "targetColumnId": { "type": "string", "format": "uuid", "description": "Column id on the referenced/parent side." }
+      }
+    }
+  }
+}

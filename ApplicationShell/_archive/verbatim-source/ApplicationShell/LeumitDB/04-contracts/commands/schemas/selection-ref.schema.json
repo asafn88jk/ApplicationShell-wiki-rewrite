@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/commands/selection-ref.schema.json",
+  "title": "LeumitDBSelectionReference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activityId",
+    "nodeKind",
+    "nodeId"
+  ],
+  "properties": {
+    "activityId": {
+      "type": "string",
+      "enum": [
+        "connections.activity",
+        "metadataCatalog.activity",
+        "virtualDatabases.activity",
+        "functionPacks.activity",
+        "management.activity"
+      ]
+    },
+    "nodeKind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "surfaceId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fieldId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

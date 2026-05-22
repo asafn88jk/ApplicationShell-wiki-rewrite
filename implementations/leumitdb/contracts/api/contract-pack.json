@@ -1,0 +1,21 @@
+{
+  "id": "contracts.leumitdb.api",
+  "kind": "api-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane A - Contract Kernel Foundation",
+  "sourceFiles": [
+    "contracts/api/README.md",
+    "backend/src/main/java/com/leumitdb/api/README.md",
+    "backend/src/test/java/com/leumitdb/api/GeneratedDtoBoundaryTest.java",
+    "backend/src/test/java/com/leumitdb/api/catalog/MetadataCatalogApiTest.java",
+    "backend/src/test/java/com/leumitdb/api/connections/ConnectionsApiAdapterTest.java",
+    "backend/src/test/java/com/leumitdb/vdb/VirtualDatabaseApiTest.java"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "mvn -f backend/pom.xml test verifies active backend API adapters and controllers.",
+    "node tools/contract-kernel/validate-frontend-api-adapter-exceptions.mjs prevents frontend DTO shadows for generated API symbols.",
+    "node tools/contract-kernel/validate-contract-packs.mjs validates this pack manifest, listed source files, evidence file, generated target roots, and JSON schema examples when kind includes json-schema."
+  ],
+  "evidenceFile": "docs/reports/contracts/api-evidence.md"
+}

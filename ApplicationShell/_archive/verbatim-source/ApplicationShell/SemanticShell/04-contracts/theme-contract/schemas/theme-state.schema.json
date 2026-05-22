@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/semantic-shell/contracts/theme/theme-state.schema.json",
+  "title": "ThemeState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["colorMode", "resolvedColorMode", "density"],
+  "properties": {
+    "colorMode": { "type": "string", "enum": ["light", "dark", "system"] },
+    "resolvedColorMode": { "type": "string", "enum": ["light", "dark"] },
+    "density": { "type": "string", "enum": ["regular", "compact"] }
+  }
+}

@@ -1,0 +1,103 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --shell-bg: #101316; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface: #171b20; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface-muted: #12161a; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface-raised: #222830; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface-recessed: #111519; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-topbar-bg: #1b2026; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-border: #2a3037; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-border-strong: #3b424b; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-text: #e6e8eb; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-muted: #88919d; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-focus: #74b4ff; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-primary: #2867ad; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-primary-border: #2d74c4; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-primary-muted: #214d7c; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-primary-foreground: #f4f8ff; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-primary-soft: rgb(36 103 171 / 20%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-primary-glow: rgba(45, 108, 223, 0.16); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-info: #9dccff; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-selection: #253241; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-success: #41b883; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-success-border: rgb(80 190 120 / 45%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-success-bg: rgb(43 150 87 / 16%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-success-fg: #9be6b4; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger: #6d2424; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger-border: #8c3333; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger-border-soft: rgb(255 128 128 / 36%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger-bg: #361919; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger-bg-soft: rgb(109 36 36 / 28%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger-foreground: #fff2f2; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-danger-foreground-muted: #ffd7d7; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-warning: #fbbf24; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-warning-border: #805d1d; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-warning-foreground: #ffd58f; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-overlay: rgb(0 0 0 / 45%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-shadow: rgb(0 0 0 / 35%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-shadow-soft: rgba(0, 0, 0, 0.25); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-glass: rgb(17 21 25 / 82%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-subtle-overlay: rgb(255 255 255 / 1.5%); /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --background: var(--shell-bg);
+  --foreground: var(--shell-text);
+  --muted: var(--shell-surface-muted);
+  --muted-foreground: var(--shell-muted);
+  --border: var(--shell-border);
+  --input: var(--shell-border-strong);
+  --ring: var(--shell-focus);
+  --primary: var(--shell-primary);
+  --primary-foreground: var(--shell-primary-foreground);
+  --secondary: var(--shell-surface-muted);
+  --secondary-foreground: var(--shell-text);
+  --destructive: var(--shell-danger);
+  --destructive-foreground: var(--shell-danger-foreground);
+  --accent: var(--shell-focus);
+  --accent-foreground: var(--shell-text);
+  --panel: var(--shell-surface);
+  --panel-foreground: var(--shell-text);
+  --surface: var(--shell-surface);
+  --surface-foreground: var(--shell-text);
+  --selection: var(--shell-selection);
+  --selection-foreground: var(--shell-text);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --shell-bg: #f5f7fa; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface: #ffffff; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface-muted: #eef2f6; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface-raised: #ffffff; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-surface-recessed: #eef2f6; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-topbar-bg: #ffffff; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-border: #d8dee7; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-border-strong: #bbc5d2; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-text: #17202b; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-muted: #5e6b7a; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-focus: #1f6fbd; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+  --shell-selection: #dbeafe; /* shell-policy-allow THEME-003 owner=platform expires=2099-12-31 reason=central-token */
+}
+
+[data-accent='blue'] {
+  --shell-focus: var(--shell-primary-border);
+}
+
+[data-accent='green'] {
+  --shell-focus: var(--shell-success);
+}
+
+[data-accent='amber'] {
+  --shell-focus: var(--shell-warning);
+}
+
+[data-accent='red'] {
+  --shell-focus: var(--shell-danger-border);
+}
+
+[data-accent='neutral'] {
+  --shell-focus: var(--shell-border-strong);
+}
+
+[data-high-contrast-borders='true'] {
+  --shell-border: var(--shell-border-strong);
+}

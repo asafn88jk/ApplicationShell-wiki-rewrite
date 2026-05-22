@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph IBM_i[IBM i]
+    QSYS[QSYS object space]
+    QSYS2[QSYS2 SQL services/catalog]
+    DDS[DDS/QDBRTVFD facts]
+    JT[JT400/JDBC observations]
+  end
+
+  subgraph JETv3[JETv3]
+    L0[L0MetadataSnapshot imported truth]
+    L1[L1ProjectionDefinition authored truth]
+    L2[L2 materialized/query convenience]
+    OUT[Emitted artifacts: Calcite/Jena/Graph/UI]
+  end
+
+  QSYS --> L0
+  QSYS2 --> L0
+  DDS --> L0
+  JT --> L0
+  L0 --> L1
+  L1 --> L2
+  L1 --> OUT
+  L2 --> OUT

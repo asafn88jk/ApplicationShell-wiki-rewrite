@@ -1,0 +1,10 @@
+{
+  "id": "evt-001",
+  "type": "toast.requested",
+  "timestamp": "2026-05-18T12:00:00Z",
+  "source": "semantic-shell.command-runtime",
+  "payload": {
+    "message": "Command completed.",
+    "tone": "success"
+  }
+}

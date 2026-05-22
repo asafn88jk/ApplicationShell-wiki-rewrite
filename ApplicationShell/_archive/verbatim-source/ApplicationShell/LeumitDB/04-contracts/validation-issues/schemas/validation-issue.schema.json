@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/validation-issues/validation-issue.schema.json",
+  "title": "LeumitDBValidationIssue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "severity",
+    "code",
+    "message"
+  ],
+  "properties": {
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^leumitdb\\.[A-Za-z0-9_.-]+$"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "$ref": "./validation-target.schema.json"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "product-rule",
+        "jena-shacl",
+        "command-runtime",
+        "backend-dependency"
+      ]
+    },
+    "proposalId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

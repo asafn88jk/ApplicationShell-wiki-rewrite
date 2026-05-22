@@ -1,0 +1,32 @@
+{
+  "library": "ASAFN881",
+  "file": {
+    "systemName": "LAYOMN",
+    "objectType": "LF",
+    "recordFormatName": "LAYOMN#P",
+    "formatLevelIdentifier": "example",
+    "basedOnFiles": [
+      "LAYOMN#P"
+    ],
+    "keyedAccessPath": true,
+    "members": [
+      "LAYOMN#X1"
+    ]
+  },
+  "fields": [
+    {
+      "systemName": "LYODAT",
+      "text": "Sampling date",
+      "nativeType": "AS400Bin4",
+      "sqlType": "DECIMAL_OR_INTEGER_POLICY",
+      "key": true
+    },
+    {
+      "systemName": "LYOTIM",
+      "text": "Sampling time",
+      "nativeType": "AS400Bin4",
+      "sqlType": "DECIMAL_OR_INTEGER_POLICY",
+      "key": true
+    }
+  ]
+}

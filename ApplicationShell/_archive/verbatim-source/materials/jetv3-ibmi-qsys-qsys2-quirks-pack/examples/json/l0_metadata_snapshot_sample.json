@@ -1,0 +1,118 @@
+{
+  "snapshotId": "l0-snapshot-sample-001",
+  "systemId": "ibmi-dev",
+  "observedAt": "2026-05-15T00:00:00Z",
+  "connectionProfile": {
+    "naming": "system",
+    "libraries": "ARLIB,COMMONLIB",
+    "defaultSchema": null,
+    "jt400PropertiesCaptured": {
+      "extended metadata": "true",
+      "metadata source": "1",
+      "date format": "iso",
+      "time format": "iso"
+    }
+  },
+  "serviceCapabilitiesRef": "qsys2-services-20260515-001",
+  "files": [
+    {
+      "identity": {
+        "systemLibrary": "ARLIB",
+        "systemFile": "CUSTMAST",
+        "sqlSchema": "ARLIB",
+        "sqlTable": "CUSTOMER_MASTER",
+        "recordFormat": "CUSTMASTR"
+      },
+      "classification": {
+        "objectType": "*FILE",
+        "fileKind": "PHYSICAL_FILE",
+        "sourcePhysicalFile": false,
+        "multiMember": false
+      },
+      "provenance": [
+        {
+          "surface": "QSYS2.SYSTABLES",
+          "authority": "catalog_supplement"
+        },
+        {
+          "surface": "QSYS2.SYSFILES",
+          "authority": "native_file_supplement"
+        },
+        {
+          "surface": "QDBRTVFD",
+          "authority": "canonical_record_format"
+        }
+      ],
+      "fields": [
+        {
+          "ordinal": 1,
+          "systemName": "CUSTNO",
+          "sqlName": "CUSTOMER_NUMBER",
+          "dds": {
+            "type": "S",
+            "length": 9,
+            "scale": 0
+          },
+          "sql": {
+            "type": "NUMERIC",
+            "precision": 9,
+            "scale": 0
+          },
+          "jt400": {
+            "converterType": "AS400ZonedDecimal"
+          },
+          "nullable": false,
+          "ccsid": null,
+          "provenance": {
+            "primary": "QDBRTVFD",
+            "supplemental": [
+              "QSYS2.SYSCOLUMNS2"
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "systemName": "CUSTNAM",
+          "sqlName": "CUSTOMER_NAME",
+          "dds": {
+            "type": "A",
+            "length": 40
+          },
+          "sql": {
+            "type": "CHAR",
+            "length": 40
+          },
+          "jt400": {
+            "converterType": "AS400Text"
+          },
+          "nullable": false,
+          "ccsid": 424,
+          "text": {
+            "bidiSensitive": true,
+            "rawBytesSampleAvailable": true
+          },
+          "provenance": {
+            "primary": "QDBRTVFD",
+            "supplemental": [
+              "QSYS2.SYSCOLUMNS2"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "relationshipProposals": [
+    {
+      "id": "relprop-order-customer",
+      "status": "proposed",
+      "from": "ARLIB/ORDERS.CUSTNO",
+      "to": "ARLIB/CUSTMAST.CUSTNO",
+      "confidence": 0.72,
+      "evidence": [
+        "name_match",
+        "logical_file_key_match",
+        "sample_referential_integrity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "documentVersion": 4,
+  "requestId": "req-1",
+  "from": 7,
+  "options": [
+    {
+      "label": "count",
+      "kind": "function",
+      "source": "calcite"
+    }
+  ]
+}

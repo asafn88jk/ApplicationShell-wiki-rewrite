@@ -1,0 +1,47 @@
+{
+  "activityId": "virtualDatabases.activity",
+  "node": {
+    "id": "vdb:claims-v1",
+    "kind": "virtualDatabase",
+    "label": "Claims V1",
+    "surfaceBindingId": "virtualDatabase.form",
+    "children": [
+      {
+        "id": "l1:claims-v1:claims",
+        "kind": "l1Object",
+        "label": "CLAIMS",
+        "surfaceBindingId": "l1Object.fieldsTable",
+        "children": []
+      },
+      {
+        "id": "l1:claims-v1:members",
+        "kind": "l1Object",
+        "label": "MEMBERS",
+        "surfaceBindingId": "l1Object.fieldsTable",
+        "children": []
+      },
+      {
+        "id": "vdbSchema:claims-v1:billing",
+        "kind": "vdbSchemaNamespace",
+        "label": "BILLING",
+        "surfaceBindingId": "vdbSchemaNamespace.objectsTable",
+        "children": [
+          {
+            "id": "l2:claims-v1:billing.claims_enriched",
+            "kind": "l2Object",
+            "label": "CLAIMS_ENRICHED",
+            "surfaceBindingId": "l2Object.fieldsTable",
+            "children": []
+          },
+          {
+            "id": "l3:claims-v1:billing.claim_summary",
+            "kind": "l3SavedQuery",
+            "label": "CLAIM_SUMMARY",
+            "surfaceBindingId": "l3SavedQuery.sql",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

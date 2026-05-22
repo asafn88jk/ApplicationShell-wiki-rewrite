@@ -1,0 +1,36 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix lmodel: <https://appshell.local/leumitdb/model#> .
+@prefix lrule: <https://appshell.local/leumitdb/rule#> .
+
+lrule:RelationshipShape
+    a sh:NodeShape ;
+    sh:targetClass lmodel:Relationship ;
+    sh:property [
+        sh:path lmodel:fromObject ;
+        sh:minCount 1 ;
+        sh:class lmodel:SqlObject ;
+        sh:severity sh:Violation ;
+        sh:message "Relationship requires a source SQL object." ;
+        lrule:issueCode "leumitdb.validation.relationship.fromObjectRequired" ;
+        lrule:targetKind "graphEdge" ;
+        lrule:activityId "virtualDatabases.activity"
+    ] ;
+    sh:property [
+        sh:path lmodel:toObject ;
+        sh:minCount 1 ;
+        sh:class lmodel:SqlObject ;
+        sh:severity sh:Violation ;
+        sh:message "Relationship requires a target SQL object." ;
+        lrule:issueCode "leumitdb.validation.relationship.toObjectRequired" ;
+        lrule:targetKind "graphEdge" ;
+        lrule:activityId "virtualDatabases.activity"
+    ] ;
+    sh:property [
+        sh:path lmodel:fieldPair ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Relationship requires at least one field pair." ;
+        lrule:issueCode "leumitdb.validation.relationship.fieldPairRequired" ;
+        lrule:targetKind "graphHandle" ;
+        lrule:activityId "virtualDatabases.activity"
+    ] .

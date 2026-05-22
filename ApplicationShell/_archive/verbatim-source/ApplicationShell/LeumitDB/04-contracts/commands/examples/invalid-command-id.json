@@ -1,0 +1,7 @@
+{
+  "commandId": "importIbmiMetadata",
+  "source": "metadataCatalog.toolbar",
+  "payload": {
+    "metadataSetId": "metadata-set-claims"
+  }
+}

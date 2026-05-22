@@ -1,0 +1,12 @@
+actions:
+  - id: save-current-state
+    requiresSavedStateId: false
+  - id: list-saved-states
+    requiresSavedStateId: false
+  - id: restore-saved-state
+    requiresSavedStateId: true
+  - id: delete-saved-state
+    requiresSavedStateId: true
+manualRecoveryRule: Manual save and restore is the current recovery mechanism.
+openDecisions:
+  - Captured restorable content beyond saved state metadata is not specified in the current SemanticShell contract.

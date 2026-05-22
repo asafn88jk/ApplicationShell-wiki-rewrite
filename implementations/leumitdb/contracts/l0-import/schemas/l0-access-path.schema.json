@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-access-path.schema.json",
+  "title": "L0AccessPath",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["accessPathId", "relationId", "name", "unique", "keyColumns"],
+  "properties": {
+    "accessPathId": { "$ref": "#/$defs/nonEmptyString" },
+    "relationId": { "$ref": "#/$defs/nonEmptyString" },
+    "name": { "$ref": "#/$defs/sqlIdentifier" },
+    "unique": { "type": "boolean" },
+    "keyColumns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/keyColumn" }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "sqlIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_$#@]*$"
+    },
+    "keyColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columnName", "ordinal", "direction"],
+      "properties": {
+        "columnName": { "$ref": "#/$defs/sqlIdentifier" },
+        "ordinal": { "type": "integer", "minimum": 1 },
+        "direction": { "type": "string", "enum": ["ASC", "DESC"] }
+      }
+    }
+  }
+}

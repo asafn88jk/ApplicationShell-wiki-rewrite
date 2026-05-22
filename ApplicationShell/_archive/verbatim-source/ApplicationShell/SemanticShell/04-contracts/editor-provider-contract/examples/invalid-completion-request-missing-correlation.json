@@ -1,0 +1,11 @@
+{
+  "documentId": "doc-1",
+  "documentVersion": 4,
+  "profileId": "sql-default",
+  "providerId": "sql-completion",
+  "cursorOffset": 12,
+  "text": "select * from claims",
+  "context": {
+    "dialect": "postgres"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation-overlay-contract/schemas/operation-overlay-state.schema.json",
+  "title": "OperationOverlayState",
+  "type": "object",
+  "required": [
+    "operationId",
+    "commandId",
+    "activityId",
+    "title",
+    "running",
+    "closePolicy",
+    "logs",
+    "allowedElements",
+    "actions"
+  ],
+  "properties": {
+    "operationId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Operation id."
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Command id."
+    },
+    "activityId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Activity id."
+    },
+    "primarySelection": {
+      "description": "Primary selection captured when operation started."
+    },
+    "secondarySelection": {
+      "description": "Secondary selection captured when operation started."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Operation title."
+    },
+    "description": {
+      "type": "string"
+    },
+    "running": {
+      "type": "boolean"
+    },
+    "closePolicy": {
+      "type": "string",
+      "enum": [
+        "blocked-while-running",
+        "allow-background"
+      ]
+    },
+    "progress": {
+      "$ref": "operation-progress.schema.json"
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "$ref": "operation-log-entry.schema.json"
+      }
+    },
+    "errorMessage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result": {
+      "$ref": "../../command-validation-contract/schemas/command-result.schema.json"
+    },
+    "allowedElements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "description",
+          "progress",
+          "output-log",
+          "error-message",
+          "actions"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "operation-dialog-action.schema.json"
+      }
+    },
+    "successAutoClose": {
+      "type": "object",
+      "required": [
+        "delayMs"
+      ],
+      "properties": {
+        "delayMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

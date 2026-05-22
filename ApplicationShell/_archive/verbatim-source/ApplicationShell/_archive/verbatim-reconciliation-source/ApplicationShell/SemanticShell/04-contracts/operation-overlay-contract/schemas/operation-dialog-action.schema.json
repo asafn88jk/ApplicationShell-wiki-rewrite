@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation-overlay-contract/schemas/operation-dialog-action.schema.json",
+  "title": "OperationDialogAction",
+  "type": "object",
+  "required": [
+    "id",
+    "label"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Action id."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Button label."
+    },
+    "variant": {
+      "type": "string",
+      "enum": [
+        "default",
+        "secondary",
+        "destructive",
+        "outline"
+      ]
+    },
+    "enabledWhen": {
+      "type": "string",
+      "enum": [
+        "running",
+        "succeeded",
+        "failed",
+        "terminal"
+      ]
+    },
+    "commandId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional command id to invoke for this action."
+    }
+  },
+  "additionalProperties": false
+}

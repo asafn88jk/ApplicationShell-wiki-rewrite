@@ -1,0 +1,39 @@
+package {{packageName}}.semanticshell.editor;
+
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import {{packageName}}.semanticshell.editor.EditorDiagnosticsService.EditorDiagnosticsRequest;
+import {{packageName}}.semanticshell.editor.EditorDiagnosticsService.EditorDiagnosticsResponse;
+import {{packageName}}.semanticshell.editor.EditorDiagnosticsService.EditorProviderPrincipal;
+
+@RestController
+public class EditorDiagnosticsController {
+    private final EditorDiagnosticsService diagnosticsService;
+    private final EditorProviderPrincipalResolver principalResolver;
+
+    public EditorDiagnosticsController(EditorDiagnosticsService diagnosticsService, EditorProviderPrincipalResolver principalResolver) {
+        this.diagnosticsService = diagnosticsService;
+        this.principalResolver = principalResolver;
+    }
+
+    @PostMapping("/api/semantic-shell/editor/diagnostics/{providerId}")
+    public EditorDiagnosticsResponse diagnostics(@PathVariable String providerId, @RequestBody EditorDiagnosticsRequest request) {
+        EditorDiagnosticsRequest routedRequest = request.withProviderId(providerId);
+        EditorProviderPrincipal principal = principal();
+        if (!principal.canReadProvider(providerId)) {
+            return EditorDiagnosticsResponse.unavailable(routedRequest, "provider-unavailable-or-unauthorized");
+        }
+        return diagnosticsService.diagnostics(routedRequest, principal);
+    }
+
+    private EditorProviderPrincipal principal() {
+        return principalResolver.currentPrincipal();
+    }
+
+    public interface EditorProviderPrincipalResolver {
+        EditorProviderPrincipal currentPrincipal();
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "virtualDatabaseId": "claims-vdb",
+  "connectionProfileName": "prod-readonly",
+  "serialization": "protobuf",
+  "authentication": "BASIC",
+  "clientProperties": {
+    "leumitdbUser": "analytics-reader",
+    "leumitdbPasswordRef": "secret://leumitdb/analytics-reader",
+    "clientApplication": "avatica-jdbc"
+  }
+}

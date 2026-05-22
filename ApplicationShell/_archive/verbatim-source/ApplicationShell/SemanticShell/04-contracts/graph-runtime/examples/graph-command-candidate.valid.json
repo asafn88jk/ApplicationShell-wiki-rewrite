@@ -1,0 +1,8 @@
+{
+  "candidateId": "candidate-001",
+  "surfaceId": "semantic.database.graph",
+  "commandId": "semantic.database.relationship.add",
+  "gesture": "connect",
+  "target": { "kind": "graphHandle", "id": "table.APP.CUSTOMER.column.ID" },
+  "payload": { "sourceId": "table.APP.CUSTOMER.column.ID", "targetId": "table.APP.ORDER.column.CUSTOMER_ID" }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "contracts.leumitdb.frontend-shell",
+  "kind": "shell-guardrail-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane F - Frontend Generated Shell Contracts",
+  "sourceFiles": [
+    "contracts/frontend-shell/rules/frontend-shell-guardrails.md",
+    "frontend/src/shell/operation-dialog-boundary.test.ts",
+    "frontend/src/shell/ui-import-boundary.test.ts",
+    "frontend/src/shell/shell-layout.test.tsx",
+    "frontend/src/shell/components/Panel.test.tsx",
+    "frontend/src/shell/components/OperationDialog.test.tsx"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "node tools/policy-check/run.mjs enforces shell policy checks over frontend sources.",
+    "uvx semgrep --config .semgrep.yml enforces no forbidden frontend shell patterns.",
+    "depcruise frontend/src --config .dependency-cruiser.cjs enforces frontend architecture boundaries.",
+    "node tools/semantic-shell-guard/run.mjs enforces semantic shell static guardrails.",
+    "pnpm --filter @leumitdb/frontend test verifies shell interaction surfaces."
+  ],
+  "evidenceFile": "docs/reports/contracts/frontend-style-evidence.md"
+}

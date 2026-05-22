@@ -1,0 +1,14 @@
+flowchart TD
+  A[IBM i libraries / QSYS objects] --> B[QSYS2 discovery]
+  A --> C[QDBRTVFD / DDS record facts]
+  A --> D[JT400 record / JDBC adapter]
+  B --> E[L0 fact staging]
+  C --> E
+  D --> E
+  E --> F[L0 reconciler]
+  F --> G[L0MetadataSnapshot]
+  G --> H[L1 proposal engine]
+  H --> I[L1ProjectionDefinition authored truth]
+  I --> J[Calcite schema/model]
+  I --> K[Jena facts + validation]
+  I --> L[Frontend read models]

@@ -1,0 +1,9 @@
+{
+  "adapterId": "semantic.graph.command.client",
+  "commandId": "semantic.graph.command.dispatch",
+  "requestModelId": "semantic-shell.graph-command-candidate",
+  "resultModelId": "semantic-shell.command-result",
+  "correlationRequired": true,
+  "abortSupported": true,
+  "errorCodes": ["transport.unavailable", "request.cancelled", "validation.rejected", "backend.diagnostic"]
+}

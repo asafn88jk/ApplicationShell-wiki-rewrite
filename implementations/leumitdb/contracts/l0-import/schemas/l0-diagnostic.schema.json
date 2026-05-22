@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-diagnostic.schema.json",
+  "title": "L0Diagnostic",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["diagnosticId", "severity", "code", "message", "source", "retryable"],
+  "properties": {
+    "diagnosticId": { "$ref": "#/$defs/nonEmptyString" },
+    "severity": { "type": "string", "enum": ["info", "warning", "error"] },
+    "code": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Z0-9_]+$" },
+    "message": { "type": "string", "minLength": 1, "maxLength": 4096 },
+    "source": { "type": "string", "enum": ["QSYS2", "JDBC_DATABASE_METADATA", "JT400_DIAGNOSTIC", "CONTRACT_VALIDATION"] },
+    "retryable": { "type": "boolean" },
+    "sqlState": { "type": "string", "minLength": 5, "maxLength": 5 },
+    "vendorCode": { "type": "integer" },
+    "target": { "$ref": "#/$defs/diagnosticTarget" },
+    "boundedDetail": { "type": "string", "maxLength": 8192 }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "sqlIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_$#@]*$"
+    },
+    "diagnosticTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaName": { "$ref": "#/$defs/sqlIdentifier" },
+        "relationName": { "$ref": "#/$defs/sqlIdentifier" },
+        "columnName": { "$ref": "#/$defs/sqlIdentifier" }
+      }
+    }
+  }
+}

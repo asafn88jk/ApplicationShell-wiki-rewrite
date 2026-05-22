@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-handoff-request.schema.json",
+  "title": "leumitdb-handoff-request",
+  "description": "LeumitDB handoff request created by startHandoff.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handoffOperationId",
+    "handoffId",
+    "primarySelection",
+    "providerRequest"
+  ],
+  "properties": {
+    "handoffOperationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoffId": {
+      "enum": [
+        "leumitdb.propose-from-evidence",
+        "leumitdb.propose-virtual-database-change",
+        "leumitdb.propose-metadata-catalog-change"
+      ]
+    },
+    "primarySelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activityId",
+        "nodeKind",
+        "nodeId"
+      ],
+      "properties": {
+        "activityId": {
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "nodeKind": {
+          "enum": [
+            "connectionProfile",
+            "metadataSet",
+            "schemaNamespace",
+            "importedTable",
+            "importedView",
+            "virtualDatabase",
+            "schema",
+            "sqlObject",
+            "serverInstance",
+            "functionPack",
+            "functionSourceFile",
+            "savedState"
+          ]
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "secondarySelection": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "providerRequest": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

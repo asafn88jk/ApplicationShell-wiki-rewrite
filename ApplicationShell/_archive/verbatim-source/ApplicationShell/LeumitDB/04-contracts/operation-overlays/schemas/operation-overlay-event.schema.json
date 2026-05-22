@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/operation-overlays/operation-overlay-event.schema.json",
+  "title": "LeumitDBOperationOverlayEvent",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "state"
+      ],
+      "properties": {
+        "type": {
+          "const": "operation.started"
+        },
+        "state": {
+          "$ref": "./operation-overlay-state.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "operationId",
+        "progress"
+      ],
+      "properties": {
+        "type": {
+          "const": "operation.progress"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "progress": {
+          "$ref": "./operation-progress.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "operationId",
+        "entry"
+      ],
+      "properties": {
+        "type": {
+          "const": "operation.log"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry": {
+          "$ref": "./operation-log-entry.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "operationId",
+        "result"
+      ],
+      "properties": {
+        "type": {
+          "const": "operation.succeeded"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "$ref": "../../commands/schemas/command-result.schema.json"
+        },
+        "finalLog": {
+          "type": "string",
+          "not": {
+            "pattern": "(?i)(password|pwd)\\s*[:=]"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "operationId",
+        "errorMessage"
+      ],
+      "properties": {
+        "type": {
+          "const": "operation.failed"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "errorMessage": {
+          "type": "string"
+        },
+        "finalLog": {
+          "type": "string",
+          "not": {
+            "pattern": "(?i)(password|pwd)\\s*[:=]"
+          }
+        }
+      }
+    }
+  ]
+}

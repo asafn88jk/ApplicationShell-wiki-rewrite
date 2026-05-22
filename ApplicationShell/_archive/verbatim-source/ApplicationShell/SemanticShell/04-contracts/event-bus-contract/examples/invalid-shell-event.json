@@ -1,0 +1,9 @@
+{
+  "id": "evt-002",
+  "type": "toast.requested",
+  "timestamp": "not-a-date",
+  "source": "semantic-shell.command-runtime",
+  "payload": {
+    "tone": "loud"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "contracts.leumitdb.virtual-db-model",
+  "kind": "model-contract-pack",
+  "status": "implemented-scope-boundary",
+  "ownerLane": "Lane C - SQL-visible L0 Contracts",
+  "sourceFiles": [
+    "contracts/virtual-db-model/README.md",
+    "contracts/virtual-db-model/models/active-snapshot-ref.model.jsonc",
+    "contracts/virtual-db-model/models/authored-virtual-database.model.jsonc",
+    "contracts/virtual-db-model/models/connection-profile.model.jsonc",
+    "contracts/virtual-db-model/models/diagnostic-fact.model.jsonc",
+    "contracts/virtual-db-model/models/health-fact.model.jsonc",
+    "contracts/virtual-db-model/models/import-scope.model.jsonc",
+    "contracts/virtual-db-model/models/jdbc-runtime-policy.model.jsonc",
+    "contracts/virtual-db-model/models/l0-import-result.model.jsonc",
+    "contracts/virtual-db-model/models/operation-progress.model.jsonc",
+    "contracts/virtual-db-model/models/validation-issue.model.jsonc",
+    "contracts/virtual-db-model/models/virtual-database-snapshot.model.jsonc",
+    "contracts/virtual-db-model/examples/reference/minimal-authored-virtual-database.jsonc",
+    "contracts/virtual-db-model/examples/reference/minimal-l0-import-result.jsonc",
+    "contracts/virtual-db-model/examples/reference/minimal-virtual-database-snapshot.jsonc"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "Root contracts/packages/** mirrors are forbidden; useful package contracts must live under implementations/leumitdb/contracts/**.",
+    "node tools/contract-kernel/validate-contract-packs.mjs validates this pack manifest, listed source files, evidence file, and generated target roots.",
+    "Future hardening must promote these model-dialect JSONC contracts to JSON Schema packs or generated implementation contracts before claiming runtime enforcement."
+  ],
+  "evidenceFile": "docs/reports/contracts/virtual-db-model-evidence.md"
+}

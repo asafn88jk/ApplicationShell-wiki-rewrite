@@ -1,0 +1,15 @@
+{
+  "objectType": "virtualDatabase",
+  "objectId": "00000000-0000-4000-8000-000000000001",
+  "ownerUserId": "00000000-0000-4000-8000-000000000002",
+  "visibility": "public",
+  "actions": {
+    "list": true,
+    "view": true,
+    "use": true,
+    "clone": true,
+    "edit": false,
+    "delete": false,
+    "publish": false
+  }
+}

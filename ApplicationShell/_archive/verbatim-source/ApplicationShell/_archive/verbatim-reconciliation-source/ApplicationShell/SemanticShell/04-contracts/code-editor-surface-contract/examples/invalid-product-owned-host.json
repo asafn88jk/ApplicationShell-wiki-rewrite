@@ -1,0 +1,10 @@
+{
+  "contractVersion": "semantic-shell.code-editor-binding.v1",
+  "bindingId": "functionSource.code",
+  "surfaceKind": "code",
+  "hostOwner": "contribution",
+  "languageId": "java",
+  "documentIdPath": "/documentId",
+  "textPath": "/sourceText",
+  "commandIds": ["saveFunctionSource"]
+}

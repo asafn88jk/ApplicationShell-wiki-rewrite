@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "saved-state-contract/schemas/saved-state-payload.schema.json",
+  "title": "SavedStatePayload",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Saved state id."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "User-visible saved state title."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp."
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

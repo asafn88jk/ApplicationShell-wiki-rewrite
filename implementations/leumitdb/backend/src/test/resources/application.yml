@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: leumitdb-backend-test
+  main:
+    allow-bean-definition-overriding: true
+
+leumitdb:
+  bootstrap-admin:
+    username: bootstrap-admin
+    password: bootstrap-secret

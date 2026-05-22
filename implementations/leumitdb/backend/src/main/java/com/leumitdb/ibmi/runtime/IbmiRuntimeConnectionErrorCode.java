@@ -1,0 +1,12 @@
+package com.leumitdb.ibmi.runtime;
+
+public enum IbmiRuntimeConnectionErrorCode {
+    LEUMITDB_UNAUTHORIZED,
+    IBMI_PROFILE_NOT_FOUND,
+    IBMI_CONNECTION_UNREACHABLE,
+    IBMI_CONNECTION_TIMEOUT,
+    IBMI_AUTH_FAILED,
+    IBMI_TLS_FAILED,
+    IBMI_VALIDATION_FAILED,
+    LEUMITDB_INTERNAL_ERROR
+}

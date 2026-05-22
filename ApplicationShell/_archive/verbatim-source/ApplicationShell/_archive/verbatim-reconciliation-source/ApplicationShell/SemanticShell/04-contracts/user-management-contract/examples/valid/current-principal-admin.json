@@ -1,0 +1,8 @@
+{
+  "id": "admin-1",
+  "username": "admin",
+  "authenticated": true,
+  "enabled": true,
+  "admin": true,
+  "permissions": ["shell.users.manage"]
+}

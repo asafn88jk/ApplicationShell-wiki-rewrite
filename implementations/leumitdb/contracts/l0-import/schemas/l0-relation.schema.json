@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-relation.schema.json",
+  "title": "L0Relation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["relationId", "schemaName", "name", "kind", "columns"],
+  "properties": {
+    "relationId": { "$ref": "#/$defs/nonEmptyString" },
+    "schemaName": { "$ref": "#/$defs/sqlIdentifier" },
+    "name": { "$ref": "#/$defs/sqlIdentifier" },
+    "kind": { "type": "string", "enum": ["BASE", "DERIVED"] },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "l0-column.schema.json" }
+    },
+    "remarks": { "type": "string", "maxLength": 4096 }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "sqlIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_$#@]*$"
+    }
+  }
+}

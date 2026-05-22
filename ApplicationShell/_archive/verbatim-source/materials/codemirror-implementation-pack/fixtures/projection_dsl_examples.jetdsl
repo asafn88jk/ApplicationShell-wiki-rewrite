@@ -1,0 +1,9 @@
+projection CustomerView from ASAFN881.CUSTOMERS {
+  field id = CUSTOMER_ID
+  field displayName = trim(NAME)
+  field hebrewName = NAME_HE
+  field birthDate = dateParts(BIRTH_YEAR, BIRTH_MONTH, BIRTH_DAY)
+
+  relation orders -> ASAFN881.ORDERS
+    on CUSTOMER_ID = ORDERS.CUSTOMER_ID
+}

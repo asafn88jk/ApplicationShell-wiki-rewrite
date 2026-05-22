@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/ibmi-connection-profiles/CreateConnectionProfileRequest.schema.json",
+  "title": "CreateConnectionProfileRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "host",
+    "defaultSchema",
+    "tlsEnabled",
+    "ibmiUsername",
+    "ibmiPassword"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Profile name unique within the authenticated LeumitDB user."
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1,
+      "description": "IBM i host name or address."
+    },
+    "defaultSchema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tlsEnabled": {
+      "type": "boolean",
+      "description": "false selects IBM i database host server port 8471; true selects 9471."
+    },
+    "ibmiUsername": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ibmiPassword": {
+      "type": "string",
+      "minLength": 1,
+      "writeOnly": true,
+      "description": "Stored encrypted at rest; never returned."
+    }
+  }
+}

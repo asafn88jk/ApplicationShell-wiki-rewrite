@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://application-shell.local/semantic-shell/editor-calcite/calcite-function-catalog.schema.json",
+  "title": "Calcite Function Catalog",
+  "type": "object",
+  "required": ["functions"],
+  "properties": {
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sqlName", "returnSqlType", "argSqlTypes", "origin"],
+        "properties": {
+          "sqlName": { "type": "string" },
+          "className": { "type": "string" },
+          "methodName": { "type": "string" },
+          "argSqlTypes": { "type": "array", "items": { "type": "string" } },
+          "returnSqlType": { "type": "string" },
+          "deterministic": { "type": "boolean" },
+          "origin": { "enum": ["calcite-built-in", "java-classpath", "function-pack"] },
+          "functionPackVersionId": { "type": "string" },
+          "available": { "type": "boolean" },
+          "capabilities": { "type": "array", "items": { "type": "string" } },
+          "doc": { "type": "string" },
+          "snippet": { "type": "string" },
+          "category": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

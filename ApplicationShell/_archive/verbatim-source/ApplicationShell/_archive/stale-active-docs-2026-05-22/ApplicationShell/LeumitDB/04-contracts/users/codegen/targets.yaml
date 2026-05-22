@@ -1,0 +1,19 @@
+version: 0.1.0
+owner: LeumitDB
+sourceSchemas:
+  - ../schemas/UserView.schema.json
+  - ../schemas/LoginRequest.schema.json
+  - ../schemas/LoginResponse.schema.json
+targets:
+  typescript:
+    dtoFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/users/index.ts
+    apiClientFile: ApplicationShell/frontend/src/generated/contracts/leumitdb/users/api.ts
+  java:
+    package: com.applicationshell.generated.leumitdb.users
+    files:
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/users/UserView.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/users/LoginRequest.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/leumitdb/users/LoginResponse.java
+rules:
+  - Never generate passwordHash on API response DTOs.
+  - Keep password fields request-only/write-only.

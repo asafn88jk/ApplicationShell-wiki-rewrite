@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semantic-shell.local/contracts/selection-envelope.schema.json",
+  "title": "SemanticShell selection envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "primarySelection",
+    "cause"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "semantic-shell.selection-envelope.v1"
+    },
+    "primarySelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activityId",
+        "nodeKind",
+        "nodeId"
+      ],
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "nodeKind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "secondarySelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surfaceKind",
+        "bindingId",
+        "targetKind",
+        "targetId"
+      ],
+      "properties": {
+        "surfaceKind": {
+          "enum": [
+            "form-details",
+            "table",
+            "code",
+            "graph"
+          ]
+        },
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "targetKind": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "cause": {
+      "enum": [
+        "explorer",
+        "surface",
+        "command",
+        "restore",
+        "clear-secondary"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

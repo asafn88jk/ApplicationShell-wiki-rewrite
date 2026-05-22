@@ -1,0 +1,49 @@
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Node
+node_modules/
+dist/
+coverage/
+.pnpm-store/
+
+# Java/Maven
+backend/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs/env
+*.log
+.env
+.env.*
+!.env.example
+
+# Environment & Secrets (AIOX)
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Dependencies (AIOX)
+node_modules
+
+# Build & Logs (AIOX)
+build/
+logs/
+
+# IDE & OS (AIOX)
+Thumbs.db
+*.swp
+
+# AIOX Local (AIOX)
+.aiox-core/local/
+.claude/settings.local.json
+.aiox/install-log.txt
+
+# Local orchestration worktrees
+.worktrees/
+
+# Local durable H2 dev database
+backend/data/

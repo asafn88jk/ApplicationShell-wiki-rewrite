@@ -1,0 +1,24 @@
+{
+  "status": "rejected",
+  "message": "Validation failed before compile.",
+  "issues": [
+    {
+      "severity": "error",
+      "code": "leumitdb.validation.missingObject",
+      "message": "SQL object CLAIMS_VIEW references missing imported object BILLING.CLAIMS.",
+      "target": {
+        "kind": "codeRange",
+        "activityId": "virtualDatabases.activity",
+        "objectId": "77777777-7777-4777-8777-777777777777",
+        "range": {
+          "startLine": 12,
+          "startColumn": 8,
+          "endLine": 12,
+          "endColumn": 22
+        }
+      }
+    }
+  ],
+  "changed": [],
+  "toast": "Compile rejected"
+}

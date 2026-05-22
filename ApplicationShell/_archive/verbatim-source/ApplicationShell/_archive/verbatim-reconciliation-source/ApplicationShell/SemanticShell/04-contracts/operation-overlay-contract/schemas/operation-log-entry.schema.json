@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "operation-overlay-contract/schemas/operation-log-entry.schema.json",
+  "title": "OperationLogEntry",
+  "type": "object",
+  "required": [
+    "id",
+    "message"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Log entry id."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional log timestamp."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Visible diagnostic log message."
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "info",
+        "success",
+        "error"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

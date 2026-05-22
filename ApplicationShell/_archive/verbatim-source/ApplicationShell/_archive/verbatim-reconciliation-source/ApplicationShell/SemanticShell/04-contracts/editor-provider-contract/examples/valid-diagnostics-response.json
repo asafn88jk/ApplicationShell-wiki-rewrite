@@ -1,0 +1,8 @@
+{
+  "documentVersion": 7,
+  "requestId": "diag-sql-1-v7-0001",
+  "providerId": "semantic-shell.calcite.diagnostics",
+  "diagnostics": [
+    { "from": 0, "to": 6, "severity": "warning", "message": "Consider selecting explicit columns.", "source": "calcite" }
+  ]
+}

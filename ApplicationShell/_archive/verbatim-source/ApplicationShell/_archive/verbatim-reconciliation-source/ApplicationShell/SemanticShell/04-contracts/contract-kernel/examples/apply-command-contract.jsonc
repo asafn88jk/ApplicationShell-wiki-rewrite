@@ -1,0 +1,25 @@
+{
+  "id": "commands.example.widget.apply",
+  "kind": "command",
+  "commandKind": "apply",
+  "handlerKey": "example.widget.apply",
+  "argsModelId": "commandArgs.example.widget.apply",
+  "resultModelId": "commandResults.example.widget.apply",
+  "accepts": {
+    "draftModelId": "drafts.example.widget",
+    "draftPayload": true,
+    "savedDraftId": true
+  },
+  "validationTargets": [
+    "formField",
+    "modelObject",
+    "panelRow"
+  ],
+  "changedResourceTypes": [
+    "example.widget"
+  ],
+  "snapshotPolicy": "beforeApply",
+  "emits": [
+    "events.example.widget.applied"
+  ]
+}

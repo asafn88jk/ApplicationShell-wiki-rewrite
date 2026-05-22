@@ -1,0 +1,18 @@
+{
+  "activityId": "functionPacks.activity",
+  "node": {
+    "id": "functionPack:claims-functions",
+    "kind": "functionPack",
+    "label": "claims-functions",
+    "surfaceBindingId": "functionPack.form",
+    "children": [
+      {
+        "id": "functionSource:claims-functions:ClaimsFunctions.java",
+        "kind": "functionSourceFile",
+        "label": "ClaimsFunctions.java",
+        "surfaceBindingId": "functionSource.code",
+        "children": []
+      }
+    ]
+  }
+}

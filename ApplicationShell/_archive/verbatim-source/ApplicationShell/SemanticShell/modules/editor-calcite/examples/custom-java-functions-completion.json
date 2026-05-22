@@ -1,0 +1,19 @@
+{
+  "functions": [
+    {
+      "sqlName": "LDB_CLAIM_YEAR",
+      "className": "functions.ClaimsFunctions",
+      "methodName": "claimYear",
+      "returnSqlType": "INTEGER",
+      "argSqlTypes": ["DATE"],
+      "deterministic": true,
+      "origin": "java-classpath",
+      "functionPackVersionId": "00000000-0000-4000-8000-000000000101",
+      "available": true,
+      "capabilities": ["completion"],
+      "doc": "Returns the claim year from a claim date.",
+      "snippet": "LDB_CLAIM_YEAR(${1:claim_date})",
+      "category": "claims"
+    }
+  ]
+}

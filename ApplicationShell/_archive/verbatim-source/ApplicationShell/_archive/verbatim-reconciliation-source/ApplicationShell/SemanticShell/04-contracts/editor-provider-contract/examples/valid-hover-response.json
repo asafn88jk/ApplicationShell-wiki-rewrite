@@ -1,0 +1,6 @@
+{
+  "documentVersion": 7,
+  "requestId": "hover-sql-1-v7-0001",
+  "providerId": "semantic-shell.calcite.hover",
+  "hover": { "from": 14, "to": 20, "content": "Resolved Calcite table CLAIMS.", "source": "calcite" }
+}

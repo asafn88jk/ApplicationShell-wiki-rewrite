@@ -1,0 +1,28 @@
+{
+  "activeActivityId": "activity.modeling",
+  "primarySelection": {
+    "kind": "surface-node",
+    "id": "node-1"
+  },
+  "secondarySelection": null,
+  "layout": {
+    "explorerWidth": 280,
+    "panelHeight": 240,
+    "panelOpen": true,
+    "secondarySideBarOpen": false
+  },
+  "panel": {
+    "open": true,
+    "activeTab": "problems",
+    "focusRequestId": "focus-001"
+  },
+  "overlays": [
+    {
+      "overlayId": "overlay-settings",
+      "kind": "settings",
+      "props": {
+        "sectionId": "general"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+contract: leumitdb-operation-overlays
+operations:
+- commandId: testConnectionProfile
+  activityId: connections.activity
+  titlePattern: Test {profileName}
+  closePolicy: blocked-while-running
+  progressMode: phase-label
+  logs: JT400/JDBC connection lifecycle lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+- commandId: connectConnectionProfile
+  activityId: connections.activity
+  titlePattern: Connect {profileName}
+  closePolicy: blocked-while-running
+  progressMode: phase-label
+  logs: JT400/JDBC connection lifecycle lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+- commandId: disconnectConnectionProfile
+  activityId: connections.activity
+  titlePattern: Disconnect {profileName}
+  closePolicy: blocked-while-running
+  progressMode: phase-label
+  logs: JT400/JDBC connection lifecycle lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+- commandId: importMetadata
+  activityId: metadataCatalog.activity
+  titlePattern: Import metadata for {setName}
+  closePolicy: blocked-while-running
+  progressMode: determinate-count-when-known
+  logs: metadata object import/refresh lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+- commandId: refreshMetadata
+  activityId: metadataCatalog.activity
+  titlePattern: Refresh metadata for {setName}
+  closePolicy: blocked-while-running
+  progressMode: determinate-count-when-known
+  logs: metadata object import/refresh lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+- commandId: compileVirtualDatabase
+  activityId: virtualDatabases.activity
+  titlePattern: Compile {virtualDatabaseName}
+  closePolicy: blocked-while-running
+  progressMode: phase-label
+  logs: validation/compile/publish lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+- commandId: publishVirtualDatabase
+  activityId: virtualDatabases.activity
+  titlePattern: Publish {virtualDatabaseName}
+  closePolicy: blocked-while-running
+  progressMode: phase-label
+  logs: validation/compile/publish lines without passwords
+  allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+loggingRules:
+- Log profile name, host, phase, object name, and result when helpful.
+- Never log IBM i passwords.
+- Never log Avatica passwords.
+- Summarize backend errors for the user and keep safe technical lines when useful.

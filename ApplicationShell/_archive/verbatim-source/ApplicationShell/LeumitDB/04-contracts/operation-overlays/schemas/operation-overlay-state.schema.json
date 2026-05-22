@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/operation-overlays/operation-overlay-state.schema.json",
+  "title": "LeumitDBOperationOverlayState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operationId",
+    "commandId",
+    "activityId",
+    "title",
+    "running",
+    "closePolicy",
+    "logs",
+    "allowedElements",
+    "actions"
+  ],
+  "properties": {
+    "operationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commandId": {
+      "$ref": "../../commands/schemas/command-id.schema.json"
+    },
+    "activityId": {
+      "type": "string",
+      "enum": [
+        "connections.activity",
+        "metadataCatalog.activity",
+        "virtualDatabases.activity",
+        "functionPacks.activity",
+        "management.activity"
+      ]
+    },
+    "primarySelection": {},
+    "secondarySelection": {},
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "running": {
+      "type": "boolean"
+    },
+    "closePolicy": {
+      "type": "string",
+      "enum": [
+        "blocked-while-running",
+        "allow-background"
+      ]
+    },
+    "progress": {
+      "$ref": "./operation-progress.schema.json"
+    },
+    "logs": {
+      "type": "array",
+      "items": {
+        "$ref": "./operation-log-entry.schema.json"
+      }
+    },
+    "errorMessage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result": {
+      "$ref": "../../commands/schemas/command-result.schema.json"
+    },
+    "allowedElements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "description",
+          "progress",
+          "output-log",
+          "error-message",
+          "actions"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "./operation-dialog-action.schema.json"
+      }
+    },
+    "successAutoClose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delayMs"
+      ],
+      "properties": {
+        "delayMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

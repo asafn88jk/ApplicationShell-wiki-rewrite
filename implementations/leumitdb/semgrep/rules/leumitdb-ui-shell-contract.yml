@@ -1,0 +1,308 @@
+rules:
+  - id: leumitdb.no-shell-control-primitives-in-client-ui
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Product/client UI must not import shell control primitives directly. Client code declares models; shell hosts render controls.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "import\\s*\\{[^}]*\\b(Button|Checkbox|Dialog|IconButton|Input|Progress|Select|Switch|Table|Tabs|Toolbar|Tree|Tooltip|SplitPane|Separator)\\b[^}]*\\}\\s*from\\s*['\"][^'\"]*shell/public-api['\"]"
+
+  - id: leumitdb.no-jsx-in-contributions
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Contributions must not render JSX. They export declarative tree/editor/surface/action models only.
+    paths:
+      include:
+        - /frontend/src/clients/**/contributions/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-either:
+      - pattern: <$TAG ... />
+      - pattern: <$TAG ...>...</$TAG>
+
+  - id: leumitdb.no-react-state-in-contributions
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Contributions must be pure model builders. Runtime state/effects belong in app binding or shell runtime.
+    paths:
+      include:
+        - /frontend/src/clients/**/contributions/**/*.ts
+        - /frontend/src/clients/**/contributions/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-either:
+      - pattern: useState(...)
+      - pattern: useEffect(...)
+      - pattern: useReducer(...)
+      - pattern: useMemo(...)
+      - pattern: useCallback(...)
+      - pattern: React.useState(...)
+      - pattern: React.useEffect(...)
+      - pattern: React.useReducer(...)
+      - pattern: React.useMemo(...)
+      - pattern: React.useCallback(...)
+
+  - id: leumitdb.no-react-import-in-contributions
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Contributions must not import React runtime APIs. Keep React in shell hosts and app binding code.
+    paths:
+      include:
+        - /frontend/src/clients/**/contributions/**/*.ts
+        - /frontend/src/clients/**/contributions/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "import\\s+(type\\s+)?(React|\\{[^}]*\\b(useState|useEffect|useReducer|useMemo|useCallback|ReactNode)\\b[^}]*\\})\\s+from\\s+['\"]react['\"]"
+
+  - id: leumitdb.no-component-exports-in-contributions
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Contributions must not export React components. Export lowercase declarative builders only.
+    paths:
+      include:
+        - /frontend/src/clients/**/contributions/**/*.ts
+        - /frontend/src/clients/**/contributions/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "export\\s+function\\s+[A-Z][A-Za-z0-9_]*\\s*\\("
+
+  - id: leumitdb.no-shell-host-or-registry-in-contributions
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Contributions must not host editor surfaces or create shell registries. App binding wires registries; contributions declare definitions.
+    paths:
+      include:
+        - /frontend/src/clients/**/contributions/**/*.ts
+        - /frontend/src/clients/**/contributions/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/contributions/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "\\b(EditorSurfaceHost|createEditorSurfaceRegistry|registerBuiltInEditorSurfaceHosts|SemanticWorkbench)\\b"
+
+  - id: leumitdb.no-raw-editor-surface-actions
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Raw command/action object literals are forbidden. Define actions through registered command binding so enabled UI cannot lack a handler.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: >-
+      \{\s*(id\s*:\s*['"][^'"]+['"]\s*,\s*label\s*:\s*['"][^'"]+['"]\s*,\s*(variant|disabled)\s*:|label\s*:\s*['"][^'"]+['"]\s*,\s*id\s*:\s*['"][^'"]+['"]\s*,\s*(variant|disabled)\s*:)
+
+  - id: leumitdb.no-generic-surface-command-forwarding
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Generic surface-command forwarding is forbidden. Surface commands must resolve through an explicit handler registry before dispatch.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern: toDescriptorFromSurfaceCommand(...)
+
+  - id: leumitdb.no-inline-workbench-command-construction
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Inline toWorkbenchCommand({...}) construction is forbidden. Commands must come from the registered command factory.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern: toWorkbenchCommand({ ... })
+
+  - id: leumitdb.no-missing-capability-placeholders
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Missing-capability placeholders must not be wired into live UI. Hide the command or implement the flow.
+    paths:
+      include:
+        - /frontend/src/**/*.ts
+        - /frontend/src/**/*.tsx
+        - /semgrep/tests/frontend/src/**/*.ts
+        - /semgrep/tests/frontend/src/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "Missing backend capability|No handler is registered|not implemented|Not implemented"
+
+  - id: leumitdb.no-client-fallback-command-handler
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Fallback command handlers that accept unknown commands are forbidden. Every visible command must be registered before rendering.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "defaultHandler\\s*:|onUnhandledCommand\\s*:|No handler is registered"
+
+  - id: leumitdb.no-native-browser-modal
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Native browser modals are forbidden. Use shell OverlayHost/Dialog flows.
+    paths:
+      include:
+        - /frontend/src/**/*.ts
+        - /frontend/src/**/*.tsx
+        - /semgrep/tests/frontend/src/**/*.ts
+        - /semgrep/tests/frontend/src/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-either:
+      - pattern: window.confirm(...)
+      - pattern: window.alert(...)
+      - pattern: window.prompt(...)
+      - pattern: confirm(...)
+      - pattern: alert(...)
+      - pattern: prompt(...)
+
+  - id: leumitdb.no-product-native-jsx-controls
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Product/client UI must not hand-roll native controls. Declare models and render through shell hosts/primitives.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: '<\s*(button|input|select|textarea|dialog|table|form|fieldset|label|a)\b'
+
+
+  - id: leumitdb.no-direct-fetch-outside-api-boundary
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Direct fetch is forbidden outside the client API boundary. UI code must call typed API adapters through command handlers.
+    paths:
+      include:
+        - /frontend/src/**/*.ts
+        - /frontend/src/**/*.tsx
+        - /semgrep/tests/frontend/src/**/*.ts
+        - /semgrep/tests/frontend/src/**/*.tsx
+      exclude:
+        - /frontend/src/clients/leumitdb/api/**/*.ts
+        - /frontend/src/clients/leumitdb/api/**/*.tsx
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern: fetch(...)
+
+  - id: leumitdb.no-operation-dialog-model-without-close-policy
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      ShellOperationDialogModel object literals must declare closePolicy so running operations cannot be dismissed accidentally.
+    paths:
+      include:
+        - /frontend/src/**/*.ts
+        - /frontend/src/**/*.tsx
+        - /semgrep/tests/frontend/src/**/*.ts
+        - /semgrep/tests/frontend/src/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    patterns:
+      - pattern-either:
+          - pattern: "const $X: ShellOperationDialogModel = { ... }"
+          - pattern: "return { actionLabel: $A, id: $ID, message: $M, status: $STATUS, title: $TITLE, ... }"
+      - pattern-not: "const $X: ShellOperationDialogModel = { ..., closePolicy: $P, ... }"
+      - pattern-not: "return { ..., closePolicy: $P, ... }"
+
+  - id: leumitdb.no-product-card-workbench-surface
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Product workbench surfaces must not use card/profile-card layouts. Use dense shell form/table/graph/code surfaces.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /frontend/src/clients/**/*.css
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.css
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "\\b(Card|card|profileCard|ProfileCard)\\b"
+
+  - id: leumitdb.no-product-shell-region-css
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      Product CSS must not target shell frame selectors. Shell frame styling belongs to shell-owned CSS only.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.css
+        - /semgrep/tests/frontend/src/clients/**/*.css
+    pattern-regex: "\\.shell-(topBar|activityBar|explorerPane|editorArea|secondary|panel|overlayHost|contextMenu|workbench|root)\\b"
+
+  - id: leumitdb.no-settings-outside-overlayhost
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Settings entrypoints must be ActivityBar/OverlayHost-owned, not product TopBar or contribution UI.
+    paths:
+      include:
+        - /frontend/src/clients/**/*.ts
+        - /frontend/src/clients/**/*.tsx
+        - /semgrep/tests/frontend/src/clients/**/*.ts
+        - /semgrep/tests/frontend/src/clients/**/*.tsx
+      exclude:
+        - '**/*.test.tsx'
+        - '**/*.test.ts'
+    pattern-regex: "TopBar[^\n]*(settings|Settings)|settings[^\n]*TopBar|Settings[^\n]*TopBar"

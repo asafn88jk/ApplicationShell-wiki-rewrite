@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/avatica-url-contract/AvaticaUrlParts.schema.json",
+  "title": "AvaticaUrlParts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "serverUrl",
+    "virtualDatabaseId",
+    "connectionProfileName",
+    "serialization",
+    "authentication",
+    "credentialTransport"
+  ],
+  "properties": {
+    "serverUrl": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Base HTTP URL ending before /avatica/{virtualDatabaseId}/{connectionProfileName}."
+    },
+    "virtualDatabaseId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "connectionProfileName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serialization": {
+      "type": "string",
+      "enum": [
+        "protobuf"
+      ]
+    },
+    "authentication": {
+      "type": "string",
+      "enum": [
+        "BASIC"
+      ]
+    },
+    "credentialTransport": {
+      "type": "string",
+      "enum": [
+        "jdbcProperties",
+        "toolFields",
+        "discouragedUrlParameters"
+      ],
+      "description": "Preferred transport is JDBC Properties or tool fields; URL parameters with avatica_password are discouraged scrubbed fixtures only."
+    },
+    "avaticaUser": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional LeumitDB username when a fixture includes credentials; not IBM i username."
+    },
+    "avaticaPassword": {
+      "type": "string",
+      "minLength": 1,
+      "writeOnly": true,
+      "description": "Optional LeumitDB password when a fixture includes credentials; not IBM i password."
+    }
+  }
+}

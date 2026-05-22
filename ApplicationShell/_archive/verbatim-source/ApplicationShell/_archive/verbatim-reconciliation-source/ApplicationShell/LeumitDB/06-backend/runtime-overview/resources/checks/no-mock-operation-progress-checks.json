@@ -1,0 +1,17 @@
+{
+  "checkPackId": "operation-progress-no-mock-checks-v1",
+  "checks": [
+    {
+      "id": "operation-event-schema-fixture-validation",
+      "type": "contract-fixture",
+      "requires": ["operation overlay schemas", "operation event sequence fixture"],
+      "asserts": ["started/progress/log/succeeded/failed events conform to schemas", "terminal results route through command result fields"]
+    },
+    {
+      "id": "operation-log-secret-scan",
+      "type": "backend-integration",
+      "requires": ["running command handlers", "operation emitter"],
+      "asserts": ["operation log messages reject password assignments", "connection profile names and hosts may appear but credential values never appear"]
+    }
+  ]
+}

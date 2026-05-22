@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applicationshell.local/schemas/semantic-shell/graph-surface.schema.json",
+  "title": "GraphSurface",
+  "type": "object",
+  "required": ["surfaceId", "projectionId", "graphTypeId", "nodes", "edges", "supportedModes"],
+  "additionalProperties": false,
+  "properties": {
+    "surfaceId": { "type": "string", "minLength": 1 },
+    "projectionId": { "type": "string", "minLength": 1 },
+    "graphTypeId": { "type": "string", "minLength": 1 },
+    "rendererId": { "type": "string", "minLength": 1 },
+    "supportedModes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["explore", "author", "review", "layout", "operate", "execute"] }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/diagnostic" },
+      "default": []
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "type", "sourceId", "targetId"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "targetId": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": ["id", "severity", "message", "targetKind", "targetId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["info", "warning", "error"] },
+        "message": { "type": "string", "minLength": 1 },
+        "targetKind": { "enum": ["graphNode", "graphEdge", "graphHandle", "modelObject"] },
+        "targetId": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

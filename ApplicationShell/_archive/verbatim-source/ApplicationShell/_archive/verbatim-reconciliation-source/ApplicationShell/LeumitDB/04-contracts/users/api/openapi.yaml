@@ -1,0 +1,58 @@
+openapi: 3.1.0
+info:
+  title: LeumitDB User Session Host Adapter API
+  version: 0.1.0
+  description: Host adapter API for login, logout, and current-principal lookup. Base user administration CRUD is owned by SemanticShell user-management contracts.
+servers:
+  - url: /api/leumitdb
+paths:
+  /login:
+    post:
+      operationId: login
+      summary: Authenticate host username/password for frontend access.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: Current enabled user. Password hash is never returned.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LoginResponse' }
+        '401': { $ref: '#/components/responses/LoginRejected' }
+  /logout:
+    post:
+      operationId: logout
+      summary: End the current frontend session.
+      responses:
+        '204': { description: Logged out. }
+  /me:
+    get:
+      operationId: getMe
+      summary: Return current authenticated host user.
+      security: [ { LeumitDbSession: [] } ]
+      responses:
+        '200':
+          description: Current user.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserView' }
+        '401': { $ref: '#/components/responses/LoginRejected' }
+components:
+  securitySchemes:
+    LeumitDbSession:
+      type: apiKey
+      in: cookie
+      name: leumitdb_session
+      description: Server-side Spring Security HTTP session cookie; HttpOnly, SameSite=Lax, Secure when HTTPS is used.
+  schemas:
+    UserView: { $ref: ../schemas/UserView.schema.json }
+    LoginRequest: { $ref: ../schemas/LoginRequest.schema.json }
+    LoginResponse: { $ref: ../schemas/LoginResponse.schema.json }
+    ErrorResponse: { $ref: ../schemas/ErrorResponse.schema.json }
+  responses:
+    LoginRejected:
+      description: Invalid credentials, disabled user, or missing session.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }

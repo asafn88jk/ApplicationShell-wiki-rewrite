@@ -1,0 +1,14 @@
+{
+  "activityId": "connections.activity",
+  "node": {
+    "id": "profile:claims-prod",
+    "kind": "connectionProfile",
+    "label": "Claims PROD",
+    "surfaceBindingId": "connectionProfile.form",
+    "properties": {
+      "profileName": "claims-prod",
+      "activeRuntime": true
+    },
+    "children": []
+  }
+}

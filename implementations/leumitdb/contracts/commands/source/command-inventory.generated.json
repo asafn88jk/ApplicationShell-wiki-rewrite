@@ -1,0 +1,764 @@
+{
+  "source": "../../ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-workbench/resources/command-inventory.md",
+  "commandCount": 46,
+  "commands": [
+    {
+      "id": "commands.ibmi.vdb.open",
+      "class": "shell",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeToolbar",
+        "treeContextMenu",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "inspector",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 90
+    },
+    {
+      "id": "commands.ibmi.vdb.create",
+      "class": "apply",
+      "target": "none",
+      "invocationSources": [
+        "treeToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "toast"
+      ],
+      "mutation": "creates working virtual database; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 91
+    },
+    {
+      "id": "commands.ibmi.vdb.rename",
+      "class": "apply",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeToolbar",
+        "treeContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "editor",
+        "toast"
+      ],
+      "mutation": "renames working virtual database; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 92
+    },
+    {
+      "id": "commands.ibmi.vdb.delete",
+      "class": "apply",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "toast"
+      ],
+      "mutation": "deletes working virtual database after confirmation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 93
+    },
+    {
+      "id": "commands.ibmi.vdb.saveState",
+      "class": "apply",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "saves working virtual database state; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 94
+    },
+    {
+      "id": "commands.ibmi.vdb.validateWorkingState",
+      "class": "preview",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeToolbar",
+        "editorToolbar",
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 95
+    },
+    {
+      "id": "commands.ibmi.vdb.compileSnapshot",
+      "class": "operation",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeToolbar",
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.jobs",
+        "panel.validation",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "builds immutable snapshot; activates only when `activateAfterCompile=true`; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 96
+    },
+    {
+      "id": "commands.ibmi.vdb.activateSnapshot",
+      "class": "apply",
+      "target": "vdb.snapshot",
+      "invocationSources": [
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "sets active snapshot; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 97
+    },
+    {
+      "id": "commands.ibmi.schema.open",
+      "class": "shell",
+      "target": "vdb.schema",
+      "invocationSources": [
+        "treeToolbar",
+        "treeContextMenu",
+        "graphContextMenu",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "inspector",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 105
+    },
+    {
+      "id": "commands.ibmi.schema.create",
+      "class": "apply",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeToolbar",
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "creates schema in working state; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 106
+    },
+    {
+      "id": "commands.ibmi.schema.rename",
+      "class": "apply",
+      "target": "vdb.schema",
+      "invocationSources": [
+        "treeToolbar",
+        "treeContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "graphRefresh",
+        "editor",
+        "toast"
+      ],
+      "mutation": "renames schema after collision validation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 107
+    },
+    {
+      "id": "commands.ibmi.schema.setColor",
+      "class": "apply",
+      "target": "vdb.schema",
+      "invocationSources": [
+        "inspectorToolbar",
+        "editorToolbar"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "updates schema display color in working state; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 108
+    },
+    {
+      "id": "commands.ibmi.schema.delete",
+      "class": "apply",
+      "target": "vdb.schema",
+      "invocationSources": [
+        "treeContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "deletes empty schema after confirmation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 109
+    },
+    {
+      "id": "commands.ibmi.schema.validate",
+      "class": "preview",
+      "target": "vdb.schema",
+      "invocationSources": [
+        "editorToolbar",
+        "inspectorToolbar",
+        "graphToolbar"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 110
+    },
+    {
+      "id": "commands.ibmi.sqlObject.open",
+      "class": "shell",
+      "target": "vdb.sqlObject",
+      "invocationSources": [
+        "treeToolbar",
+        "treeContextMenu",
+        "graphContextMenu",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "inspector",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 118
+    },
+    {
+      "id": "commands.ibmi.sqlView.create",
+      "class": "apply",
+      "target": "vdb.schema",
+      "invocationSources": [
+        "treeToolbar",
+        "editorToolbar",
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "creates SQL-visible view in working state; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 119
+    },
+    {
+      "id": "commands.ibmi.sqlView.save",
+      "class": "apply",
+      "target": "vdb.sqlView",
+      "invocationSources": [
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "saves SQL text and view metadata to working state; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 120
+    },
+    {
+      "id": "commands.ibmi.sqlView.rename",
+      "class": "apply",
+      "target": "vdb.sqlView",
+      "invocationSources": [
+        "treeToolbar",
+        "treeContextMenu",
+        "editorToolbar",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "renames view after collision validation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 121
+    },
+    {
+      "id": "commands.ibmi.sqlView.moveToSchema",
+      "class": "apply",
+      "target": "vdb.sqlView",
+      "invocationSources": [
+        "editorToolbar",
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "changes schema path after collision validation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 122
+    },
+    {
+      "id": "commands.ibmi.sqlView.delete",
+      "class": "apply",
+      "target": "vdb.sqlView",
+      "invocationSources": [
+        "treeContextMenu",
+        "editorToolbar",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "deletes view from working state after confirmation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 123
+    },
+    {
+      "id": "commands.ibmi.sqlView.validate",
+      "class": "preview",
+      "target": "vdb.sqlView",
+      "invocationSources": [
+        "editorToolbar",
+        "editorContextMenu",
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "editor",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 124
+    },
+    {
+      "id": "commands.ibmi.sqlView.previewQuery",
+      "class": "operation",
+      "target": "vdb.sqlView or editor.document",
+      "invocationSources": [
+        "editorToolbar",
+        "editorContextMenu",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.queryResults",
+        "panel.validation"
+      ],
+      "mutation": "no; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 125
+    },
+    {
+      "id": "commands.ibmi.sqlView.explain",
+      "class": "preview",
+      "target": "vdb.sqlView or editor.document",
+      "invocationSources": [
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 126
+    },
+    {
+      "id": "commands.ibmi.sqlView.openDefinition",
+      "class": "shell",
+      "target": "vdb.sqlView or graph.edge",
+      "invocationSources": [
+        "graphToolbar",
+        "graphContextMenu",
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 127
+    },
+    {
+      "id": "commands.ibmi.column.open",
+      "class": "shell",
+      "target": "vdb.column",
+      "invocationSources": [
+        "inspectorToolbar",
+        "graphContextMenu",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 135
+    },
+    {
+      "id": "commands.ibmi.column.updateMapping",
+      "class": "apply",
+      "target": "vdb.column",
+      "invocationSources": [
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "treeRefresh",
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "updates column mapping in working state; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 136
+    },
+    {
+      "id": "commands.ibmi.column.validate",
+      "class": "preview",
+      "target": "vdb.column",
+      "invocationSources": [
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 137
+    },
+    {
+      "id": "commands.ibmi.column.suggestMapping",
+      "class": "operation",
+      "target": "vdb.column",
+      "invocationSources": [
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "panel.validation"
+      ],
+      "mutation": "no direct mutation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 138
+    },
+    {
+      "id": "commands.ibmi.column.suggestFunction",
+      "class": "operation",
+      "target": "vdb.column",
+      "invocationSources": [
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "panel.validation"
+      ],
+      "mutation": "no direct mutation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 139
+    },
+    {
+      "id": "commands.ibmi.sourceField.open",
+      "class": "shell",
+      "target": "vdb.sourceField",
+      "invocationSources": [
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 140
+    },
+    {
+      "id": "commands.ibmi.relationship.open",
+      "class": "shell",
+      "target": "vdb.relationship or graph.edge",
+      "invocationSources": [
+        "graphToolbar",
+        "graphContextMenu",
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 148
+    },
+    {
+      "id": "commands.ibmi.relationship.create",
+      "class": "apply",
+      "target": "vdb.column pair or graph.edge candidate",
+      "invocationSources": [
+        "graphToolbar",
+        "graphContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "graphRefresh",
+        "inspector",
+        "panel.validation",
+        "toast"
+      ],
+      "mutation": "creates relationship overlay after validation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 149
+    },
+    {
+      "id": "commands.ibmi.relationship.update",
+      "class": "apply",
+      "target": "vdb.relationship",
+      "invocationSources": [
+        "graphToolbar",
+        "graphContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "graphRefresh",
+        "inspector",
+        "panel.validation",
+        "toast"
+      ],
+      "mutation": "updates relationship metadata; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 150
+    },
+    {
+      "id": "commands.ibmi.relationship.delete",
+      "class": "apply",
+      "target": "vdb.relationship or graph.edge",
+      "invocationSources": [
+        "graphToolbar",
+        "graphContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "graphRefresh",
+        "panel.validation",
+        "toast"
+      ],
+      "mutation": "deletes relationship overlay after confirmation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 151
+    },
+    {
+      "id": "commands.ibmi.relationship.validate",
+      "class": "preview",
+      "target": "vdb.relationship or relationship candidate",
+      "invocationSources": [
+        "graphToolbar",
+        "inspectorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 152
+    },
+    {
+      "id": "commands.ibmi.graph.open",
+      "class": "shell",
+      "target": "vdb.virtualDatabase",
+      "invocationSources": [
+        "treeToolbar",
+        "editorToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "editor",
+        "selection"
+      ],
+      "mutation": "no",
+      "sourceLine": 160
+    },
+    {
+      "id": "commands.ibmi.graph.focusObject",
+      "class": "shell",
+      "target": "vdb.sqlObject or graph.node",
+      "invocationSources": [
+        "treeToolbar",
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "selection",
+        "editor",
+        "inspector"
+      ],
+      "mutation": "no",
+      "sourceLine": 161
+    },
+    {
+      "id": "commands.ibmi.graph.validate",
+      "class": "preview",
+      "target": "graph projection",
+      "invocationSources": [
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "graphRefresh"
+      ],
+      "mutation": "no",
+      "sourceLine": 162
+    },
+    {
+      "id": "commands.ibmi.graph.autoArrange",
+      "class": "shell",
+      "target": "graph projection",
+      "invocationSources": [
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "graphRefresh"
+      ],
+      "mutation": "layout preference only",
+      "sourceLine": 163
+    },
+    {
+      "id": "commands.ibmi.graph.autoArrangeSchema",
+      "class": "shell",
+      "target": "vdb.schema or graph.node",
+      "invocationSources": [
+        "graphToolbar",
+        "graphContextMenu",
+        "inspectorToolbar"
+      ],
+      "resultTargets": [
+        "graphRefresh"
+      ],
+      "mutation": "layout preference only",
+      "sourceLine": 164
+    },
+    {
+      "id": "commands.ibmi.graph.saveLayout",
+      "class": "apply",
+      "target": "graph projection",
+      "invocationSources": [
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "saves layout preferences only; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 165
+    },
+    {
+      "id": "commands.ibmi.graph.resetLayout",
+      "class": "apply",
+      "target": "graph projection",
+      "invocationSources": [
+        "graphToolbar",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "graphRefresh",
+        "toast"
+      ],
+      "mutation": "clears layout preferences only; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 166
+    },
+    {
+      "id": "commands.ibmi.connection.test",
+      "class": "operation",
+      "target": "ibmi.connectionProfile",
+      "invocationSources": [
+        "dialogPrimary",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.health",
+        "panel.diagnostics",
+        "toast"
+      ],
+      "mutation": "no virtual database mutation; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 176
+    },
+    {
+      "id": "commands.ibmi.metadata.import",
+      "class": "job",
+      "target": "ibmi.metadataImportScope",
+      "invocationSources": [
+        "dialogPrimary",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.jobs",
+        "panel.diagnostics",
+        "toast"
+      ],
+      "mutation": "creates L0 import result; semanticValidation: JSON Schema + SHACL/Jena before durable mutation or operation/job start",
+      "sourceLine": 177
+    },
+    {
+      "id": "commands.ibmi.metadata.validateSnapshot",
+      "class": "preview",
+      "target": "ibmi.metadataSnapshot",
+      "invocationSources": [
+        "panelRow",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "panel.validation",
+        "panel.diagnostics"
+      ],
+      "mutation": "no",
+      "sourceLine": 178
+    },
+    {
+      "id": "commands.ibmi.metadata.openSnapshot",
+      "class": "shell",
+      "target": "ibmi.metadataSnapshot",
+      "invocationSources": [
+        "panelRow",
+        "commandMenu"
+      ],
+      "resultTargets": [
+        "inspector",
+        "panel.diagnostics"
+      ],
+      "mutation": "no",
+      "sourceLine": 179
+    }
+  ]
+}

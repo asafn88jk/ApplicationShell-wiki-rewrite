@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/operation-overlays/operation-overlay-request.schema.json",
+  "title": "LeumitDBOperationOverlayRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "title",
+    "closePolicy"
+  ],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "const": "blocking-operation"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "closePolicy": {
+      "type": "string",
+      "enum": [
+        "blocked-while-running",
+        "allow-background"
+      ]
+    },
+    "initialProgress": {
+      "$ref": "./operation-progress.schema.json"
+    },
+    "initialLog": {
+      "type": "string",
+      "not": {
+        "pattern": "(?i)(password|pwd)\\s*[:=]"
+      }
+    },
+    "allowedElements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "description",
+          "progress",
+          "output-log",
+          "error-message",
+          "actions"
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "$ref": "./operation-dialog-action.schema.json"
+      }
+    },
+    "successAutoClose": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delayMs"
+      ],
+      "properties": {
+        "delayMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

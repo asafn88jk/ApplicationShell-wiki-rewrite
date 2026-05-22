@@ -1,0 +1,9 @@
+{
+  "severity": "error",
+  "code": "validation.missingObject",
+  "message": "Bad issue target and code prefix.",
+  "target": {
+    "kind": "screenToast",
+    "id": "x"
+  }
+}

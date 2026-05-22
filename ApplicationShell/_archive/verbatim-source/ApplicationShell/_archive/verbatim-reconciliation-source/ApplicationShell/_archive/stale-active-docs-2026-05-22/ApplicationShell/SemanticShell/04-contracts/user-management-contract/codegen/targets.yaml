@@ -1,0 +1,36 @@
+version: 0.1.0
+owner: SemanticShell
+sourceSchemas:
+  - ../schemas/ShellCurrentPrincipalView.schema.json
+  - ../schemas/ShellUserView.schema.json
+  - ../schemas/ShellCreateUserRequest.schema.json
+  - ../schemas/ShellUpdateUserRequest.schema.json
+  - ../schemas/ShellResetPasswordRequest.schema.json
+  - ../schemas/ShellUserListResponse.schema.json
+  - ../schemas/ShellUserOperationSummary.schema.json
+  - ../schemas/ShellUserManagementTabDescriptor.schema.json
+  - ../schemas/ShellUserManagementTabDescriptorList.schema.json
+  - ../schemas/ShellUserErrorResponse.schema.json
+sourceOpenApi:
+  - ../api/openapi.yaml
+targets:
+  typescript:
+    dtoFile: ApplicationShell/frontend/src/generated/contracts/semantic-shell/user-management/index.ts
+    apiClientFile: ApplicationShell/frontend/src/generated/contracts/semantic-shell/user-management/api.ts
+  java:
+    package: com.applicationshell.generated.semanticshell.usermanagement
+    files:
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellCurrentPrincipalView.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUserView.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellCreateUserRequest.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUpdateUserRequest.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellResetPasswordRequest.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUserListResponse.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUserOperationSummary.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUserManagementTabDescriptor.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUserManagementTabDescriptorList.java
+      - ApplicationShell/backend/src/main/generated/java/com/applicationshell/generated/semanticshell/usermanagement/ShellUserErrorResponse.java
+rules:
+  - Do not generate password or passwordHash response fields.
+  - Keep password fields request-only.
+  - Handwritten adapters must live outside generated roots.

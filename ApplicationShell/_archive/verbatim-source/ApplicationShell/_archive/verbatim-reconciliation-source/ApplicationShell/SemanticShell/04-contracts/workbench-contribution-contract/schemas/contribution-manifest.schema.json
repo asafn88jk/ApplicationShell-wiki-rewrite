@@ -1,0 +1,1863 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://semantic-shell.local/contracts/contribution-manifest.schema.json",
+  "title": "SemanticShell contribution manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "id",
+    "label",
+    "activities",
+    "nodeClasses",
+    "surfaceBindings",
+    "commands"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": "semantic-shell.workbench-contribution.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "rootNodeKinds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rootNodeKinds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "nodeClasses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://semantic-shell.local/contracts/node-class.schema.json",
+        "title": "SemanticShell node class",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "label",
+          "editorSurface",
+          "commandIds"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "editorSurface": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "surfaceKind",
+              "bindingId"
+            ],
+            "properties": {
+              "surfaceKind": {
+                "enum": [
+                  "form-details",
+                  "table",
+                  "code",
+                  "graph"
+                ]
+              },
+              "bindingId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+              }
+            }
+          },
+          "commandIds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+            }
+          },
+          "childKinds": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          },
+          "crud": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "canCreate": {
+                "type": "boolean"
+              },
+              "canRename": {
+                "type": "boolean"
+              },
+              "canDelete": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "surfaceBindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://semantic-shell.local/contracts/editor-surface-binding.schema.json",
+        "title": "SemanticShell editor surface binding",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contractVersion",
+          "id",
+          "surfaceKind",
+          "nodeKinds",
+          "load",
+          "modelTemplate",
+          "changeHandling"
+        ],
+        "properties": {
+          "contractVersion": {
+            "const": "semantic-shell.editor-surface-binding.v1"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "surfaceKind": {
+            "enum": [
+              "form-details",
+              "table",
+              "code",
+              "graph"
+            ]
+          },
+          "nodeKinds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          },
+          "load": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "commandId"
+            ],
+            "properties": {
+              "kind": {
+                "const": "command"
+              },
+              "commandId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+              }
+            }
+          },
+          "modelTemplate": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "schema",
+                  "dataPath"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "form-details"
+                  },
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "uiSchema": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "dataPath": {
+                    "type": "string",
+                    "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                  },
+                  "readOnly": {
+                    "type": "boolean"
+                  },
+                  "uiBindings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "owner",
+                        "target",
+                        "primitive"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "owner": {
+                          "enum": [
+                            "shell",
+                            "contribution"
+                          ]
+                        },
+                        "target": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "region"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "shell-region"
+                                },
+                                "region": {
+                                  "enum": [
+                                    "activity-bar",
+                                    "top-bar",
+                                    "explorer",
+                                    "editor",
+                                    "secondary",
+                                    "panel",
+                                    "status"
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "surface"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "slot": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId",
+                                "targetKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "secondary-content"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "targetKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "tab"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "panel"
+                                },
+                                "tab": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "overlayKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "overlay"
+                                },
+                                "overlayKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "primitive": {
+                          "enum": [
+                            "button",
+                            "icon-button",
+                            "toolbar",
+                            "tree",
+                            "table",
+                            "form-field",
+                            "input",
+                            "select",
+                            "switch",
+                            "tabs",
+                            "dialog",
+                            "operation-dialog",
+                            "alert-dialog",
+                            "self-scrolling-output",
+                            "toast",
+                            "status-badge",
+                            "empty-state",
+                            "progress"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "icon": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "variant": {
+                          "enum": [
+                            "default",
+                            "primary",
+                            "secondary",
+                            "ghost",
+                            "destructive",
+                            "outline",
+                            "muted"
+                          ]
+                        },
+                        "density": {
+                          "enum": [
+                            "regular",
+                            "compact"
+                          ]
+                        },
+                        "commandId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+                        },
+                        "state": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "enabledWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "visibleWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "selectedWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "dirtyWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "loadingWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            }
+                          }
+                        },
+                        "validationTargets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "kind",
+                              "path"
+                            ],
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "field",
+                                  "row",
+                                  "cell",
+                                  "node",
+                                  "edge",
+                                  "range",
+                                  "surface"
+                                ]
+                              },
+                              "path": {
+                                "type": "string",
+                                "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "columns",
+                  "rowIdField",
+                  "dataPath"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "table"
+                  },
+                  "columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "label",
+                        "valuePath"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "valuePath": {
+                          "type": "string",
+                          "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                        },
+                        "editable": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "rowIdField": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  },
+                  "dataPath": {
+                    "type": "string",
+                    "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                  },
+                  "editable": {
+                    "type": "boolean"
+                  },
+                  "uiBindings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "owner",
+                        "target",
+                        "primitive"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "owner": {
+                          "enum": [
+                            "shell",
+                            "contribution"
+                          ]
+                        },
+                        "target": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "region"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "shell-region"
+                                },
+                                "region": {
+                                  "enum": [
+                                    "activity-bar",
+                                    "top-bar",
+                                    "explorer",
+                                    "editor",
+                                    "secondary",
+                                    "panel",
+                                    "status"
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "surface"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "slot": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId",
+                                "targetKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "secondary-content"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "targetKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "tab"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "panel"
+                                },
+                                "tab": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "overlayKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "overlay"
+                                },
+                                "overlayKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "primitive": {
+                          "enum": [
+                            "button",
+                            "icon-button",
+                            "toolbar",
+                            "tree",
+                            "table",
+                            "form-field",
+                            "input",
+                            "select",
+                            "switch",
+                            "tabs",
+                            "dialog",
+                            "operation-dialog",
+                            "alert-dialog",
+                            "self-scrolling-output",
+                            "toast",
+                            "status-badge",
+                            "empty-state",
+                            "progress"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "icon": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "variant": {
+                          "enum": [
+                            "default",
+                            "primary",
+                            "secondary",
+                            "ghost",
+                            "destructive",
+                            "outline",
+                            "muted"
+                          ]
+                        },
+                        "density": {
+                          "enum": [
+                            "regular",
+                            "compact"
+                          ]
+                        },
+                        "commandId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+                        },
+                        "state": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "enabledWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "visibleWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "selectedWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "dirtyWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "loadingWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            }
+                          }
+                        },
+                        "validationTargets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "kind",
+                              "path"
+                            ],
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "field",
+                                  "row",
+                                  "cell",
+                                  "node",
+                                  "edge",
+                                  "range",
+                                  "surface"
+                                ]
+                              },
+                              "path": {
+                                "type": "string",
+                                "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "language",
+                  "documentIdPath",
+                  "textPath"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "code"
+                  },
+                  "language": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  },
+                  "documentIdPath": {
+                    "type": "string",
+                    "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                  },
+                  "textPath": {
+                    "type": "string",
+                    "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                  },
+                  "readOnly": {
+                    "type": "boolean"
+                  },
+                  "uiBindings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "owner",
+                        "target",
+                        "primitive"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "owner": {
+                          "enum": [
+                            "shell",
+                            "contribution"
+                          ]
+                        },
+                        "target": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "region"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "shell-region"
+                                },
+                                "region": {
+                                  "enum": [
+                                    "activity-bar",
+                                    "top-bar",
+                                    "explorer",
+                                    "editor",
+                                    "secondary",
+                                    "panel",
+                                    "status"
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "surface"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "slot": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId",
+                                "targetKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "secondary-content"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "targetKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "tab"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "panel"
+                                },
+                                "tab": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "overlayKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "overlay"
+                                },
+                                "overlayKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "primitive": {
+                          "enum": [
+                            "button",
+                            "icon-button",
+                            "toolbar",
+                            "tree",
+                            "table",
+                            "form-field",
+                            "input",
+                            "select",
+                            "switch",
+                            "tabs",
+                            "dialog",
+                            "operation-dialog",
+                            "alert-dialog",
+                            "self-scrolling-output",
+                            "toast",
+                            "status-badge",
+                            "empty-state",
+                            "progress"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "icon": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "variant": {
+                          "enum": [
+                            "default",
+                            "primary",
+                            "secondary",
+                            "ghost",
+                            "destructive",
+                            "outline",
+                            "muted"
+                          ]
+                        },
+                        "density": {
+                          "enum": [
+                            "regular",
+                            "compact"
+                          ]
+                        },
+                        "commandId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+                        },
+                        "state": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "enabledWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "visibleWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "selectedWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "dirtyWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "loadingWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            }
+                          }
+                        },
+                        "validationTargets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "kind",
+                              "path"
+                            ],
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "field",
+                                  "row",
+                                  "cell",
+                                  "node",
+                                  "edge",
+                                  "range",
+                                  "surface"
+                                ]
+                              },
+                              "path": {
+                                "type": "string",
+                                "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "graphType",
+                  "projectionCommandId",
+                  "sessionCommandId"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "graph"
+                  },
+                  "graphType": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  },
+                  "projectionCommandId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+                  },
+                  "sessionCommandId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+                  },
+                  "uiBindings": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "owner",
+                        "target",
+                        "primitive"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "owner": {
+                          "enum": [
+                            "shell",
+                            "contribution"
+                          ]
+                        },
+                        "target": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "region"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "shell-region"
+                                },
+                                "region": {
+                                  "enum": [
+                                    "activity-bar",
+                                    "top-bar",
+                                    "explorer",
+                                    "editor",
+                                    "secondary",
+                                    "panel",
+                                    "status"
+                                  ]
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "surface"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "slot": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "bindingId",
+                                "targetKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "secondary-content"
+                                },
+                                "bindingId": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                },
+                                "targetKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "tab"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "panel"
+                                },
+                                "tab": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "overlayKind"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "const": "overlay"
+                                },
+                                "overlayKind": {
+                                  "type": "string",
+                                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "primitive": {
+                          "enum": [
+                            "button",
+                            "icon-button",
+                            "toolbar",
+                            "tree",
+                            "table",
+                            "form-field",
+                            "input",
+                            "select",
+                            "switch",
+                            "tabs",
+                            "dialog",
+                            "operation-dialog",
+                            "alert-dialog",
+                            "self-scrolling-output",
+                            "toast",
+                            "status-badge",
+                            "empty-state",
+                            "progress"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "icon": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                        },
+                        "variant": {
+                          "enum": [
+                            "default",
+                            "primary",
+                            "secondary",
+                            "ghost",
+                            "destructive",
+                            "outline",
+                            "muted"
+                          ]
+                        },
+                        "density": {
+                          "enum": [
+                            "regular",
+                            "compact"
+                          ]
+                        },
+                        "commandId": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+                        },
+                        "state": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "enabledWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "visibleWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "selectedWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "dirtyWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            },
+                            "loadingWhen": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                            }
+                          }
+                        },
+                        "validationTargets": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "kind",
+                              "path"
+                            ],
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "field",
+                                  "row",
+                                  "cell",
+                                  "node",
+                                  "edge",
+                                  "range",
+                                  "surface"
+                                ]
+                              },
+                              "path": {
+                                "type": "string",
+                                "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "changeHandling": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "enum": [
+                  "disabled",
+                  "command"
+                ]
+              },
+              "validateCommandId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+              },
+              "applyCommandId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+              },
+              "autoApplySafeChanges": {
+                "type": "boolean"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "mode": {
+                      "const": "command"
+                    }
+                  },
+                  "required": [
+                    "mode"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "validateCommandId",
+                    "applyCommandId"
+                  ]
+                }
+              }
+            ]
+          },
+          "validationTargetMap": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "issueTarget",
+                "surfaceTarget"
+              ],
+              "properties": {
+                "issueTarget": {
+                  "type": "string",
+                  "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                },
+                "surfaceTarget": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "path"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "field",
+                        "row",
+                        "cell",
+                        "node",
+                        "edge",
+                        "range",
+                        "surface"
+                      ]
+                    },
+                    "path": {
+                      "type": "string",
+                      "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "intent"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intent": {
+            "enum": [
+              "read",
+              "validate",
+              "apply",
+              "navigate",
+              "open-overlay",
+              "run-operation"
+            ]
+          }
+        }
+      }
+    },
+    "uiBindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "owner",
+          "target",
+          "primitive"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "owner": {
+            "enum": [
+              "shell",
+              "contribution"
+            ]
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "region"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "shell-region"
+                  },
+                  "region": {
+                    "enum": [
+                      "activity-bar",
+                      "top-bar",
+                      "explorer",
+                      "editor",
+                      "secondary",
+                      "panel",
+                      "status"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "bindingId"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "surface"
+                  },
+                  "bindingId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  },
+                  "slot": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "bindingId",
+                  "targetKind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "secondary-content"
+                  },
+                  "bindingId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  },
+                  "targetKind": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "tab"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "panel"
+                  },
+                  "tab": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "overlayKind"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "overlay"
+                  },
+                  "overlayKind": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                  }
+                }
+              }
+            ]
+          },
+          "primitive": {
+            "enum": [
+              "button",
+              "icon-button",
+              "toolbar",
+              "tree",
+              "table",
+              "form-field",
+              "input",
+              "select",
+              "switch",
+              "tabs",
+              "dialog",
+              "operation-dialog",
+              "alert-dialog",
+              "self-scrolling-output",
+              "toast",
+              "status-badge",
+              "empty-state",
+              "progress"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "variant": {
+            "enum": [
+              "default",
+              "primary",
+              "secondary",
+              "ghost",
+              "destructive",
+              "outline",
+              "muted"
+            ]
+          },
+          "density": {
+            "enum": [
+              "regular",
+              "compact"
+            ]
+          },
+          "commandId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+          },
+          "state": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabledWhen": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+              },
+              "visibleWhen": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+              },
+              "selectedWhen": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+              },
+              "dirtyWhen": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+              },
+              "loadingWhen": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+              }
+            }
+          },
+          "validationTargets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "path"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "field",
+                    "row",
+                    "cell",
+                    "node",
+                    "edge",
+                    "range",
+                    "surface"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^(?:|/(?:[^/~]|~0|~1)*)+$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "renderAdapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "surfaceKind",
+          "adapterKind",
+          "targetKind",
+          "componentRef"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "surfaceKind": {
+            "enum": [
+              "graph",
+              "table",
+              "form-details",
+              "code"
+            ]
+          },
+          "adapterKind": {
+            "enum": [
+              "node",
+              "edge",
+              "cell",
+              "field",
+              "range"
+            ]
+          },
+          "targetKind": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "componentRef": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(/[a-z][a-z0-9-]*)*$"
+          },
+          "allowedProps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "panelTabs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "activityId",
+          "label",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "activityId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "problems",
+              "output",
+              "progress",
+              "results",
+              "logs",
+              "custom"
+            ]
+          },
+          "initialVisible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "secondaryContent": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "kind",
+          "bindingId",
+          "targetKinds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "inspector",
+              "validation",
+              "details",
+              "custom"
+            ]
+          },
+          "bindingId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "targetKinds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+            }
+          },
+          "commandIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[.:_-][a-z0-9]+)*$"
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "sections"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "label",
+                "bindingId"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bindingId": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

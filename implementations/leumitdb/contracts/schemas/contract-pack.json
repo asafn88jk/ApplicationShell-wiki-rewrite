@@ -1,0 +1,22 @@
+{
+  "id": "contracts.leumitdb.schemas",
+  "kind": "schema-index-contract-pack",
+  "status": "implemented-scope-boundary",
+  "ownerLane": "Lane A - Contract Kernel Foundation",
+  "sourceFiles": [
+    "contracts/schemas/README.md",
+    "contracts/commands/schemas/command-id.schema.json",
+    "contracts/commands/schemas/command-result.schema.json",
+    "contracts/commands/schemas/frontend-reachability-exceptions.schema.json",
+    "contracts/avatica-runtime/schemas/avatica-url-parts.schema.json",
+    "contracts/l0-import/schemas/import-scope.schema.json",
+    "contracts/l0-import/schemas/l0-import-result.schema.json"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "node tools/contract-kernel/validate-contract-packs.mjs parses JSON schema packs and validates examples.",
+    "node tools/contract-kernel/model-dialect.mjs validates model dialect JSON files.",
+    "node tools/contract-kernel/validate-command-inventory.mjs validates command schema generation."
+  ],
+  "evidenceFile": "docs/reports/contracts/schemas-evidence.md"
+}

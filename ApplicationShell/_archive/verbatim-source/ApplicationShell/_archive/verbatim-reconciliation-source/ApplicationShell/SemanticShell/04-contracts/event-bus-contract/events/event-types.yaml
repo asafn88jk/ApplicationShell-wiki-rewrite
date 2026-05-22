@@ -1,0 +1,18 @@
+eventTypes:
+  - activity.changed
+  - selection.primary.changed
+  - selection.secondary.changed
+  - command.requested
+  - command.completed
+  - overlay.requested
+  - panel.focus.requested
+  - toast.requested
+  - operation.started
+  - operation.progress
+  - operation.log
+  - operation.completed
+rules:
+  - events do not replace command results
+  - events do not store app data
+  - handlers must tolerate missing or late events
+  - product events use product-prefixed names

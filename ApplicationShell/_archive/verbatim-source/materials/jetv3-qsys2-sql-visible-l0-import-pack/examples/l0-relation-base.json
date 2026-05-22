@@ -1,0 +1,37 @@
+{
+  "id": "LIB.CUSTOMER",
+  "sqlName": {
+    "schema": "LIB",
+    "name": "CUSTOMER"
+  },
+  "kind": "BASE",
+  "columns": [
+    {
+      "name": "CUSTOMER_ID",
+      "ordinal": 1,
+      "nullable": false,
+      "sourceSqlTypeName": "INTEGER",
+      "jdbcType": 4,
+      "calciteTypeName": "INTEGER"
+    },
+    {
+      "name": "NOTES",
+      "ordinal": 2,
+      "nullable": true,
+      "sourceSqlTypeName": "CLOB",
+      "jdbcType": 2005,
+      "calciteTypeName": "VARCHAR",
+      "largeObject": true
+    }
+  ],
+  "constraints": [
+    {
+      "id": "LIB.CUSTOMER.PK_CUSTOMER",
+      "kind": "PRIMARY_KEY",
+      "relationId": "LIB.CUSTOMER",
+      "columns": [
+        "CUSTOMER_ID"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "activityId": "metadataCatalog.activity",
+  "node": {
+    "id": "metadataSet:claims",
+    "kind": "metadataSet",
+    "label": "Claims Metadata",
+    "surfaceBindingId": "metadataSet.graph",
+    "children": [
+      {
+        "id": "inputSqlName:claims.claim_header",
+        "kind": "inputSqlName",
+        "label": "CLAIMS.CLAIM_HEADER",
+        "surfaceBindingId": "inputSqlName.form",
+        "children": []
+      }
+    ]
+  }
+}

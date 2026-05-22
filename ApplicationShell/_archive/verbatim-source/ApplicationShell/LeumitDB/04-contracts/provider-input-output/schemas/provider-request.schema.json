@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-provider-request.schema.json",
+  "title": "leumitdb-provider-request",
+  "description": "Provider request input built by LeumitDB backend.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestId",
+    "providerCapability",
+    "intent",
+    "primarySelection",
+    "userContext",
+    "contextSnapshot"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "providerCapability": {
+      "enum": [
+        "leumitdb.connection.assist",
+        "leumitdb.metadata.assist",
+        "leumitdb.virtual-database.assist"
+      ]
+    },
+    "intent": {
+      "enum": [
+        "explain",
+        "propose-change",
+        "map-fields",
+        "create-sql-object",
+        "normalize-metadata"
+      ]
+    },
+    "primarySelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activityId",
+        "nodeKind",
+        "nodeId"
+      ],
+      "properties": {
+        "activityId": {
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "nodeKind": {
+          "enum": [
+            "connectionProfile",
+            "metadataSet",
+            "schemaNamespace",
+            "importedTable",
+            "importedView",
+            "virtualDatabase",
+            "schema",
+            "sqlObject",
+            "serverInstance",
+            "functionPack",
+            "functionSourceFile",
+            "savedState"
+          ]
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "secondarySelection": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "userContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "userId"
+      ],
+      "properties": {
+        "userId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "activeConnectionProfileId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        }
+      }
+    },
+    "contextSnapshot": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "surfaceBindingId",
+        "nodeSummary"
+      ],
+      "properties": {
+        "surfaceBindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "functionPack.form",
+            "functionSource.code",
+            "savedState.form"
+          ]
+        },
+        "nodeSummary": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "validationIssues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "metadataSetInputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "redactedConnectionProfile": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "inputArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifactKind",
+          "contentRef"
+        ],
+        "properties": {
+          "artifactKind": {
+            "enum": [
+              "selectedText",
+              "uploadedEvidence",
+              "blockingIssue",
+              "schemaSample"
+            ]
+          },
+          "contentRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

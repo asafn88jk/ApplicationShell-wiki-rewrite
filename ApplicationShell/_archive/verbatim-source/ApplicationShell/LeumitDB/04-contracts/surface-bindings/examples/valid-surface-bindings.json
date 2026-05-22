@@ -1,0 +1,832 @@
+{
+  "contractId": "leumitdb.surface-bindings",
+  "version": "1.0.0",
+  "bindings": [
+    {
+      "bindingId": "connectionProfile.form",
+      "nodeKind": "connectionProfile",
+      "surfaceKind": "form-details",
+      "modelKind": "ConnectionProfileFormModel",
+      "selection": {
+        "primarySelectionKind": "connectionProfile",
+        "secondaryTargetKinds": [
+          "formField"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "updateConnectionProfile",
+          "testConnectionProfile",
+          "connectConnectionProfile",
+          "disconnectConnectionProfile",
+          "deleteConnectionProfile"
+        ],
+        "commandBar": [
+          "updateConnectionProfile",
+          "testConnectionProfile",
+          "connectConnectionProfile",
+          "disconnectConnectionProfile",
+          "deleteConnectionProfile"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection"
+      ]
+    },
+    {
+      "bindingId": "metadataSet.graph",
+      "nodeKind": "metadataSet",
+      "surfaceKind": "graph",
+      "modelKind": "L0MetadataSetGraphModel",
+      "selection": {
+        "primarySelectionKind": "metadataSet",
+        "secondaryTargetKinds": [
+          "metadataObject",
+          "schemaNamespace",
+          "relationship",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "updateMetadataSet",
+          "addInputSqlName",
+          "removeInputSqlName",
+          "importMetadata",
+          "refreshMetadata",
+          "createSchemaNamespace",
+          "validateMetadataSet",
+          "deleteMetadataSet"
+        ],
+        "commandBar": [
+          "updateMetadataSet",
+          "addInputSqlName",
+          "removeInputSqlName",
+          "importMetadata",
+          "refreshMetadata",
+          "createSchemaNamespace",
+          "validateMetadataSet",
+          "deleteMetadataSet"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "layoutState",
+        "activeRuntimeConnection"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "surfacePatch",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "metadataSet.editorSet",
+      "variantId": "graph",
+      "variantLabel": "Graph",
+      "defaultVariant": true,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "metadataSet.objectsTable",
+      "nodeKind": "metadataSet",
+      "surfaceKind": "table",
+      "modelKind": "L0MetadataObjectTableModel",
+      "surfaceSetId": "metadataSet.editorSet",
+      "variantId": "objects",
+      "variantLabel": "Objects",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true,
+      "selection": {
+        "primarySelectionKind": "metadataSet",
+        "secondaryTargetKinds": [
+          "metadataObject",
+          "column",
+          "keyTuple",
+          "blockingIssue",
+          "tableRow",
+          "tableCell"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "addInputSqlName",
+          "removeInputSqlName",
+          "importMetadata",
+          "refreshMetadata",
+          "assignToSchemaNamespace",
+          "createL0Relationship",
+          "validateMetadataSet"
+        ],
+        "commandBar": [
+          "addInputSqlName",
+          "removeInputSqlName",
+          "importMetadata",
+          "refreshMetadata",
+          "assignToSchemaNamespace",
+          "createL0Relationship",
+          "validateMetadataSet"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "activeRuntimeConnection"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "secondarySelection",
+        "validationFocus",
+        "dirtyState"
+      ]
+    },
+    {
+      "bindingId": "schemaNamespace.form",
+      "nodeKind": "schemaNamespace",
+      "surfaceKind": "form-details",
+      "modelKind": "SchemaNamespaceFormModel",
+      "selection": {
+        "primarySelectionKind": "schemaNamespace",
+        "secondaryTargetKinds": [
+          "formField"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "updateSchemaNamespace",
+          "deleteSchemaNamespace"
+        ],
+        "commandBar": [
+          "updateSchemaNamespace",
+          "deleteSchemaNamespace"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection"
+      ]
+    },
+    {
+      "bindingId": "importedTable.form",
+      "nodeKind": "importedTable",
+      "surfaceKind": "form-details",
+      "modelKind": "ImportedTableDetailsModel",
+      "selection": {
+        "primarySelectionKind": "importedTable",
+        "secondaryTargetKinds": [
+          "column",
+          "keyTuple",
+          "l0Relationship",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "refreshMetadata",
+          "assignToSchemaNamespace",
+          "createL0Relationship"
+        ],
+        "commandBar": [
+          "refreshMetadata",
+          "assignToSchemaNamespace",
+          "createL0Relationship"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "secondarySelection",
+        "validationFocus"
+      ]
+    },
+    {
+      "bindingId": "importedView.form",
+      "nodeKind": "importedView",
+      "surfaceKind": "form-details",
+      "modelKind": "ImportedViewDetailsModel",
+      "selection": {
+        "primarySelectionKind": "importedView",
+        "secondaryTargetKinds": [
+          "column",
+          "dependency",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "refreshMetadata",
+          "assignToSchemaNamespace"
+        ],
+        "commandBar": [
+          "refreshMetadata",
+          "assignToSchemaNamespace"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "secondarySelection",
+        "validationFocus"
+      ]
+    },
+    {
+      "bindingId": "virtualDatabase.form",
+      "nodeKind": "virtualDatabase",
+      "surfaceKind": "form-details",
+      "modelKind": "VirtualDatabaseFormModel",
+      "selection": {
+        "primarySelectionKind": "virtualDatabase",
+        "secondaryTargetKinds": [
+          "formField",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "updateVirtualDatabase",
+          "validateVirtualDatabase",
+          "compileVirtualDatabase",
+          "publishVirtualDatabase",
+          "saveState",
+          "deleteVirtualDatabase"
+        ],
+        "commandBar": [
+          "updateVirtualDatabase",
+          "validateVirtualDatabase",
+          "compileVirtualDatabase",
+          "publishVirtualDatabase",
+          "saveState",
+          "deleteVirtualDatabase"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "compiledModelContext"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ]
+    },
+    {
+      "bindingId": "serverInstance.form",
+      "nodeKind": "serverInstance",
+      "surfaceKind": "form-details",
+      "modelKind": "ServerInstanceFormModel",
+      "selection": {
+        "primarySelectionKind": "serverInstance",
+        "secondaryTargetKinds": [
+          "formField"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "startAvaticaServer",
+          "stopAvaticaServer",
+          "activateCompiledSchema"
+        ],
+        "commandBar": [
+          "startAvaticaServer",
+          "stopAvaticaServer",
+          "activateCompiledSchema"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "secondarySelection"
+      ]
+    },
+    {
+      "bindingId": "savedState.form",
+      "nodeKind": "savedState",
+      "surfaceKind": "form-details",
+      "modelKind": "SavedStateFormModel",
+      "selection": {
+        "primarySelectionKind": "savedState",
+        "secondaryTargetKinds": [
+          "formField"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "restoreState",
+          "deleteSavedState"
+        ],
+        "commandBar": [
+          "restoreState",
+          "deleteSavedState"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "secondarySelection"
+      ]
+    },
+    {
+      "bindingId": "l1Object.fieldsTable",
+      "nodeKind": "l1Object",
+      "surfaceKind": "table",
+      "modelKind": "L1FieldMappingTableModel",
+      "selection": {
+        "primarySelectionKind": "l1Object",
+        "secondaryTargetKinds": [
+          "tableRow",
+          "tableCell",
+          "column",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "saveL1Mapping",
+          "deleteL1Mapping",
+          "discoverL1FieldRanges",
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "saveL1Mapping",
+          "deleteL1Mapping",
+          "discoverL1FieldRanges",
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l1Object.editorSet",
+      "variantId": "fields",
+      "variantLabel": "Fields",
+      "defaultVariant": true,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l1Object.previewSql",
+      "nodeKind": "l1Object",
+      "surfaceKind": "code",
+      "modelKind": "L1PreviewSqlModel",
+      "selection": {
+        "primarySelectionKind": "l1Object",
+        "secondaryTargetKinds": [
+          "codeRange",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l1Object.editorSet",
+      "variantId": "previewSql",
+      "variantLabel": "Preview SQL",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "vdbSchemaNamespace.objectsTable",
+      "nodeKind": "vdbSchemaNamespace",
+      "surfaceKind": "table",
+      "modelKind": "L2L3ObjectTableModel",
+      "selection": {
+        "primarySelectionKind": "vdbSchemaNamespace",
+        "secondaryTargetKinds": [
+          "tableRow",
+          "tableCell",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "createL2Object",
+          "createL3SavedQuery",
+          "deleteL2Object",
+          "deleteL3SavedQuery",
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "createL2Object",
+          "createL3SavedQuery",
+          "deleteL2Object",
+          "deleteL3SavedQuery",
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "vdbSchemaNamespace.editorSet",
+      "variantId": "objects",
+      "variantLabel": "Objects",
+      "defaultVariant": true,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "vdbSchemaNamespace.fieldsTable",
+      "nodeKind": "vdbSchemaNamespace",
+      "surfaceKind": "table",
+      "modelKind": "L2L3NamespaceFieldTableModel",
+      "selection": {
+        "primarySelectionKind": "vdbSchemaNamespace",
+        "secondaryTargetKinds": [
+          "tableRow",
+          "tableCell",
+          "column",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "vdbSchemaNamespace.editorSet",
+      "variantId": "fields",
+      "variantLabel": "Fields",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "vdbSchemaNamespace.graph",
+      "nodeKind": "vdbSchemaNamespace",
+      "surfaceKind": "graph",
+      "modelKind": "L2L3NamespaceGraphModel",
+      "selection": {
+        "primarySelectionKind": "vdbSchemaNamespace",
+        "secondaryTargetKinds": [
+          "graphNode",
+          "graphEdge",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "layoutState",
+        "compiledModelContext"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "surfacePatch",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "vdbSchemaNamespace.editorSet",
+      "variantId": "graph",
+      "variantLabel": "Graph",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l2Object.fieldsTable",
+      "nodeKind": "l2Object",
+      "surfaceKind": "table",
+      "modelKind": "L2ObjectFieldTableModel",
+      "selection": {
+        "primarySelectionKind": "l2Object",
+        "secondaryTargetKinds": [
+          "tableRow",
+          "tableCell",
+          "column",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "saveL2Object",
+          "deleteL2Object",
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "saveL2Object",
+          "deleteL2Object",
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l2Object.editorSet",
+      "variantId": "fields",
+      "variantLabel": "Fields",
+      "defaultVariant": true,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l2Object.graph",
+      "nodeKind": "l2Object",
+      "surfaceKind": "graph",
+      "modelKind": "L2ObjectGraphModel",
+      "selection": {
+        "primarySelectionKind": "l2Object",
+        "secondaryTargetKinds": [
+          "graphNode",
+          "graphEdge",
+          "graphHandle",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "saveL2Object",
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "saveL2Object",
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "layoutState",
+        "compiledModelContext"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "surfacePatch",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l2Object.editorSet",
+      "variantId": "graph",
+      "variantLabel": "Graph",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l2Object.sql",
+      "nodeKind": "l2Object",
+      "surfaceKind": "code",
+      "modelKind": "L2ObjectSqlModel",
+      "selection": {
+        "primarySelectionKind": "l2Object",
+        "secondaryTargetKinds": [
+          "codeRange",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "saveL2Object",
+          "compileVirtualDatabase",
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "saveL2Object",
+          "compileVirtualDatabase",
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "compiledModelContext"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l2Object.editorSet",
+      "variantId": "sql",
+      "variantLabel": "SQL",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l2Object.preview",
+      "nodeKind": "l2Object",
+      "surfaceKind": "table",
+      "modelKind": "PreviewResultTableModel",
+      "selection": {
+        "primarySelectionKind": "l2Object",
+        "secondaryTargetKinds": [
+          "tableRow",
+          "tableCell"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l2Object.editorSet",
+      "variantId": "preview",
+      "variantLabel": "Preview",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l3SavedQuery.sql",
+      "nodeKind": "l3SavedQuery",
+      "surfaceKind": "code",
+      "modelKind": "L3SavedQuerySqlModel",
+      "selection": {
+        "primarySelectionKind": "l3SavedQuery",
+        "secondaryTargetKinds": [
+          "codeRange",
+          "blockingIssue"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "saveL3SavedQuery",
+          "compileVirtualDatabase",
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "saveL3SavedQuery",
+          "compileVirtualDatabase",
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues",
+        "compiledModelContext"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l3SavedQuery.editorSet",
+      "variantId": "sql",
+      "variantLabel": "SQL",
+      "defaultVariant": true,
+      "clearsSecondaryOnVariantChange": true
+    },
+    {
+      "bindingId": "l3SavedQuery.preview",
+      "nodeKind": "l3SavedQuery",
+      "surfaceKind": "table",
+      "modelKind": "PreviewResultTableModel",
+      "selection": {
+        "primarySelectionKind": "l3SavedQuery",
+        "secondaryTargetKinds": [
+          "tableRow",
+          "tableCell"
+        ],
+        "clearsSecondaryOnPrimaryChange": true
+      },
+      "commands": {
+        "contextMenu": [
+          "previewVirtualDatabaseObject200"
+        ],
+        "commandBar": [
+          "previewVirtualDatabaseObject200"
+        ]
+      },
+      "modelInputs": [
+        "primarySelection",
+        "backendSurfaceModel",
+        "validationIssues"
+      ],
+      "modelOutputs": [
+        "commandRequest",
+        "dirtyState",
+        "secondarySelection",
+        "validationFocus"
+      ],
+      "surfaceSetId": "l3SavedQuery.editorSet",
+      "variantId": "preview",
+      "variantLabel": "Preview",
+      "defaultVariant": false,
+      "clearsSecondaryOnVariantChange": true
+    }
+  ]
+}

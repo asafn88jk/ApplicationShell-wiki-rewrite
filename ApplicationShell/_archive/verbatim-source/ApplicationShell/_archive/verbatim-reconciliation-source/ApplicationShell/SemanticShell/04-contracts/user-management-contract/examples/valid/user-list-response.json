@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "username": "admin",
+      "enabled": true,
+      "admin": true
+    }
+  ],
+  "total": 1
+}

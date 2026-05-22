@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/command-contracts/command-contract.schema.json",
+  "title": "LeumitDBCommandContractDeclaration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "purpose",
+    "inputSummary",
+    "validationSummary",
+    "changedFrontendResources",
+    "resultTargets",
+    "dispatchBoundary",
+    "persistenceBoundary"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../commands/schemas/command-id.schema.json"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validationSummary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changedFrontendResources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resultTargets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "editor toolbar status",
+          "Panel",
+          "toast",
+          "form field",
+          "table row",
+          "table cell",
+          "code range",
+          "graph node",
+          "graph edge",
+          "graph handle",
+          "management editor",
+          "operation overlay"
+        ]
+      }
+    },
+    "dispatchBoundary": {
+      "type": "string",
+      "const": "SemanticShell command runtime"
+    },
+    "operationOverlay": {
+      "type": "boolean"
+    },
+    "activeRuntimeConnectionRequired": {
+      "type": "boolean"
+    },
+    "persistenceBoundary": {
+      "type": "string",
+      "const": "command-runtime-or-explicit-api-where-specified"
+    },
+    "payloadKind": {
+      "type": "string",
+      "enum": [
+        "none",
+        "schemaRef",
+        "typedSummary"
+      ],
+      "description": "How the command payload boundary is declared."
+    },
+    "payloadSchema": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relative schema reference when payloadKind is schemaRef."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "payloadKind": {
+            "const": "schemaRef"
+          }
+        },
+        "required": [
+          "payloadKind"
+        ]
+      },
+      "then": {
+        "required": [
+          "payloadSchema"
+        ]
+      }
+    }
+  ]
+}

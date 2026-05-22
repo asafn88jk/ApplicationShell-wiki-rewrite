@@ -1,0 +1,13 @@
+{
+  "fixtureId": "l0-import-fixture-expected-results-v2",
+  "schema": "LDBFIX",
+  "inputs": [
+    { "sqlName": "LDBFIX.CUSTPF", "branch": "BASE_RELATION" },
+    { "sqlName": "LDBFIX.CUSTCITY", "branch": "DERIVED_RELATION" },
+    { "sqlName": "LDBFIX.ORDCUSTJ", "branch": "DERIVED_RELATION" },
+    { "sqlName": "LDBFIX.CUSTIX1", "branch": "ACCESS_PATH_PROVIDER", "createsRelationForInput": false },
+    { "sqlName": "LDBFIX.SQL_CUSTOMER", "branch": "BASE_RELATION" },
+    { "sqlName": "LDBFIX.SQL_ORDER", "branch": "BASE_RELATION" },
+    { "sqlName": "LDBFIX.ACTIVE_CUSTOMER_VIEW", "branch": "DERIVED_RELATION" }
+  ]
+}

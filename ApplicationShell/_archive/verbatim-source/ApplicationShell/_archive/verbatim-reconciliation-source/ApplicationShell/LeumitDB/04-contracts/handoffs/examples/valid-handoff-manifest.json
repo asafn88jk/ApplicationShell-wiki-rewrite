@@ -1,0 +1,52 @@
+{
+  "contractId": "leumitdb.handoffs",
+  "version": "1.0.0",
+  "handoffs": [
+    {
+      "id": "leumitdb.propose-from-evidence",
+      "title": "Propose from external evidence",
+      "triggerCommandId": "startHandoff",
+      "allowedSelectionKinds": [
+        "connectionProfile",
+        "metadataSet",
+        "virtualDatabase",
+        "schema",
+        "sqlObject"
+      ],
+      "inputKind": "leumitdbProviderRequest",
+      "outputKind": "virtualDatabaseProposal",
+      "providerCapability": "leumitdb.virtual-database.assist",
+      "reviewSurfaceBindingIds": [
+        "virtualDatabase.form",
+        "schema.table",
+        "sqlObject.code",
+        "schema.graph"
+      ],
+      "previewCommandId": "previewProposal",
+      "applyCommandId": "applyProposal",
+      "discardCommandId": "discardProposal"
+    },
+    {
+      "id": "leumitdb.propose-metadata-catalog-change",
+      "title": "Propose metadata catalog change",
+      "triggerCommandId": "startHandoff",
+      "allowedSelectionKinds": [
+        "metadataSet",
+        "schemaNamespace",
+        "importedTable",
+        "importedView"
+      ],
+      "inputKind": "leumitdbProviderRequest",
+      "outputKind": "metadataCatalogProposal",
+      "providerCapability": "leumitdb.metadata.assist",
+      "reviewSurfaceBindingIds": [
+        "metadataSet.graph",
+        "importedTable.form",
+        "importedView.form"
+      ],
+      "previewCommandId": "previewProposal",
+      "applyCommandId": "applyProposal",
+      "discardCommandId": "discardProposal"
+    }
+  ]
+}

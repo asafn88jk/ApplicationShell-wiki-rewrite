@@ -1,0 +1,32 @@
+{
+  "id": "contracts.leumitdb.l0-import",
+  "kind": "json-schema-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane C - SQL-visible L0 Contracts",
+  "sourceFiles": [
+    "contracts/l0-import/schemas/import-scope.schema.json",
+    "contracts/l0-import/schemas/l0-import-result.schema.json",
+    "contracts/l0-import/schemas/l0-relation.schema.json",
+    "contracts/l0-import/schemas/l0-column.schema.json",
+    "contracts/l0-import/schemas/l0-access-path.schema.json",
+    "contracts/l0-import/schemas/l0-relation-dependency.schema.json",
+    "contracts/l0-import/schemas/l0-constraint.schema.json",
+    "contracts/l0-import/schemas/l0-diagnostic.schema.json",
+    "contracts/l0-import/examples/valid/minimal-import-result.json",
+    "contracts/l0-import/examples/invalid/native-public-field.json",
+    "contracts/l0-import/examples/invalid/unbounded-import-scope.json",
+    "backend/src/main/java/com/leumitdb/ibmi/metadata/L0MetadataImportService.java",
+    "backend/src/test/java/com/leumitdb/ibmi/metadata/L0MetadataImportServiceTest.java"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "Every JSON object schema sets additionalProperties:false.",
+    "ImportScope requires connectionProfileId and at least one explicit include selector.",
+    "Public L0 relation and column payloads expose SQL-visible QSYS2/JDBC facts only.",
+    "Native DDS/JT400 record-format fields and sample-derived facts are excluded from public L0 schemas and covered by invalid fixtures.",
+    "node tools/contract-kernel/validate-contract-packs.mjs validates this pack manifest and valid/invalid JSON fixtures.",
+    "node tools/semantic-shell-guard/run.mjs scans public L0 schemas and backend DTOs for forbidden native/DDS/sample fields.",
+    "mvn -f backend/pom.xml test -Dtest=L0MetadataImportServiceTest verifies L0 import service behavior."
+  ],
+  "evidenceFile": "docs/reports/contracts/l0-import-evidence.md"
+}

@@ -1,0 +1,131 @@
+
+openapi: 3.1.0
+info:
+  title: LeumitDB Frontend API Boundary
+  version: 0.1.0
+  description: Frontend-facing API inventory for Lane E user, connection profile, and Avatica URL-builder needs plus existing shared endpoints by reference.
+servers:
+  - url: /api/leumitdb
+paths:
+  /login:
+    post:
+      operationId: frontendLogin
+      x-contract-pack: ../users/api/openapi.yaml#/paths/~1login/post
+      responses:
+        '200': { description: See users contract pack. }
+  /logout:
+    post:
+      operationId: frontendLogout
+      x-contract-pack: ../users/api/openapi.yaml#/paths/~1logout/post
+      responses:
+        '204': { description: See users contract pack. }
+  /me:
+    get:
+      operationId: frontendGetMe
+      x-contract-pack: ../users/api/openapi.yaml#/paths/~1me/get
+      responses:
+        '200': { description: See users contract pack. }
+  /connection-profiles:
+    get:
+      operationId: frontendListConnectionProfiles
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles/get
+      responses:
+        '200': { description: See IBM i connection profile contract pack. }
+    post:
+      operationId: frontendCreateConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles/post
+      responses:
+        '201': { description: See IBM i connection profile contract pack. }
+  /connection-profiles/current-active:
+    get:
+      operationId: frontendGetCurrentActiveConnection
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1current-active/get
+      responses:
+        '200': { description: See IBM i connection profile contract pack. }
+  /connection-profiles/disconnect:
+    post:
+      operationId: frontendDisconnectConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1disconnect/post
+      responses:
+        '204': { description: See IBM i connection profile contract pack. }
+  /connection-profiles/{connectionProfileId}:
+    get:
+      operationId: frontendGetConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1{connectionProfileId}/get
+      parameters: [ { name: connectionProfileId, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: See IBM i connection profile contract pack. }
+    put:
+      operationId: frontendUpdateConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1{connectionProfileId}/put
+      parameters: [ { name: connectionProfileId, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: See IBM i connection profile contract pack. }
+    delete:
+      operationId: frontendDeleteConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1{connectionProfileId}/delete
+      parameters: [ { name: connectionProfileId, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '204': { description: See IBM i connection profile contract pack. }
+  /connection-profiles/{connectionProfileId}/test:
+    post:
+      operationId: frontendTestConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1{connectionProfileId}~1test/post
+      parameters: [ { name: connectionProfileId, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: See IBM i connection profile contract pack. }
+  /connection-profiles/{connectionProfileId}/connect:
+    post:
+      operationId: frontendConnectConnectionProfile
+      x-contract-pack: ../ibmi-connection-profiles/api/openapi.yaml#/paths/~1connection-profiles~1{connectionProfileId}~1connect/post
+      parameters: [ { name: connectionProfileId, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: See IBM i connection profile contract pack. }
+  /status:
+    get:
+      operationId: frontendGetStatus
+      responses:
+        '200': { description: Existing management status endpoint; exact schema belongs to management/server contract pack. }
+  /virtual-databases:
+    get:
+      operationId: frontendListVirtualDatabases
+      responses:
+        '200': { description: Existing virtual database endpoint; exact schema belongs to virtual database contract pack. }
+  /virtual-databases/{id}/tree:
+    get:
+      operationId: frontendGetVirtualDatabaseTree
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: Existing tree endpoint; exact schema belongs to frontend/tree contract pack. }
+  /objects/{id}:
+    get:
+      operationId: frontendGetObject
+      parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+      responses:
+        '200': { description: Existing object endpoint; exact schema belongs to node/object contract pack. }
+  /objects/{id}/surface/{surfaceHostId}:
+    get:
+      operationId: frontendGetObjectSurface
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: surfaceHostId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Existing surface endpoint; exact schema belongs to surface binding contract pack. }
+  /commands:
+    post:
+      operationId: frontendExecuteCommand
+      responses:
+        '200': { description: Existing command runtime endpoint; exact schema belongs to command contract pack. }
+  /proposals/current:
+    get:
+      operationId: frontendGetCurrentProposal
+      responses:
+        '200': { description: Existing proposal endpoint; exact schema belongs to handoff/proposal contract pack. }
+  /saved-states:
+    get:
+      operationId: frontendListSavedStates
+      responses:
+        '200': { description: Existing saved-state endpoint; exact schema belongs to saved-states contract pack. }
+components:
+  schemas:
+    FrontendApiError: { $ref: ../schemas/FrontendApiError.schema.json }

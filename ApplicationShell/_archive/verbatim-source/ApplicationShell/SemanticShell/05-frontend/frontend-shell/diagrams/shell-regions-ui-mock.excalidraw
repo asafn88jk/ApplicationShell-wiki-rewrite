@@ -1,0 +1,530 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "type": "cameraUpdate",
+      "width": 1200,
+      "height": 900,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "x": 330,
+      "y": 25,
+      "text": "Frontend Shell Regions - UI Mock",
+      "fontSize": 30,
+      "strokeColor": "#1e1e1e"
+    },
+    {
+      "type": "rectangle",
+      "id": "frame",
+      "x": 80,
+      "y": 80,
+      "width": 1040,
+      "height": 700,
+      "backgroundColor": "#f8fafc",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2
+    },
+    {
+      "type": "rectangle",
+      "id": "top",
+      "x": 80,
+      "y": 80,
+      "width": 1040,
+      "height": 70,
+      "backgroundColor": "#dbe4ff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#4a9eed",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Top Bar: global context, command center, compact status",
+        "fontSize": 18
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "cmd",
+      "x": 390,
+      "y": 100,
+      "width": 290,
+      "height": 32,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#94a3b8",
+      "strokeWidth": 1,
+      "label": {
+        "text": "Command / Search",
+        "fontSize": 16
+      }
+    },
+    {
+      "type": "ellipse",
+      "id": "st1",
+      "x": 1010,
+      "y": 105,
+      "width": 18,
+      "height": 18,
+      "backgroundColor": "#b2f2bb",
+      "fillStyle": "solid",
+      "strokeColor": "#22c55e",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "id": "st2",
+      "x": 1042,
+      "y": 105,
+      "width": 18,
+      "height": 18,
+      "backgroundColor": "#fff3bf",
+      "fillStyle": "solid",
+      "strokeColor": "#f59e0b",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "id": "st3",
+      "x": 1074,
+      "y": 105,
+      "width": 18,
+      "height": 18,
+      "backgroundColor": "#a5d8ff",
+      "fillStyle": "solid",
+      "strokeColor": "#4a9eed",
+      "strokeWidth": 2
+    },
+    {
+      "type": "cameraUpdate",
+      "width": 1200,
+      "height": 900,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "rectangle",
+      "id": "activity",
+      "x": 80,
+      "y": 150,
+      "width": 72,
+      "height": 630,
+      "backgroundColor": "#e5dbff",
+      "fillStyle": "solid",
+      "strokeColor": "#8b5cf6",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Activity\nBar",
+        "fontSize": 17
+      }
+    },
+    {
+      "type": "ellipse",
+      "id": "ic1",
+      "x": 104,
+      "y": 190,
+      "width": 24,
+      "height": 24,
+      "backgroundColor": "#d0bfff",
+      "fillStyle": "solid",
+      "strokeColor": "#8b5cf6",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "id": "ic2",
+      "x": 104,
+      "y": 235,
+      "width": 24,
+      "height": 24,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeColor": "#8b5cf6",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "id": "ic3",
+      "x": 104,
+      "y": 280,
+      "width": 24,
+      "height": 24,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeColor": "#8b5cf6",
+      "strokeWidth": 2
+    },
+    {
+      "type": "ellipse",
+      "id": "ic4",
+      "x": 104,
+      "y": 325,
+      "width": 24,
+      "height": 24,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeColor": "#8b5cf6",
+      "strokeWidth": 2
+    },
+    {
+      "type": "rectangle",
+      "id": "primary",
+      "x": 152,
+      "y": 150,
+      "width": 235,
+      "height": 630,
+      "backgroundColor": "#fff3bf",
+      "fillStyle": "solid",
+      "strokeColor": "#f59e0b",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Primary Side Bar\nactive navigation / view",
+        "fontSize": 17
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "tree1",
+      "x": 175,
+      "y": 205,
+      "width": 185,
+      "height": 34,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#f59e0b",
+      "strokeWidth": 1,
+      "label": {
+        "text": "Virtual Databases",
+        "fontSize": 15
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "tree2",
+      "x": 195,
+      "y": 255,
+      "width": 165,
+      "height": 30,
+      "backgroundColor": "#ffd8a8",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#f59e0b",
+      "strokeWidth": 1,
+      "label": {
+        "text": "APP@SEM",
+        "fontSize": 15
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "tree3",
+      "x": 215,
+      "y": 300,
+      "width": 145,
+      "height": 30,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#f59e0b",
+      "strokeWidth": 1,
+      "label": {
+        "text": "CUST#",
+        "fontSize": 15
+      }
+    },
+    {
+      "type": "cameraUpdate",
+      "width": 800,
+      "height": 600,
+      "x": 300,
+      "y": 130
+    },
+    {
+      "type": "rectangle",
+      "id": "editor",
+      "x": 387,
+      "y": 150,
+      "width": 493,
+      "height": 450,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "strokeColor": "#1e1e1e",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Editor Area\nmain work surface",
+        "fontSize": 20
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "tabbar",
+      "x": 405,
+      "y": 170,
+      "width": 455,
+      "height": 38,
+      "backgroundColor": "#f1f5f9",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#94a3b8",
+      "strokeWidth": 1
+    },
+    {
+      "type": "rectangle",
+      "id": "tab1",
+      "x": 420,
+      "y": 176,
+      "width": 150,
+      "height": 26,
+      "backgroundColor": "#a5d8ff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#4a9eed",
+      "strokeWidth": 1,
+      "label": {
+        "text": "SQL View",
+        "fontSize": 14
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "canvas",
+      "x": 430,
+      "y": 240,
+      "width": 400,
+      "height": 260,
+      "backgroundColor": "#f8fafc",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#cbd5e1",
+      "strokeWidth": 1
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "x": 455,
+      "y": 275,
+      "text": "select CUST@ID, NAME#\nfrom APP@SEM.CUST#\nwhere STATUS = 'ACTIVE'",
+      "fontSize": 20,
+      "strokeColor": "#334155"
+    },
+    {
+      "type": "rectangle",
+      "id": "panel",
+      "x": 387,
+      "y": 600,
+      "width": 493,
+      "height": 180,
+      "backgroundColor": "#c3fae8",
+      "fillStyle": "solid",
+      "strokeColor": "#06b6d4",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Panel: diagnostics, logs, results, preview, jobs",
+        "fontSize": 17
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "pills",
+      "x": 415,
+      "y": 620,
+      "width": 300,
+      "height": 32,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#06b6d4",
+      "strokeWidth": 1,
+      "label": {
+        "text": "Results | Diagnostics | Jobs",
+        "fontSize": 15
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "result",
+      "x": 425,
+      "y": 675,
+      "width": 395,
+      "height": 55,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#94a3b8",
+      "strokeWidth": 1,
+      "label": {
+        "text": "3 rows returned - Avatica smoke query",
+        "fontSize": 16
+      }
+    },
+    {
+      "type": "cameraUpdate",
+      "width": 800,
+      "height": 600,
+      "x": 380,
+      "y": 130
+    },
+    {
+      "type": "rectangle",
+      "id": "secondary",
+      "x": 880,
+      "y": 150,
+      "width": 240,
+      "height": 630,
+      "backgroundColor": "#eebefa",
+      "fillStyle": "solid",
+      "strokeColor": "#ec4899",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Secondary Side Bar\ncontextual inspector\noptional / auto-open",
+        "fontSize": 17
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "inspect1",
+      "x": 905,
+      "y": 215,
+      "width": 190,
+      "height": 46,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#ec4899",
+      "strokeWidth": 1,
+      "label": {
+        "text": "Selection Details",
+        "fontSize": 16
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "inspect2",
+      "x": 905,
+      "y": 285,
+      "width": 190,
+      "height": 46,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#ec4899",
+      "strokeWidth": 1,
+      "label": {
+        "text": "Column Type Facts",
+        "fontSize": 16
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "inspect3",
+      "x": 905,
+      "y": 355,
+      "width": 190,
+      "height": 46,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#ec4899",
+      "strokeWidth": 1,
+      "label": {
+        "text": "Validation Issues",
+        "fontSize": 16
+      }
+    },
+    {
+      "type": "cameraUpdate",
+      "width": 1200,
+      "height": 900,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "rectangle",
+      "id": "overlay",
+      "x": 470,
+      "y": 255,
+      "width": 330,
+      "height": 190,
+      "backgroundColor": "#ffffff",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#ef4444",
+      "strokeWidth": 3,
+      "opacity": 92,
+      "label": {
+        "text": "Overlay Host\nmodals, toasts, context menus",
+        "fontSize": 19
+      }
+    },
+    {
+      "type": "rectangle",
+      "id": "toast",
+      "x": 760,
+      "y": 690,
+      "width": 285,
+      "height": 48,
+      "backgroundColor": "#ffc9c9",
+      "fillStyle": "solid",
+      "roundness": {
+        "type": 3
+      },
+      "strokeColor": "#ef4444",
+      "strokeWidth": 2,
+      "label": {
+        "text": "Toast: Compile failed - 2 issues",
+        "fontSize": 16
+      }
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "x": 235,
+      "y": 815,
+      "text": "No dedicated status bar in v1 - compact status lives in the Top Bar. Shell owns layout; modules fill assigned regions only.",
+      "fontSize": 18,
+      "strokeColor": "#475569"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

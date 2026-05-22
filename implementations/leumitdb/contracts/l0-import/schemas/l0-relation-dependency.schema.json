@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-relation-dependency.schema.json",
+  "title": "L0RelationDependency",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dependencyId", "dependentRelationId", "referencedRelationId", "dependencyKind"],
+  "properties": {
+    "dependencyId": { "$ref": "#/$defs/nonEmptyString" },
+    "dependentRelationId": { "$ref": "#/$defs/nonEmptyString" },
+    "referencedRelationId": { "$ref": "#/$defs/nonEmptyString" },
+    "dependencyKind": {
+      "type": "string",
+      "enum": ["VIEW_REFERENCES_RELATION", "DERIVED_RELATION_REFERENCES_RELATION", "FOREIGN_KEY_REFERENCES_RELATION"]
+    }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,21 @@
+cases:
+  - name: valid handoff manifest passes schema
+    schema: ../schemas/handoff-manifest.schema.json
+    example: ../examples/valid-handoff-manifest.json
+    expect: valid
+  - name: valid handoff request passes schema
+    schema: ../schemas/handoff-request.schema.json
+    example: ../examples/valid-handoff-request.json
+    expect: valid
+  - name: valid handoff proposal passes schema
+    schema: ../schemas/handoff-proposal.schema.json
+    example: ../examples/valid-handoff-proposal.json
+    expect: valid
+  - name: valid handoff preview result passes schema
+    schema: ../schemas/handoff-result.schema.json
+    example: ../examples/valid-handoff-result-previewed.json
+    expect: valid
+  - name: settings selection handoff is rejected
+    schema: ../schemas/handoff-request.schema.json
+    example: ../examples/invalid-handoff-settings-selection.json
+    expect: invalid

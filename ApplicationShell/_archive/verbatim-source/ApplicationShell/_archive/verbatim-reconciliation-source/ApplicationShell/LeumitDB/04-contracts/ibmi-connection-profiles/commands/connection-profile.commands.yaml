@@ -1,0 +1,76 @@
+
+version: 0.1.0
+owner: LeumitDB
+scope: ibmi-connection-profiles
+commands:
+  - id: createConnectionProfile
+    purpose: Create a profile owned by the current LeumitDB user.
+    inputSchema: ../schemas/CreateConnectionProfileRequest.schema.json
+    requiresEnabledUser: true
+    preview: false
+    persistenceEffect: insert connection_profiles row with encrypted IBM i password
+    resultSchema: ../schemas/ConnectionProfileView.schema.json
+    refreshes:
+      - connectionProfiles
+  - id: updateConnectionProfile
+    purpose: Update a profile owned by the current LeumitDB user; name comes from selection/path and is not renamed.
+    inputSchema: ../schemas/UpdateConnectionProfileRequest.schema.json
+    requiresEnabledUser: true
+    preview: false
+    persistenceEffect: update owned connection_profiles row; replace encrypted password only when ibmiPassword is present
+    resultSchema: ../schemas/ConnectionProfileView.schema.json
+    refreshes:
+      - connectionProfiles
+  - id: deleteConnectionProfile
+    purpose: Delete a profile owned by the current LeumitDB user.
+    input:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1 }
+    requiresEnabledUser: true
+    preview: true
+    persistenceEffect: delete owned connection_profiles row; clear active runtime connection if it points at this profile
+    result: noContent
+    refreshes:
+      - connectionProfiles
+      - activeRuntimeConnection
+  - id: testConnectionProfile
+    purpose: Open then close direct JT400 JDBC access using an owned profile; do not change active runtime connection.
+    input:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1 }
+    requiresEnabledUser: true
+    operationOverlay: blocking
+    persistenceEffect: none
+    result:
+      type: object
+      required: [profileName, success]
+  - id: connectConnectionProfile
+    purpose: Open or verify direct JT400 JDBC access and set the current user's active runtime connection.
+    input:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1 }
+    requiresEnabledUser: true
+    operationOverlay: blocking
+    persistenceEffect: runtime-state-only
+    resultSchema: ../schemas/ActiveRuntimeConnectionView.schema.json
+    refreshes:
+      - connectionProfiles
+      - activeRuntimeConnection
+  - id: disconnectConnectionProfile
+    purpose: Clear the current user's active runtime connection.
+    input:
+      type: object
+      additionalProperties: false
+    requiresEnabledUser: true
+    operationOverlay: blocking
+    persistenceEffect: runtime-state-only
+    result: noContent
+    refreshes:
+      - connectionProfiles
+      - activeRuntimeConnection

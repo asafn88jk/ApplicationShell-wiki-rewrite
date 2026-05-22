@@ -1,0 +1,14 @@
+{
+  "commandId": "importMetadata",
+  "source": "metadataCatalog.toolbar",
+  "primarySelection": {
+    "activityId": "metadataCatalog.activity",
+    "nodeKind": "metadataSet",
+    "nodeId": "33333333-3333-4333-8333-333333333333"
+  },
+  "payload": {
+    "metadataSetId": "33333333-3333-4333-8333-333333333333"
+  },
+  "kind": "apply",
+  "requestId": "cmd-2026-05-18-001"
+}

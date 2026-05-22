@@ -1,0 +1,11 @@
+flowchart TD
+  Raw[Raw IBM i bytes] --> Codec[Backend text codec]
+  Codec --> Meta[CCSID/decode metadata]
+  Codec --> Unicode[Unicode logical text]
+  Meta --> Policy[Editor bidi policy]
+  Unicode --> Editor[CodeMirror document]
+  Policy --> Direction[direction auto/ltr/rtl]
+  Policy --> Isolates[bidi isolate ranges]
+  Direction --> Render[Visual rendering]
+  Isolates --> Render
+  Editor --> Save[Save unchanged Unicode draft]

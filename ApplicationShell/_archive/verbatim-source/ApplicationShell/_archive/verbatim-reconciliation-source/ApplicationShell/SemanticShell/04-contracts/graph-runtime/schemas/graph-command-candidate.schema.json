@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://applicationshell.local/schemas/semantic-shell/graph-command-candidate.schema.json",
+  "title": "GraphCommandCandidate",
+  "type": "object",
+  "required": ["candidateId", "surfaceId", "commandId", "gesture", "target"],
+  "additionalProperties": false,
+  "properties": {
+    "candidateId": { "type": "string", "minLength": 1 },
+    "surfaceId": { "type": "string", "minLength": 1 },
+    "commandId": { "type": "string", "minLength": 1 },
+    "gesture": { "enum": ["connect", "deleteEdge", "editEdge", "validateGraph", "layoutGraph"] },
+    "target": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "additionalProperties": true,
+      "properties": {
+        "kind": { "enum": ["graphNode", "graphEdge", "graphHandle", "graphSurface"] },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "payload": { "type": "object", "additionalProperties": true }
+  }
+}

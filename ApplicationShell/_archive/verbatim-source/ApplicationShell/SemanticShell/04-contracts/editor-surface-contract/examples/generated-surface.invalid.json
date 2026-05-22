@@ -1,0 +1,17 @@
+{
+  "contractVersion": "semantic-shell.editor-surface-binding.v1",
+  "id": "Item Details",
+  "surfaceKind": "free-pane",
+  "nodeKinds": [],
+  "load": {
+    "kind": "fetch",
+    "commandId": "item.load"
+  },
+  "modelTemplate": {
+    "kind": "form-details",
+    "dataPath": "data"
+  },
+  "changeHandling": {
+    "mode": "command"
+  }
+}

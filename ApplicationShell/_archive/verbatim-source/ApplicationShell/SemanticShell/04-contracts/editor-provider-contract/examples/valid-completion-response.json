@@ -1,0 +1,1 @@
+{"documentVersion":7,"requestId":"sql-1-v7-semantic-shell.calcite-1","providerId":"semantic-shell.calcite","from":7,"options":[{"label":"LDB_CLAIM_YEAR","kind":"function","apply":"LDB_CLAIM_YEAR(","detail":"INTEGER LDB_CLAIM_YEAR(DATE)","info":"Authored Java function available on backend classpath","source":"java-classpath","section":"functions/operators"}]}

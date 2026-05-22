@@ -1,0 +1,15 @@
+{
+  "status": "rejected",
+  "message": "Command payload needs changes before apply.",
+  "issues": [
+    {
+      "severity": "error",
+      "code": "missing-required-field",
+      "message": "Required payload field is missing.",
+      "target": {
+        "path": "payload.name"
+      }
+    }
+  ],
+  "toast": "Command rejected."
+}

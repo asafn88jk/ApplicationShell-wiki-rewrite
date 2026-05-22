@@ -1,0 +1,15 @@
+{
+  "id": "readModel.example.widget",
+  "kind": "readModel",
+  "modelId": "models.example.widget",
+  "identity": {
+    "field": "widgetId"
+  },
+  "query": {
+    "providerId": "query.example.widgets",
+    "changedResourceType": "example.widget"
+  },
+  "docs": {
+    "generatedPath": "ApplicationShell/docs/vault/Generated/Read Models/example.widget.md"
+  }
+}

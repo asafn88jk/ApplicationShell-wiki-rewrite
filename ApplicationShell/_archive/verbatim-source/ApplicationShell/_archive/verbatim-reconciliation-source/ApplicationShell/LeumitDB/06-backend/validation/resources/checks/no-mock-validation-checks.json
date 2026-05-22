@@ -1,0 +1,23 @@
+{
+  "checkPackId": "validation-no-mock-checks-v1",
+  "checks": [
+    {
+      "id": "shacl-files-load-and-parse",
+      "type": "backend-integration",
+      "requires": ["Jena 6.0.0", "packaged SHACL shape files"],
+      "asserts": ["all shape files load with RDFDataMgr", "Shapes.parse succeeds", "shape metadata includes issueCode values"]
+    },
+    {
+      "id": "invalid-vdb-maps-to-issues",
+      "type": "backend-integration",
+      "requires": ["invalid virtual database fixture", "LeumitDbValidationService"],
+      "asserts": ["validateVirtualDatabase returns rejected result", "issue source is jena-shacl", "target is focusable by the frontend contract"]
+    },
+    {
+      "id": "compile-publish-block-on-validation",
+      "type": "backend-integration",
+      "requires": ["command dispatcher", "validation service", "compiler service"],
+      "asserts": ["compile does not run after validation errors", "publish does not run after validation errors", "no partial saved data is written"]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "operationStarted",
+  "message": "Metadata fetch started.",
+  "operationId": "operation.metadata-fetch.123",
+  "panel": {
+    "type": "operation",
+    "id": "operation.metadata-fetch.123"
+  }
+}

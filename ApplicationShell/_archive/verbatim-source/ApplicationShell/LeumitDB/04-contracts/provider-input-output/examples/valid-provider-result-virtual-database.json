@@ -1,0 +1,36 @@
+{
+  "requestId": "provider-request:vdb:001",
+  "status": "succeeded",
+  "messages": [
+    {
+      "severity": "info",
+      "text": "Proposed SQL view and relationship updates for review."
+    }
+  ],
+  "proposedChangeGroup": {
+    "id": "proposal:claims-vdb:001",
+    "title": "Add claims member summary view",
+    "summary": "Adds one SQL object and one relationship proposal.",
+    "outputKind": "virtualDatabaseProposal",
+    "payload": {
+      "proposalKind": "virtualDatabaseUpdate",
+      "reviewSurfaceBindingId": "virtualDatabase.form",
+      "changes": [
+        {
+          "op": "add",
+          "path": "/schemas/CLAIMS/sqlObjects/CLAIMS_MEMBER_SUMMARY",
+          "summary": "Create SQL view for member-level claim totals.",
+          "value": {
+            "objectKind": "view",
+            "sql": "select member_id, count(*) as claim_count from CLAIMS_VIEW group by member_id"
+          }
+        },
+        {
+          "op": "add",
+          "path": "/schemas/default/relationships/member_to_claim",
+          "summary": "Add authored relationship between member and claim view."
+        }
+      ]
+    }
+  }
+}

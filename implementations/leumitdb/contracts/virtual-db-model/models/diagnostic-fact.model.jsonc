@@ -1,0 +1,105 @@
+{
+  "id": "model.ibmi.diagnostic-fact",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": {
+    "field": "diagnosticFactId"
+  },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-workbench/resources/jt400-diagnostics-and-progress.md"
+  ],
+  "shape": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "diagnosticFactId",
+      "source",
+      "severity",
+      "code",
+      "message",
+      "retryable"
+    ],
+    "properties": {
+      "diagnosticFactId": {
+        "type": "string",
+        "pattern": "^diagfact_[a-z0-9_]+$"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "jt400",
+          "jdbc",
+          "qsys2",
+          "calcite",
+          "avatica",
+          "sidecar"
+        ]
+      },
+      "severity": {
+        "type": "string",
+        "enum": [
+          "info",
+          "warning",
+          "error"
+        ]
+      },
+      "code": {
+        "type": "string",
+        "minLength": 1
+      },
+      "exceptionClass": {
+        "type": "string"
+      },
+      "sqlState": {
+        "type": "string"
+      },
+      "vendorCode": {
+        "type": "integer"
+      },
+      "ibmiObjectTarget": {
+        "$ref": "#/$defs/IbmiObjectTarget"
+      },
+      "retryable": {
+        "type": "boolean"
+      },
+      "message": {
+        "type": "string",
+        "minLength": 1
+      },
+      "technicalDetail": {
+        "type": "string"
+      }
+    },
+    "forbiddenProperties": [
+      "stackTrace",
+      "rawException",
+      "unboundedLog"
+    ],
+    "$defs": {
+      "IbmiObjectTarget": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "libraryName",
+          "objectName"
+        ],
+        "properties": {
+          "libraryName": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_#$@]+$"
+          },
+          "objectName": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_#$@]+$"
+          },
+          "memberName": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_#$@]+$"
+          }
+        }
+      }
+    }
+  }
+}

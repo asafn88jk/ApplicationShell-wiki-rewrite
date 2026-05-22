@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-activity-tree-node.schema.json",
+  "title": "leumitdb-activity-tree-node",
+  "description": "Runtime LeumitDB explorer activity tree node.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activityId",
+    "node"
+  ],
+  "properties": {
+    "activityId": {
+      "enum": [
+        "connections.activity",
+        "metadataCatalog.activity",
+        "virtualDatabases.activity",
+        "functionPacks.activity",
+        "management.activity"
+      ]
+    },
+    "node": {
+      "$ref": "#/$defs/treeNode"
+    }
+  },
+  "$defs": {
+    "treeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "surfaceBindingId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "connectionProfile",
+            "metadataSet",
+            "schemaNamespace",
+            "importedTable",
+            "importedView",
+            "virtualDatabase",
+            "schema",
+            "sqlObject",
+            "serverInstance",
+            "functionPack",
+            "functionSourceFile",
+            "savedState",
+            "vdbSchemaNamespace",
+            "l1Object",
+            "l2Object",
+            "l3SavedQuery"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surfaceBindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "functionPack.form",
+            "functionSource.code",
+            "savedState.form",
+            "l1Object.fieldsTable",
+            "l1Object.previewSql",
+            "vdbSchemaNamespace.objectsTable",
+            "vdbSchemaNamespace.fieldsTable",
+            "vdbSchemaNamespace.graph",
+            "l2Object.fieldsTable",
+            "l2Object.graph",
+            "l2Object.sql",
+            "l2Object.preview",
+            "l3SavedQuery.sql",
+            "l3SavedQuery.preview"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/treeNode"
+          }
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    }
+  }
+}

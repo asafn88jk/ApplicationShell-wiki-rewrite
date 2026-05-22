@@ -1,0 +1,7 @@
+{
+  "commandId": "shell.refresh.active-surface",
+  "source": "semantic-shell.command-palette",
+  "payload": {
+    "reason": "user-request"
+  }
+}

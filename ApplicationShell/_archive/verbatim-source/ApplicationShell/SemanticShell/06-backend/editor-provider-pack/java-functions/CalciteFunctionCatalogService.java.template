@@ -1,0 +1,13 @@
+package ${client.package}.semanticshell.editor.functions;
+
+import java.util.List;
+
+/**
+ * Client backend service boundary consumed by the optional Calcite editor module.
+ * Backend truth, permissions, classpath scanning, and catalog selection remain
+ * client-owned. Unavailable providers return an empty list instead of failing the
+ * SemanticShell editor core.
+ */
+public interface CalciteFunctionCatalogService {
+    List<CalciteFunctionDescriptor> functionsAvailableTo(EditorProviderPrincipal principal, String virtualCatalogId);
+}

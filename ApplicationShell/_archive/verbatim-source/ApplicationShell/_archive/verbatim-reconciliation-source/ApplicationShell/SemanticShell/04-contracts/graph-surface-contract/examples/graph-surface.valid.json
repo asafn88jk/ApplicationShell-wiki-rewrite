@@ -1,0 +1,104 @@
+{
+  "instance": {
+    "contractVersion": "semantic-shell.graph-instance.v1",
+    "graphId": "workspace-map",
+    "graphType": "dependency-map",
+    "title": "Workspace Map",
+    "schemaId": "dependency-map",
+    "schemaVersion": "1.0.0",
+    "modeCapabilities": [
+      "explore",
+      "layout",
+      "review"
+    ],
+    "nodes": [
+      {
+        "id": "node-a",
+        "nodeType": "entity",
+        "label": "Node A",
+        "data": {
+          "summary": "Entry node"
+        },
+        "position": {
+          "x": 80,
+          "y": 120
+        },
+        "capabilities": [
+          "select",
+          "inspect"
+        ]
+      },
+      {
+        "id": "node-b",
+        "nodeType": "entity",
+        "label": "Node B",
+        "data": {
+          "summary": "Linked node"
+        },
+        "position": {
+          "x": 320,
+          "y": 120
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge-a-b",
+        "edgeType": "relates-to",
+        "source": "node-a",
+        "target": "node-b",
+        "label": "relates",
+        "data": {}
+      }
+    ],
+    "layout": {
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      },
+      "nodePositions": [
+        {
+          "nodeId": "node-a",
+          "x": 80,
+          "y": 120,
+          "pinned": true
+        },
+        {
+          "nodeId": "node-b",
+          "x": 320,
+          "y": 120
+        }
+      ]
+    }
+  },
+  "session": {
+    "contractVersion": "semantic-shell.graph-session-state.v1",
+    "graphId": "workspace-map",
+    "bindingId": "workspace-graph",
+    "mode": "explore",
+    "selectedNodeIds": [
+      "node-a"
+    ],
+    "selectedEdgeIds": [],
+    "expandedNodeIds": [
+      "node-a"
+    ],
+    "filters": {
+      "showHidden": false
+    }
+  },
+  "change": {
+    "contractVersion": "semantic-shell.graph-surface-change.v1",
+    "changeKind": "graph.layout",
+    "graphId": "workspace-map",
+    "nodePositions": [
+      {
+        "nodeId": "node-a",
+        "x": 96,
+        "y": 128,
+        "pinned": true
+      }
+    ]
+  }
+}

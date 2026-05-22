@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: leumitdb-backend
+
+server:
+  port: 8080
+
+leumitdb:
+  avatica:
+    port: 8765
+
+  semantic:
+    store:
+      dataset-path: ${LEUMITDB_SEMANTIC_STORE_DATASET_PATH:data/semantic-shell/jena-dataset}

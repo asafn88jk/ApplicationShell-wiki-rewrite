@@ -1,0 +1,66 @@
+package {{packageName}}.semanticshell.editor;
+
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Client-owned completion provider seam for SemanticShell editor integrations.
+ * Implementations must permission-filter all symbols before returning them.
+ */
+public interface EditorCompletionService {
+    EditorCompletionResponse complete(EditorCompletionRequest request, EditorProviderPrincipal principal);
+
+    default void cancel(String requestId, EditorProviderPrincipal principal) {
+        // Optional: register cancellable provider work by requestId in the implementation.
+    }
+
+    record EditorCompletionRequest(
+            String documentId,
+            long documentVersion,
+            String profileId,
+            String providerId,
+            int cursorOffset,
+            String text,
+            Map<String, Object> context,
+            String requestId
+    ) {
+        public EditorCompletionRequest withProviderId(String nextProviderId) {
+            return new EditorCompletionRequest(documentId, documentVersion, profileId, nextProviderId, cursorOffset, text, context, requestId);
+        }
+    }
+
+    record EditorCompletionResponse(
+            long documentVersion,
+            String providerId,
+            int from,
+            List<EditorCompletionOption> options,
+            String requestId,
+            String status,
+            String reason
+    ) {
+        public static EditorCompletionResponse unavailable(EditorCompletionRequest request, String reason) {
+            return new EditorCompletionResponse(request.documentVersion(), request.providerId(), request.cursorOffset(), List.of(), request.requestId(), "unavailable", reason);
+        }
+    }
+
+    record EditorCompletionOption(
+            String label,
+            String kind,
+            String apply,
+            String detail,
+            String info,
+            String source,
+            Integer boost,
+            String section
+    ) {}
+
+    record EditorProviderPrincipal(
+            String subjectId,
+            List<String> roles,
+            List<String> permissions
+    ) {
+        public boolean canReadProvider(String providerId) {
+            return permissions != null && permissions.contains("semantic-shell.editor.provider." + providerId + ".read");
+        }
+    }
+}

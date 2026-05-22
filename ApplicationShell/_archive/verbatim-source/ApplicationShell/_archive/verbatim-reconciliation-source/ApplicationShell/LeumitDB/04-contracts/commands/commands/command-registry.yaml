@@ -1,0 +1,566 @@
+contract: leumitdb-commands
+commandIds:
+- id: login
+  domain: access
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: logout
+  domain: access
+  payloadKind: none
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createConnectionProfile
+  domain: connections
+  payloadKind: schemaRef
+  payloadSchema: ../../ibmi-connection-profiles/schemas/CreateConnectionProfileRequest.schema.json
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateConnectionProfile
+  domain: connections
+  payloadKind: schemaRef
+  payloadSchema: ../../ibmi-connection-profiles/schemas/UpdateConnectionProfileRequest.schema.json
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteConnectionProfile
+  domain: connections
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: testConnectionProfile
+  domain: connections
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: connectConnectionProfile
+  domain: connections
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: disconnectConnectionProfile
+  domain: connections
+  payloadKind: none
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createMetadataSet
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateMetadataSet
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteMetadataSet
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: cloneMetadataSet
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: addInputSqlName
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: removeInputSqlName
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: importMetadata
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: true
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: refreshMetadata
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: true
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createSchemaNamespace
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateSchemaNamespace
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSchemaNamespace
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: assignToSchemaNamespace
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL0Relationship
+  domain: metadataCatalog
+  payloadKind: schemaRef
+  payloadSchema: ../../l0-relationships/schemas/l0-relationship.schema.json
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateL0Relationship
+  domain: metadataCatalog
+  payloadKind: schemaRef
+  payloadSchema: ../../l0-relationships/schemas/l0-relationship.schema.json
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL0Relationship
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: validateMetadataSet
+  domain: metadataCatalog
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: cloneVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createSchema
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateSchema
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSchema
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: addFromGlobalMetadataSet
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createSqlObject
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveSqlObject
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSqlObject
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createRelationship
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: updateRelationship
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteRelationship
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveFieldMappings
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL1Mapping
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveL1Mapping
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL1Mapping
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: discoverL1FieldRanges
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: true
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: previewVirtualDatabaseObject200
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: true
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL2Object
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveL2Object
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL2Object
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createL3SavedQuery
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveL3SavedQuery
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteL3SavedQuery
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: validateVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: compileVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: publishVirtualDatabase
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: previewProposal
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: applyProposal
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: discardProposal
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: startHandoff
+  domain: virtualDatabases
+  payloadKind: schemaRef
+  payloadSchema: ../../handoffs/schemas/handoff-request.schema.json
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: cancelHandoff
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveState
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: restoreState
+  domain: virtualDatabases
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: createFunctionPack
+  domain: functionPacks
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: saveFunctionSource
+  domain: functionPacks
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: compileFunctionPack
+  domain: functionPacks
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: publishFunctionPack
+  domain: functionPacks
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: retireFunctionPack
+  domain: functionPacks
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: true
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: true
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: startAvaticaServer
+  domain: management
+  payloadKind: none
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: stopAvaticaServer
+  domain: management
+  payloadKind: none
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: activateCompiledSchema
+  domain: management
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+- id: deleteSavedState
+  domain: management
+  payloadKind: typedSummary
+  dispatchBoundary: SemanticShell command runtime
+  operationOverlayRequired: false
+  activeRuntimeConnectionRequired: false
+  validationBeforeExecution: false
+  persistenceBoundary: command-runtime-or-explicit-api-where-specified
+rules:
+- Explorer context menus and editor toolbars use these same ids.
+- Backend validation decides command result.
+- Saved data changes go through command runtime or an explicit CRUD API where another
+  contract specifies one.
+- Import and refresh use the current user active runtime connection; command payloads
+  do not carry IBM i passwords.

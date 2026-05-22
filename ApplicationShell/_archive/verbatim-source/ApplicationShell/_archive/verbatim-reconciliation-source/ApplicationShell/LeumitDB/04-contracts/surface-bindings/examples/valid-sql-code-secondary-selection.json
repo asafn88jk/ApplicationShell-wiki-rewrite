@@ -1,0 +1,9 @@
+{
+  "surfaceKind": "code",
+  "bindingId": "l3SavedQuery.sql",
+  "targetKind": "codeRange",
+  "targetId": "range:12:4-12:27",
+  "data": {
+    "blockingIssueId": "issue:missing-column"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leumitdb.local/contracts/l0-import/l0-import-result.schema.json",
+  "title": "L0ImportResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["importId", "scope", "relations", "accessPaths", "constraints", "dependencies", "diagnostics", "sourceSummary"],
+  "properties": {
+    "importId": { "$ref": "#/$defs/nonEmptyString" },
+    "scope": { "$ref": "import-scope.schema.json" },
+    "relations": {
+      "type": "array",
+      "items": { "$ref": "l0-relation.schema.json" }
+    },
+    "accessPaths": {
+      "type": "array",
+      "items": { "$ref": "l0-access-path.schema.json" }
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "$ref": "l0-constraint.schema.json" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "l0-relation-dependency.schema.json" }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": { "$ref": "l0-diagnostic.schema.json" }
+    },
+    "sourceSummary": { "$ref": "#/$defs/sourceSummary" }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "sourceSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metadataSources", "relationCount", "columnCount", "diagnosticCount"],
+      "properties": {
+        "importedAt": { "type": "string", "format": "date-time" },
+        "metadataSources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["QSYS2", "JDBC_DATABASE_METADATA", "JT400_DIAGNOSTIC"] }
+        },
+        "jt400UsedForDiagnostics": { "type": "boolean" },
+        "relationCount": { "type": "integer", "minimum": 0 },
+        "columnCount": { "type": "integer", "minimum": 0 },
+        "diagnosticCount": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

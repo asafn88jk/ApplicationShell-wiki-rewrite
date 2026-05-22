@@ -1,0 +1,21 @@
+{
+  "id": "draft.example.widget",
+  "kind": "draftModel",
+  "draftModelId": "drafts.example.widget",
+  "sourceReadModelId": "models.example.widget",
+  "editableFields": [
+    "displayName",
+    "description"
+  ],
+  "localHints": [
+    {
+      "field": "displayName",
+      "rule": "requiredText"
+    }
+  ],
+  "commands": {
+    "preview": "commands.example.widget.preview",
+    "apply": "commands.example.widget.apply",
+    "saveAsDraft": "commands.example.widget.saveDraft"
+  }
+}

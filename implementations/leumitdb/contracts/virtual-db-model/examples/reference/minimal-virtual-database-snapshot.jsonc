@@ -1,0 +1,69 @@
+{
+  "virtualDatabaseSnapshot": {
+    "virtualDatabaseSnapshotId": "snap_demo",
+    "virtualDatabaseId": "vdb_demo",
+    "compiledAt": "2026-05-15T16:05:00Z",
+    "metadataSnapshotIds": ["l0_demo"],
+    "semanticSchemas": [
+      {
+        "schemaId": "schema_demo",
+        "name": "APP@SEM",
+        "sqlVisibleObjects": [
+          {
+            "objectId": "obj_customer",
+            "name": "CUST#",
+            "kind": "TABLE",
+            "columns": [
+              {
+                "name": "CUST@ID",
+                "ordinal": 1,
+                "sourceSqlTypeName": "DECIMAL",
+                "calciteTypeName": "DECIMAL",
+                "nullable": false,
+                "sourceColumnId": "col_cust_id"
+              },
+              {
+                "name": "NAME#",
+                "ordinal": 2,
+                "sourceSqlTypeName": "CHAR",
+                "calciteTypeName": "CHAR",
+                "nullable": true,
+                "sourceColumnId": "col_cust_name"
+              }
+            ],
+            "sourceRefs": [
+              { "importResultId": "l0_demo", "relationId": "rel_customer_base", "columnId": "col_cust_id" },
+              { "importResultId": "l0_demo", "relationId": "rel_customer_base", "columnId": "col_cust_name" }
+            ],
+            "generatedSql": "select CUST@ID, TRIM(NAME#) as NAME# from APP@LIB.CUST#"
+          },
+          {
+            "objectId": "view_customer_summary",
+            "name": "CUST@SUMMARY",
+            "kind": "VIEW",
+            "columns": [
+              {
+                "name": "CUST@ID",
+                "ordinal": 1,
+                "sourceSqlTypeName": "DECIMAL",
+                "calciteTypeName": "DECIMAL",
+                "nullable": false,
+                "sourceColumnId": "col_cust_id"
+              }
+            ],
+            "sourceRefs": [
+              { "importResultId": "l0_demo", "relationId": "rel_customer_base" }
+            ],
+            "generatedSql": "select CUST@ID from APP@SEM.CUST#"
+          }
+        ]
+      }
+    ]
+  },
+  "activeSnapshotRef": {
+    "activeSnapshotRefId": "active_demo",
+    "virtualDatabaseId": "vdb_demo",
+    "virtualDatabaseSnapshotId": "snap_demo",
+    "activatedAt": "2026-05-15T16:06:00Z"
+  }
+}

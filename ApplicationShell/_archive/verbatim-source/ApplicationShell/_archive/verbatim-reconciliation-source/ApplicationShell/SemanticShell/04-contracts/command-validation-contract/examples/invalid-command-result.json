@@ -1,0 +1,10 @@
+{
+  "status": "done",
+  "issues": [
+    {
+      "severity": "fatal",
+      "code": "bad-severity",
+      "message": "Severity is outside the contract enum."
+    }
+  ]
+}

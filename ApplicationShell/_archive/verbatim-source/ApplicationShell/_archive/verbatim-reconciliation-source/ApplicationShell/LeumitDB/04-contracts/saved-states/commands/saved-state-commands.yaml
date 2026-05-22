@@ -1,0 +1,24 @@
+contract: leumitdb-saved-states
+commands:
+- id: saveState
+  purpose: Save current LeumitDB application authoring data as a manual recovery point.
+  dispatchBoundary: SemanticShell command runtime
+  resultTargets:
+  - management editor
+  - toast
+  manifestSchema: ../schemas/saved-state-manifest.schema.json
+- id: restoreState
+  purpose: Restore a selected manual saved state.
+  dispatchBoundary: SemanticShell command runtime
+  resultTargets:
+  - management editor
+  - Panel
+  - toast
+  manifestSchema: ../schemas/saved-state-manifest.schema.json
+- id: deleteSavedState
+  purpose: Delete a selected manual saved state.
+  dispatchBoundary: SemanticShell command runtime
+  resultTargets:
+  - management editor
+  - toast
+  manifestSchema: ../schemas/saved-state-manifest.schema.json

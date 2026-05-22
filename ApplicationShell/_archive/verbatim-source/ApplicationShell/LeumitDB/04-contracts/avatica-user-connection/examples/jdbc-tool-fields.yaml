@@ -1,0 +1,14 @@
+driverClass: org.apache.calcite.avatica.remote.Driver
+preferred:
+  jdbcUrl: jdbc:avatica:remote:url=http://localhost:8765/avatica/claims/PROD;serialization=protobuf;authentication=BASIC
+  userProperty: avatica_user
+  user: asaf
+  passwordProperty: avatica_password
+  passwordFromEnvironment: LEUMITDB_PASSWORD
+discouragedScrubbedFixtureOnly:
+  urlWithPasswordPlaceholder: jdbc:avatica:remote:url=http://localhost:8765/avatica/claims/PROD;serialization=protobuf;authentication=BASIC;avatica_user=asaf;avatica_password=${LEUMITDB_PASSWORD}
+notes:
+  - User/password fields are LeumitDB credentials.
+  - Prefer separate JDBC properties or tool fields instead of copying a URL containing a password.
+  - All-in-one URLs with avatica_password are for scrubbed local fixtures only.
+  - IBM i credentials are selected from the named owned connection profile on the backend.

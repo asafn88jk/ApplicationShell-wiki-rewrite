@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/function-packs/function-pack-version.schema.json",
+  "title": "FunctionPackVersion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "functionPackId", "versionNumber", "status", "sourceFiles", "exportedFunctions"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "functionPackId": { "type": "string", "format": "uuid" },
+    "versionNumber": { "type": "integer", "minimum": 1 },
+    "status": { "type": "string", "enum": ["draft", "compiled", "published", "retired"] },
+    "compiledJarHash": { "type": "string", "minLength": 1 },
+    "sourceFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "documentId"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "documentId": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "exportedFunctions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sqlName", "className", "methodName", "returnSqlType", "argSqlTypes", "deterministic"],
+        "properties": {
+          "sqlName": { "type": "string", "minLength": 1 },
+          "className": { "type": "string", "minLength": 1 },
+          "methodName": { "type": "string", "minLength": 1 },
+          "returnSqlType": { "type": "string", "minLength": 1 },
+          "argSqlTypes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "deterministic": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

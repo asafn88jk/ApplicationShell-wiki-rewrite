@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "command-validation-contract/schemas/command-request.schema.json",
+  "title": "CommandRequest",
+  "type": "object",
+  "required": [
+    "commandId",
+    "source"
+  ],
+  "properties": {
+    "commandId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Registered command identifier."
+    },
+    "primarySelection": {
+      "description": "Optional primary selection payload. Shape is owned by selection/surface contracts."
+    },
+    "secondarySelection": {
+      "description": "Optional secondary selection payload. Shape is owned by selection/surface contracts."
+    },
+    "payload": {
+      "description": "Optional command-specific payload."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Product-neutral source component or contribution id."
+    }
+  },
+  "additionalProperties": false
+}

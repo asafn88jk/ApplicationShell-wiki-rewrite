@@ -1,0 +1,18 @@
+{
+  "activityId": "management.activity",
+  "node": {
+    "id": "server:local-avatica",
+    "kind": "serverInstance",
+    "label": "Local Avatica",
+    "surfaceBindingId": "serverInstance.form",
+    "children": [
+      {
+        "id": "state:claims-v1:manual-2026-05-18T12-00-00Z",
+        "kind": "savedState",
+        "label": "Claims V1 manual recovery point",
+        "surfaceBindingId": "savedState.form",
+        "children": []
+      }
+    ]
+  }
+}

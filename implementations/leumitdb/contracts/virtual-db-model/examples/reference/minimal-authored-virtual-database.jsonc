@@ -1,0 +1,86 @@
+{
+  "connectionProfile": {
+    "connectionProfileId": "conn_demo",
+    "displayName": "Demo IBM i",
+    "host": "demo.example.internal",
+    "identityRef": "identity_demo",
+    "credentialMode": "password",
+    "tlsEnabled": true,
+    "defaultSchema": "APP@LIB"
+  },
+  "importScope": {
+    "importScopeId": "scope_demo",
+    "connectionProfileId": "conn_demo",
+    "includeLibraries": ["APP@LIB"],
+    "includeFiles": [
+      { "libraryName": "APP@LIB", "fileName": "CUST#" }
+    ]
+  },
+  "authoredVirtualDatabase": {
+    "virtualDatabaseId": "vdb_demo",
+    "displayName": "Demo Customer VDB",
+    "activeSnapshotRefId": "active_demo",
+    "semanticSchemas": [
+      {
+        "schemaId": "schema_demo",
+        "name": "APP@SEM",
+        "generatedObjects": [
+          {
+            "objectId": "obj_customer",
+            "name": "CUST#",
+            "sourceRelationId": "rel_customer_base",
+            "fieldMappings": [
+              {
+                "fieldMappingId": "field_name_trimmed",
+                "sourceColumnId": "col_cust_name",
+                "targetName": "NAME#"
+                // Generated expression: TRIM(source_field)
+              },
+              {
+                "fieldMappingId": "field_name_bidi",
+                "sourceColumnId": "col_cust_name",
+                "targetName": "NAME@RTL",
+                "bidiPolicy": {
+                  "enabled": true,
+                  "sourceBidiStringType": "ST6",
+                  "targetBidiStringType": "ST6"
+                }
+                // Generated expression without record cast: IBMI_BIDI_CONVERT(TRIM(source_field), ST6, ST6)
+              }
+            ]
+          }
+        ],
+        "savedSqlViews": [
+          {
+            "viewId": "view_customer_summary",
+            "name": "CUST@SUMMARY",
+            "sql": "select CUST@ID, NAME# from APP@SEM.CUST#"
+          }
+        ],
+        "relationshipOverlays": [],
+        "recordMappings": [
+          {
+            "recordMappingId": "map_customer_no_cast",
+            "sourceRelationId": "rel_customer_base",
+            "targetObjectId": "obj_customer",
+            "textPolicy": {
+              "trim": true,
+              "ccsidCastEnabled": false
+            }
+          },
+          {
+            "recordMappingId": "map_customer_with_cast",
+            "sourceRelationId": "rel_customer_base",
+            "targetObjectId": "obj_customer",
+            "textPolicy": {
+              "trim": true,
+              "ccsidCastEnabled": true
+            }
+            // Generated expression with record cast: TRIM(CAST(source_field AS VARCHAR(n) CCSID 424))
+            // Combined bidi/cast expression: IBMI_BIDI_CONVERT(TRIM(CAST(source_field AS VARCHAR(n) CCSID 424)), ST6, ST6)
+          }
+        ]
+      }
+    ]
+  }
+}

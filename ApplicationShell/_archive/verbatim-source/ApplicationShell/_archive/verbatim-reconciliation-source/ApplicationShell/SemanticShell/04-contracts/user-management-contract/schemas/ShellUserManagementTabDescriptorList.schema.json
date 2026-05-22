@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/semantic-shell/contracts/user-management/ShellUserManagementTabDescriptorList.schema.json",
+  "title": "ShellUserManagementTabDescriptorList",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tabs"],
+  "properties": {
+    "tabs": {
+      "type": "array",
+      "items": { "$ref": "./ShellUserManagementTabDescriptor.schema.json" },
+      "minItems": 1
+    }
+  }
+}

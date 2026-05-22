@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appshell.local/leumitdb/contracts/state-and-events/product-event.schema.json",
+  "title": "LeumitDBProductEvent",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "connectionProfileId"
+      ],
+      "properties": {
+        "type": {
+          "const": "leumitdb.connection.active.changed"
+        },
+        "connectionProfileId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "connectionProfileName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Display attribute only."
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "metadataSetId",
+        "operationId"
+      ],
+      "properties": {
+        "type": {
+          "const": "leumitdb.metadata.import.started"
+        },
+        "metadataSetId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "metadataSetId",
+        "operationId"
+      ],
+      "properties": {
+        "type": {
+          "const": "leumitdb.metadata.refresh.started"
+        },
+        "metadataSetId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "operationId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "virtualDatabaseId"
+      ],
+      "properties": {
+        "type": {
+          "const": "leumitdb.virtualDatabase.published"
+        },
+        "virtualDatabaseId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    }
+  ]
+}

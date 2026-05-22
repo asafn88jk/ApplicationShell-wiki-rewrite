@@ -1,0 +1,16 @@
+{
+  "savedState": {
+    "id": "6a17ab2e-7dc9-4e22-b781-8f18e64f4b32",
+    "title": "bad",
+    "createdAt": "2026-05-18T12:46:00Z",
+    "createdByUserId": "11111111-1111-4111-8111-111111111111"
+  },
+  "scope": "leumitdb-authoring-data",
+  "includes": [
+    "activeJdbcClientSessions"
+  ],
+  "excludes": [
+    "ibmiExternalState"
+  ],
+  "sourceCommandId": "saveState"
+}

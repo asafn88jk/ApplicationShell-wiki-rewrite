@@ -1,0 +1,17 @@
+cases:
+  - name: valid surface binding registry passes schema
+    schema: ../schemas/surface-binding-manifest.schema.json
+    example: ../examples/valid-surface-bindings.json
+    expect: valid
+  - name: metadata graph secondary selection references active binding
+    example: ../examples/valid-metadata-graph-secondary-selection.json
+    expect: valid-by-secondary-selection-contract
+  - name: sql code secondary selection references active binding
+    example: ../examples/valid-sql-code-secondary-selection.json
+    expect: valid-by-secondary-selection-contract
+  - name: command bar and context menu drift is rejected by contract test
+    example: ../examples/invalid-command-bar-context-menu-drift.json
+    expect: invalid-by-command-alignment-check
+  - name: secondary selection retained across primary change is rejected
+    example: ../examples/invalid-secondary-selection-retained.json
+    expect: invalid-by-secondary-selection-check

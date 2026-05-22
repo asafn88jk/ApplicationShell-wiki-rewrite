@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://app-shell.local/leumitdb/contracts/leumitdb-ui-binding-manifest.schema.json",
+  "title": "leumitdb-ui-binding-manifest",
+  "description": "LeumitDB UI primitive binding manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractId",
+    "version",
+    "activityToolbar",
+    "surfaceToolbar",
+    "contextMenus",
+    "secondaryContent",
+    "overlays"
+  ],
+  "properties": {
+    "contractId": {
+      "const": "leumitdb.ui-bindings"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "activityToolbar": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/activityToolbarBinding"
+      }
+    },
+    "surfaceToolbar": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/surfaceCommandBinding"
+      }
+    },
+    "contextMenus": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contextMenuBinding"
+      }
+    },
+    "secondaryContent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/secondaryContentBinding"
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/overlayBinding"
+      }
+    }
+  },
+  "$defs": {
+    "primitive": {
+      "enum": [
+        "button",
+        "icon-button",
+        "menu-item",
+        "SecondaryContentSection",
+        "OperationDialog",
+        "Dialog"
+      ]
+    },
+    "activityToolbarBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "targetActivityId",
+        "primitive",
+        "commandId",
+        "stateExpression"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "targetActivityId": {
+          "enum": [
+            "connections.activity",
+            "metadataCatalog.activity",
+            "virtualDatabases.activity",
+            "functionPacks.activity",
+            "management.activity"
+          ]
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "commandId": {
+          "enum": [
+            "createConnectionProfile",
+            "updateConnectionProfile",
+            "deleteConnectionProfile",
+            "testConnectionProfile",
+            "connectConnectionProfile",
+            "disconnectConnectionProfile",
+            "createMetadataSet",
+            "updateMetadataSet",
+            "deleteMetadataSet",
+            "addInputSqlName",
+            "removeInputSqlName",
+            "importMetadata",
+            "refreshMetadata",
+            "createSchemaNamespace",
+            "updateSchemaNamespace",
+            "deleteSchemaNamespace",
+            "assignToSchemaNamespace",
+            "createL0Relationship",
+            "updateL0Relationship",
+            "deleteL0Relationship",
+            "validateMetadataSet",
+            "createVirtualDatabase",
+            "updateVirtualDatabase",
+            "deleteVirtualDatabase",
+            "createSchema",
+            "updateSchema",
+            "deleteSchema",
+            "addFromGlobalMetadataSet",
+            "createSqlObject",
+            "saveSqlObject",
+            "deleteSqlObject",
+            "createRelationship",
+            "updateRelationship",
+            "deleteRelationship",
+            "saveFieldMappings",
+            "validateVirtualDatabase",
+            "compileVirtualDatabase",
+            "publishVirtualDatabase",
+            "previewProposal",
+            "applyProposal",
+            "discardProposal",
+            "startHandoff",
+            "cancelHandoff",
+            "saveState",
+            "restoreState",
+            "startAvaticaServer",
+            "stopAvaticaServer",
+            "activateCompiledSchema",
+            "deleteSavedState",
+            "createL1Mapping",
+            "saveL1Mapping",
+            "deleteL1Mapping",
+            "discoverL1FieldRanges",
+            "previewVirtualDatabaseObject200",
+            "createL2Object",
+            "saveL2Object",
+            "deleteL2Object",
+            "createL3SavedQuery",
+            "saveL3SavedQuery",
+            "deleteL3SavedQuery"
+          ]
+        },
+        "stateExpression": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "surfaceCommandBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "surfaceBindingId",
+        "slot",
+        "primitive",
+        "commandId",
+        "stateExpression"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "surfaceBindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "functionPack.form",
+            "functionSource.code",
+            "savedState.form",
+            "l1Object.fieldsTable",
+            "l1Object.previewSql",
+            "vdbSchemaNamespace.objectsTable",
+            "vdbSchemaNamespace.fieldsTable",
+            "vdbSchemaNamespace.graph",
+            "l2Object.fieldsTable",
+            "l2Object.graph",
+            "l2Object.sql",
+            "l2Object.preview",
+            "l3SavedQuery.sql",
+            "l3SavedQuery.preview"
+          ]
+        },
+        "slot": {
+          "const": "commandBar"
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "commandId": {
+          "enum": [
+            "createConnectionProfile",
+            "updateConnectionProfile",
+            "deleteConnectionProfile",
+            "testConnectionProfile",
+            "connectConnectionProfile",
+            "disconnectConnectionProfile",
+            "createMetadataSet",
+            "updateMetadataSet",
+            "deleteMetadataSet",
+            "addInputSqlName",
+            "removeInputSqlName",
+            "importMetadata",
+            "refreshMetadata",
+            "createSchemaNamespace",
+            "updateSchemaNamespace",
+            "deleteSchemaNamespace",
+            "assignToSchemaNamespace",
+            "createL0Relationship",
+            "updateL0Relationship",
+            "deleteL0Relationship",
+            "validateMetadataSet",
+            "createVirtualDatabase",
+            "updateVirtualDatabase",
+            "deleteVirtualDatabase",
+            "createSchema",
+            "updateSchema",
+            "deleteSchema",
+            "addFromGlobalMetadataSet",
+            "createSqlObject",
+            "saveSqlObject",
+            "deleteSqlObject",
+            "createRelationship",
+            "updateRelationship",
+            "deleteRelationship",
+            "saveFieldMappings",
+            "validateVirtualDatabase",
+            "compileVirtualDatabase",
+            "publishVirtualDatabase",
+            "previewProposal",
+            "applyProposal",
+            "discardProposal",
+            "startHandoff",
+            "cancelHandoff",
+            "saveState",
+            "restoreState",
+            "startAvaticaServer",
+            "stopAvaticaServer",
+            "activateCompiledSchema",
+            "deleteSavedState",
+            "createL1Mapping",
+            "saveL1Mapping",
+            "deleteL1Mapping",
+            "discoverL1FieldRanges",
+            "previewVirtualDatabaseObject200",
+            "createL2Object",
+            "saveL2Object",
+            "deleteL2Object",
+            "createL3SavedQuery",
+            "saveL3SavedQuery",
+            "deleteL3SavedQuery"
+          ]
+        },
+        "stateExpression": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "contextMenuBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "surfaceBindingId",
+        "targetKind",
+        "primitive",
+        "commandId"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "surfaceBindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "functionPack.form",
+            "functionSource.code",
+            "savedState.form",
+            "l1Object.fieldsTable",
+            "l1Object.previewSql",
+            "vdbSchemaNamespace.objectsTable",
+            "vdbSchemaNamespace.fieldsTable",
+            "vdbSchemaNamespace.graph",
+            "l2Object.fieldsTable",
+            "l2Object.graph",
+            "l2Object.sql",
+            "l2Object.preview",
+            "l3SavedQuery.sql",
+            "l3SavedQuery.preview"
+          ]
+        },
+        "targetKind": {
+          "enum": [
+            "primaryNode",
+            "formField",
+            "metadataObject",
+            "schemaNamespace",
+            "relationship",
+            "column",
+            "keyTuple",
+            "l0Relationship",
+            "blockingIssue",
+            "dependency",
+            "tableRow",
+            "tableCell",
+            "codeRange",
+            "graphNode",
+            "graphEdge",
+            "graphHandle"
+          ]
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "commandId": {
+          "enum": [
+            "createConnectionProfile",
+            "updateConnectionProfile",
+            "deleteConnectionProfile",
+            "testConnectionProfile",
+            "connectConnectionProfile",
+            "disconnectConnectionProfile",
+            "createMetadataSet",
+            "updateMetadataSet",
+            "deleteMetadataSet",
+            "addInputSqlName",
+            "removeInputSqlName",
+            "importMetadata",
+            "refreshMetadata",
+            "createSchemaNamespace",
+            "updateSchemaNamespace",
+            "deleteSchemaNamespace",
+            "assignToSchemaNamespace",
+            "createL0Relationship",
+            "updateL0Relationship",
+            "deleteL0Relationship",
+            "validateMetadataSet",
+            "createVirtualDatabase",
+            "updateVirtualDatabase",
+            "deleteVirtualDatabase",
+            "createSchema",
+            "updateSchema",
+            "deleteSchema",
+            "addFromGlobalMetadataSet",
+            "createSqlObject",
+            "saveSqlObject",
+            "deleteSqlObject",
+            "createRelationship",
+            "updateRelationship",
+            "deleteRelationship",
+            "saveFieldMappings",
+            "validateVirtualDatabase",
+            "compileVirtualDatabase",
+            "publishVirtualDatabase",
+            "previewProposal",
+            "applyProposal",
+            "discardProposal",
+            "startHandoff",
+            "cancelHandoff",
+            "saveState",
+            "restoreState",
+            "startAvaticaServer",
+            "stopAvaticaServer",
+            "activateCompiledSchema",
+            "deleteSavedState",
+            "createL1Mapping",
+            "saveL1Mapping",
+            "deleteL1Mapping",
+            "discoverL1FieldRanges",
+            "previewVirtualDatabaseObject200",
+            "createL2Object",
+            "saveL2Object",
+            "deleteL2Object",
+            "createL3SavedQuery",
+            "saveL3SavedQuery",
+            "deleteL3SavedQuery"
+          ]
+        }
+      }
+    },
+    "secondaryContentBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "surfaceBindingId",
+        "targetKind",
+        "primitive",
+        "sections"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "surfaceBindingId": {
+          "enum": [
+            "connectionProfile.form",
+            "metadataSet.graph",
+            "schemaNamespace.form",
+            "importedTable.form",
+            "importedView.form",
+            "virtualDatabase.form",
+            "schema.table",
+            "sqlObject.code",
+            "schema.graph",
+            "schema.fieldsTable",
+            "serverInstance.form",
+            "functionPack.form",
+            "functionSource.code",
+            "savedState.form",
+            "l1Object.fieldsTable",
+            "l1Object.previewSql",
+            "vdbSchemaNamespace.objectsTable",
+            "vdbSchemaNamespace.fieldsTable",
+            "vdbSchemaNamespace.graph",
+            "l2Object.fieldsTable",
+            "l2Object.graph",
+            "l2Object.sql",
+            "l2Object.preview",
+            "l3SavedQuery.sql",
+            "l3SavedQuery.preview"
+          ]
+        },
+        "targetKind": {
+          "enum": [
+            "formField",
+            "metadataObject",
+            "schemaNamespace",
+            "relationship",
+            "column",
+            "keyTuple",
+            "l0Relationship",
+            "blockingIssue",
+            "dependency",
+            "tableRow",
+            "tableCell",
+            "codeRange",
+            "graphNode",
+            "graphEdge",
+            "graphHandle"
+          ]
+        },
+        "primitive": {
+          "const": "SecondaryContentSection"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "overlayBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingId",
+        "primitive",
+        "commands"
+      ],
+      "properties": {
+        "bindingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "primitive": {
+          "$ref": "#/$defs/primitive"
+        },
+        "commands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "createConnectionProfile",
+              "updateConnectionProfile",
+              "deleteConnectionProfile",
+              "testConnectionProfile",
+              "connectConnectionProfile",
+              "disconnectConnectionProfile",
+              "createMetadataSet",
+              "updateMetadataSet",
+              "deleteMetadataSet",
+              "addInputSqlName",
+              "removeInputSqlName",
+              "importMetadata",
+              "refreshMetadata",
+              "createSchemaNamespace",
+              "updateSchemaNamespace",
+              "deleteSchemaNamespace",
+              "assignToSchemaNamespace",
+              "createL0Relationship",
+              "updateL0Relationship",
+              "deleteL0Relationship",
+              "validateMetadataSet",
+              "createVirtualDatabase",
+              "updateVirtualDatabase",
+              "deleteVirtualDatabase",
+              "createSchema",
+              "updateSchema",
+              "deleteSchema",
+              "addFromGlobalMetadataSet",
+              "createSqlObject",
+              "saveSqlObject",
+              "deleteSqlObject",
+              "createRelationship",
+              "updateRelationship",
+              "deleteRelationship",
+              "saveFieldMappings",
+              "validateVirtualDatabase",
+              "compileVirtualDatabase",
+              "publishVirtualDatabase",
+              "previewProposal",
+              "applyProposal",
+              "discardProposal",
+              "startHandoff",
+              "cancelHandoff",
+              "saveState",
+              "restoreState",
+              "startAvaticaServer",
+              "stopAvaticaServer",
+              "activateCompiledSchema",
+              "deleteSavedState",
+              "createL1Mapping",
+              "saveL1Mapping",
+              "deleteL1Mapping",
+              "discoverL1FieldRanges",
+              "previewVirtualDatabaseObject200",
+              "createL2Object",
+              "saveL2Object",
+              "deleteL2Object",
+              "createL3SavedQuery",
+              "saveL3SavedQuery",
+              "deleteL3SavedQuery"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

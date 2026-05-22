@@ -1,0 +1,15 @@
+manifestVersion: semantic-shell.workbench-contribution.v1
+id: Workspace Contribution
+label: ""
+activities: []
+nodeClasses:
+  - kind: Item
+    label: ""
+    editorSurface:
+      surfaceKind: unmanaged-pane
+      bindingId: missing binding
+    commandIds: [bad command]
+surfaceBindings: []
+commands: []
+newRegions:
+  - floating-pane

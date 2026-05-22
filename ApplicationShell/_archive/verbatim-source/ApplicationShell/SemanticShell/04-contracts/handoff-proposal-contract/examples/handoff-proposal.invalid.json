@@ -1,0 +1,36 @@
+{
+  "contract": {
+    "contractVersion": "semantic-shell.handoff-contract.v1",
+    "id": "Summarize Selection",
+    "title": "",
+    "triggerCommandId": "bad command",
+    "allowedSelectionKinds": [],
+    "inputKind": "",
+    "outputKind": "change-group",
+    "providerCapability": "summary propose",
+    "reviewSurfaceHostIds": [
+      "floating-pane"
+    ],
+    "previewCommandId": "handoff.preview",
+    "applyCommandId": "handoff.apply",
+    "discardCommandId": "handoff.discard"
+  },
+  "proposal": {
+    "contractVersion": "semantic-shell.handoff-proposal.v1",
+    "operation": {
+      "id": "operation-1",
+      "handoffId": "summarize-selection",
+      "status": "done",
+      "canCancel": "no"
+    },
+    "changeGroup": {
+      "id": "change-group-1",
+      "handoffOperationId": "operation-2",
+      "handoffId": "summarize-selection",
+      "title": "",
+      "outputKind": "ChangeGroup",
+      "status": "approved",
+      "payload": []
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "model.ibmi.authored-virtual-database",
+  "kind": "modelContract",
+  "status": "draft",
+  "modelKind": "object",
+  "identity": { "field": "virtualDatabaseId" },
+  "sourceSpecs": [
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/dto-boundaries.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/calcite-virtual-db-model.md",
+    "ApplicationShell/LeumitDB/04-contracts/ibmi-calcite-virtual-db/resources/text-expression-contract.md"
+  ],
+  "shape": {
+    "$ref": "#/$defs/AuthoredVirtualDatabase",
+    "$defs": {
+      "AuthoredVirtualDatabase": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["virtualDatabaseId", "displayName", "semanticSchemas"],
+        "properties": {
+          "virtualDatabaseId": { "type": "string", "pattern": "^vdb_[a-z0-9_]+$" },
+          "displayName": { "type": "string", "minLength": 1 },
+          "semanticSchemas": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/SemanticSchema" }
+          },
+          "activeSnapshotRefId": { "type": "string", "pattern": "^active_[a-z0-9_]+$" }
+        },
+        "forbiddenProperties": ["lifecycleState", "diagnostics", "operations", "healthFacts", "jobs", "connectionProfiles", "runtimeState"]
+      },
+      "SemanticSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schemaId", "name", "generatedObjects", "savedSqlViews", "relationshipOverlays", "recordMappings"],
+        "properties": {
+          "schemaId": { "type": "string", "pattern": "^schema_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "generatedObjects": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/GeneratedSemanticObject" }
+          },
+          "savedSqlViews": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/SavedSqlView" }
+          },
+          "relationshipOverlays": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/RelationshipOverlay" }
+          },
+          "recordMappings": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/RecordMapping" }
+          }
+        },
+        "noNameCollisionWithin": ["generatedObjects.name", "savedSqlViews.name"]
+      },
+      "GeneratedSemanticObject": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["objectId", "name", "sourceRelationId", "fieldMappings"],
+        "properties": {
+          "objectId": { "type": "string", "pattern": "^obj_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "sourceRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "fieldMappings": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/FieldMapping" }
+          }
+        }
+      },
+      "SavedSqlView": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["viewId", "name", "sql"],
+        "properties": {
+          "viewId": { "type": "string", "pattern": "^view_[a-z0-9_]+$" },
+          "name": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "sql": { "type": "string", "minLength": 1 }
+        }
+      },
+      "RelationshipOverlay": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relationshipId", "fromObjectId", "toObjectId", "kind"],
+        "properties": {
+          "relationshipId": { "type": "string", "pattern": "^relate_[a-z0-9_]+$" },
+          "fromObjectId": { "type": "string", "pattern": "^obj_[a-z0-9_]+$" },
+          "toObjectId": { "type": "string", "pattern": "^obj_[a-z0-9_]+$" },
+          "kind": { "type": "string", "enum": ["lookup", "parent_child", "reference"] }
+        }
+      },
+      "RecordMapping": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["recordMappingId", "sourceRelationId", "targetObjectId", "textPolicy"],
+        "properties": {
+          "recordMappingId": { "type": "string", "pattern": "^map_[a-z0-9_]+$" },
+          "sourceRelationId": { "type": "string", "pattern": "^rel_[a-z0-9_]+$" },
+          "targetObjectId": { "type": "string", "pattern": "^obj_[a-z0-9_]+$" },
+          "textPolicy": { "$ref": "#/$defs/TextPolicy" }
+        }
+      },
+      "TextPolicy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["trim", "ccsidCastEnabled"],
+        "properties": {
+          "trim": { "type": "boolean", "const": true },
+          "ccsidCastEnabled": { "type": "boolean" }
+        }
+      },
+      "FieldMapping": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fieldMappingId", "sourceColumnId", "targetName"],
+        "properties": {
+          "fieldMappingId": { "type": "string", "pattern": "^field_[a-z0-9_]+$" },
+          "sourceColumnId": { "type": "string", "pattern": "^col_[a-z0-9_]+$" },
+          "targetName": { "type": "string", "pattern": "^[A-Z0-9_#$@]+$" },
+          "bidiPolicy": { "$ref": "#/$defs/BidiPolicy" }
+        }
+      },
+      "BidiPolicy": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["enabled", "sourceBidiStringType", "targetBidiStringType"],
+        "properties": {
+          "enabled": { "type": "boolean", "const": true },
+          "sourceBidiStringType": { "type": "string", "enum": ["ST4", "ST5", "ST6", "ST10", "ST11"] },
+          "targetBidiStringType": { "type": "string", "enum": ["ST4", "ST5", "ST6", "ST10", "ST11"] }
+        }
+      }
+    }
+  }
+}

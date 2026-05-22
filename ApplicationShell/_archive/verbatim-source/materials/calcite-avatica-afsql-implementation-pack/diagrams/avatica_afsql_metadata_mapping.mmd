@@ -1,0 +1,22 @@
+flowchart TD
+    VC[VirtualCatalogMetadataService] --> CATS[catalogs]
+    VC --> SCHEMAS[schemas]
+    VC --> TABLES[tables]
+    VC --> COLS[columns]
+    VC --> KEYS[keys]
+    VC --> REFS[references]
+    VC --> IDXS[indexes]
+
+    CATS --> A1[Avatica getCatalogs]
+    SCHEMAS --> A2[Avatica getSchemas]
+    TABLES --> A3[Avatica getTables]
+    COLS --> A4[Avatica getColumns]
+    KEYS --> A5[Avatica getPrimaryKeys]
+    REFS --> A6[Avatica getImportedKeys / getExportedKeys / getCrossReference]
+    IDXS --> A7[Avatica getIndexInfo]
+
+    CATS --> F1[FlightSQL CommandGetCatalogs]
+    SCHEMAS --> F2[FlightSQL CommandGetDbSchemas]
+    TABLES --> F3[FlightSQL CommandGetTables]
+    KEYS --> F4[FlightSQL CommandGetPrimaryKeys]
+    REFS --> F5[FlightSQL CommandGetImportedKeys / ExportedKeys / CrossReference]

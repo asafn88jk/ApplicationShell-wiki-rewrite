@@ -1,0 +1,19 @@
+{
+  "id": "contracts.leumitdb.theme-shell",
+  "kind": "theme-shell-contract-pack",
+  "status": "implemented-existing",
+  "ownerLane": "Lane G - Style/Theme Shell Cleanup",
+  "sourceFiles": [
+    "contracts/theme-shell/rules/theme-shell-decisions.md",
+    "frontend/src/shell/theme-settings.test.tsx",
+    "frontend/src/shell/ui-import-boundary.test.ts"
+  ],
+  "generatedTargets": [],
+  "guardrails": [
+    "node tools/policy-check/run.mjs enforces shell policy checks over frontend sources.",
+    "uvx semgrep --config .semgrep.yml enforces style and shell boundary rules.",
+    "pnpm --filter @leumitdb/frontend test verifies theme settings behavior.",
+    "node tools/semantic-shell-guard/run.mjs enforces semantic shell static guardrails."
+  ],
+  "evidenceFile": "docs/reports/contracts/frontend-style-evidence.md"
+}

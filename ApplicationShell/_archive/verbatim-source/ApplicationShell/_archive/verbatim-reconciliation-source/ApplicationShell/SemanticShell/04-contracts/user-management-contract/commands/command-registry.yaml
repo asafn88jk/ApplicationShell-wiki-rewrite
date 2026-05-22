@@ -1,0 +1,26 @@
+contract: semantic-shell-user-management-commands
+commandIds:
+  - id: shell.users.list
+    domain: shellUserManagement
+    endpoint: GET /api/semantic-shell/users
+    permission: shell.users.manage
+  - id: shell.users.create
+    domain: shellUserManagement
+    endpoint: POST /api/semantic-shell/users
+    permission: shell.users.manage
+  - id: shell.users.update
+    domain: shellUserManagement
+    endpoint: PATCH /api/semantic-shell/users/{userId}
+    permission: shell.users.manage
+  - id: shell.users.resetPassword
+    domain: shellUserManagement
+    endpoint: POST /api/semantic-shell/users/{userId}/password
+    permission: shell.users.manage
+  - id: shell.users.delete
+    domain: shellUserManagement
+    endpoint: DELETE /api/semantic-shell/users/{userId}
+    permission: shell.users.manage
+  - id: shell.userManagement.tabs.list
+    domain: shellUserManagement
+    endpoint: GET /api/semantic-shell/users/tabs
+    permission: shell.users.manage

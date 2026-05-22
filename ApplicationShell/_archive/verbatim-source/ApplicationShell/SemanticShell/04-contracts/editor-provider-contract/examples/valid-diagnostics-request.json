@@ -1,0 +1,9 @@
+{
+  "documentId": "sql-1",
+  "documentVersion": 7,
+  "requestId": "diag-sql-1-v7-0001",
+  "profileId": "sql-calcite",
+  "providerId": "semantic-shell.calcite.diagnostics",
+  "text": "select * from claims",
+  "context": { "dialectId": "calcite", "virtualCatalogId": "claims" }
+}

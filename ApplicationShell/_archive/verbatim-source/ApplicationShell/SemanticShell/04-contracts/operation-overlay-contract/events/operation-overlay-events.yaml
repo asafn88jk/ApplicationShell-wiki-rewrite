@@ -1,0 +1,20 @@
+events:
+  - operation.started
+  - operation.progress
+  - operation.log
+  - operation.succeeded
+  - operation.failed
+closePolicies:
+  - blocked-while-running
+  - allow-background
+allowedElements:
+  - description
+  - progress
+  - output-log
+  - error-message
+  - actions
+rules:
+  - close is disabled while running with blocked-while-running
+  - terminal events enable close
+  - success auto-close requires declared delay
+  - contributions declare requests and stream events; they do not supply custom dialog React

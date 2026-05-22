@@ -1,0 +1,174 @@
+{
+  "modelVersion": "leumitdb.calcite.v1",
+  "fixtureId": "lane-e-claims-prod",
+  "virtualDatabaseId": "claims-prod",
+  "displayName": "Claims Production Fixture",
+  "defaultSchema": "BILLING",
+  "credentialPolicy": {
+    "containsIbmiCredentials": false,
+    "containsAvaticaCredentials": false,
+    "connectionProfileBinding": "runtime-only",
+    "notes": "Avatica URL selects connectionProfileName; IBM i username/password are read from the authenticated user's saved profile at query time."
+  },
+  "schemas": [
+    {
+      "name": "BILLING",
+      "kind": "semantic",
+      "tables": [
+        {
+          "name": "CLAIMS",
+          "jdbcTableType": "TABLE",
+          "source": {
+            "origin": "l0",
+            "system": "IBMI_FIXTURE",
+            "library": "CLAIMLIB",
+            "objectName": "CLAIMSP",
+            "objectType": "PF"
+          },
+          "columns": [
+            {
+              "ordinal": 0,
+              "name": "CLAIM_ID",
+              "sourceColumn": "CLM_ID",
+              "sourceSqlTypeName": "INTEGER",
+              "jdbcType": 4,
+              "calciteTypeName": "INTEGER",
+              "nullable": false
+            },
+            {
+              "ordinal": 1,
+              "name": "MEMBER_ID",
+              "sourceColumn": "MBR_ID",
+              "sourceSqlTypeName": "INTEGER",
+              "jdbcType": 4,
+              "calciteTypeName": "INTEGER",
+              "nullable": false
+            },
+            {
+              "ordinal": 2,
+              "name": "STATUS",
+              "sourceColumn": "STATUS",
+              "sourceSqlTypeName": "VARCHAR",
+              "jdbcType": 12,
+              "calciteTypeName": "VARCHAR",
+              "length": 12,
+              "nullable": false,
+              "textPolicy": {
+                "trimGeneratedText": true,
+                "ccsidCast": "record-default",
+                "bidiConversion": "none"
+              }
+            },
+            {
+              "ordinal": 3,
+              "name": "AMOUNT",
+              "sourceColumn": "AMT",
+              "sourceSqlTypeName": "DECIMAL",
+              "jdbcType": 3,
+              "calciteTypeName": "DECIMAL",
+              "precision": 11,
+              "scale": 2,
+              "nullable": false
+            }
+          ],
+          "keys": [
+            {
+              "name": "PK_CLAIMS",
+              "kind": "primary",
+              "origin": "formal",
+              "columns": [
+                "CLAIM_ID"
+              ]
+            }
+          ],
+          "indexes": [
+            {
+              "name": "CLAIMS_BY_MEMBER",
+              "origin": "accessPath",
+              "columns": [
+                "MEMBER_ID",
+                "CLAIM_ID"
+              ],
+              "unique": false,
+              "collation": "ASC"
+            }
+          ],
+          "references": [
+            {
+              "name": "FK_CLAIMS_MEMBER",
+              "origin": "manualOverlay",
+              "childColumns": [
+                "MEMBER_ID"
+              ],
+              "parentSchema": "BILLING",
+              "parentTable": "MEMBERS",
+              "parentColumns": [
+                "MEMBER_ID"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MEMBERS",
+          "jdbcTableType": "TABLE",
+          "source": {
+            "origin": "l0",
+            "system": "IBMI_FIXTURE",
+            "library": "CLAIMLIB",
+            "objectName": "MEMBRP",
+            "objectType": "PF"
+          },
+          "columns": [
+            {
+              "ordinal": 0,
+              "name": "MEMBER_ID",
+              "sourceColumn": "MBR_ID",
+              "sourceSqlTypeName": "INTEGER",
+              "jdbcType": 4,
+              "calciteTypeName": "INTEGER",
+              "nullable": false
+            },
+            {
+              "ordinal": 1,
+              "name": "FULL_NAME",
+              "sourceColumn": "FULLNM",
+              "sourceSqlTypeName": "VARCHAR",
+              "jdbcType": 12,
+              "calciteTypeName": "VARCHAR",
+              "length": 80,
+              "nullable": false,
+              "textPolicy": {
+                "trimGeneratedText": true,
+                "ccsidCast": "record-default",
+                "bidiConversion": "field-opt-in"
+              }
+            }
+          ],
+          "keys": [
+            {
+              "name": "PK_MEMBERS",
+              "kind": "primary",
+              "origin": "formal",
+              "columns": [
+                "MEMBER_ID"
+              ]
+            }
+          ],
+          "indexes": [],
+          "references": []
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "sourceRefs": {
+    "l0SnapshotId": "fixture-l0-claims-2026-05-18",
+    "namedMetadataSet": "claims-minimal"
+  },
+  "artifactRole": "compiled-runtime-output",
+  "identityPolicy": {
+    "persistedAuthoringRefsUseUuid": true,
+    "thisArtifactMayDenormalizeNames": true,
+    "relationshipReferencesAreGeneratedJdbcMetadata": true
+  }
+}
